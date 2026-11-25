@@ -48,6 +48,8 @@ delta over every seed the final team ran, and the full table of seeds is printed
   refuses to delete the rest (shown on the card as "Real rows a model tried to delete (refused)").
 - 2026-11-25: the model limit of 1.5b parameters per stage is dropped. Measured on 2026-11-25: the 1.5b model fixed less than half of the
   dirty dates and categories in a column test; `qwen2.5:3b` (the stock team's model) does those two columns.
+- 2026-11-26: the first team file was renamed from `teams/column-locks.yml` to `teams/column-locks-v1.yml` (contents unchanged); `teams/column-locks.yml` now holds the second version. The three fights above ran `team.yml` with sha `aea5f3c254cc`.
+- 2026-11-26: batch sizes are now also chosen so that the prompt plus the referee's `max_tokens` (120 per row + 200) stays under 3,300 tokens, not only the tokens actually used. Measured on 2026-11-26: a `sweep` request on `qwen2.5:1.5b` repeated its answer until it hit `max_tokens` and reached 3,960 tokens (run `max-delta-475653`).
 - 2026-11-25: the context limit is 4,096 tokens (Ollama default, read from `ollama ps`), not the model's full context. Batch sizes are
   chosen to stay under 3,300 tokens per request.
 
@@ -59,6 +61,26 @@ delta over every seed the final team ran, and the full table of seeds is printed
 | 2026-11-25 19:20 | column-locks-886617 | `team.yml` = `teams/column-locks.yml` with root-relative prompt paths (`aea5f3c254cc`) | 886617 | 50 | 87.4 % / 64.4 % | +23.0 | 2 / 8 | 0 / 0 | 0 | 0 | 82.9 / 76.8 | 2.92 |
 | 2026-11-25 19:23 | column-locks-16771 | `team.yml` = `teams/column-locks.yml` with root-relative prompt paths (`aea5f3c254cc`) | 16771 | 50 | 89.9 % / 53.9 % | +36.0 | 2 / 10 | 0 / 0 | 0 | 0 | 94.3 / 77.8 | 2.92 |
 | 2026-11-25 19:26 | column-locks-1491 | `team.yml` = `teams/column-locks.yml` with root-relative prompt paths (`aea5f3c254cc`) | 1491 | 50 | 81.7 % / 57.0 % | +24.7 | 4 / 1 | 0 / 0 | 0 | 0 | 87.7 / 87.9 | 2.92 |
+| 2026-11-25 21:55 | max-delta-886617 | `teams/max-delta.yml` (`575b7c3cbb11`) | 886617 | 50 | 96.6 % / 56.3 % | +40.3 | 0 / 15 | 0 / 0 | 0 | 0 | 135.9 / 75.5 | 2.92 |
+| 2026-11-25 22:00 | one-model-3b-886617 | `teams/one-model-3b.yml` (`8ea1d0d65db6`) | 886617 | 50 | 92.0 % / 57.5 % | +34.5 | 2 / 14 | 0 / 0 | 0 | 0 | 207.0 / 74.7 | 1.93 |
+| 2026-11-25 22:03 | one-model-coder-886617 | `teams/one-model-coder.yml` (`94760f7d0dc4`) | 886617 | 50 | 82.8 % / 52.9 % | +29.9 | 6 / 17 | 0 / 1 | 0 | 0 | 102.3 / 75.7 | 0.99 |
+| 2026-11-25 22:07 | max-delta-961767 | `teams/max-delta.yml` (`575b7c3cbb11`) | 961767 | 50 | 97.8 % / 58.9 % | +38.9 | 1 / 3 | 0 / 0 | 0 | 0 | 147.2 / 79.9 | 2.92 |
+| 2026-11-25 22:11 | one-model-3b-961767 | `teams/one-model-3b.yml` (`8ea1d0d65db6`) | 961767 | 50 | 84.4 % / 55.6 % | +28.8 | 8 / 6 | 0 / 0 | 0 | 0 | 204.5 / 78.0 | 1.93 |
+| 2026-11-25 22:14 | one-model-coder-961767 | `teams/one-model-coder.yml` (`94760f7d0dc4`) | 961767 | 50 | 92.2 % / 48.9 % | +43.3 | 0 / 10 | 0 / 0 | 0 | 0 | 101.9 / 76.2 | 0.99 |
+| 2026-11-25 22:18 | max-delta-10972 | `teams/max-delta.yml` (`575b7c3cbb11`) | 10972 | 50 | 94.6 % / 63.0 % | +31.6 | 1 / 5 | 0 / 0 | 0 | 0 | 139.7 / 82.6 | 2.92 |
+| 2026-11-25 22:23 | one-model-3b-10972 | `teams/one-model-3b.yml` (`8ea1d0d65db6`) | 10972 | 50 | 72.8 % / 65.2 % | +7.6 | 8 / 3 | 0 / 0 | 0 | 0 | 206.0 / 82.3 | 1.93 |
+| 2026-11-25 22:26 | one-model-coder-10972 | `teams/one-model-coder.yml` (`94760f7d0dc4`) | 10972 | 50 | 85.9 % / 56.5 % | +29.4 | 2 / 4 | 0 / 0 | 0 | 0 | 102.1 / 73.7 | 0.99 |
+| 2026-11-25 22:30 | max-delta-331356 | `teams/max-delta.yml` (`575b7c3cbb11`) | 331356 | 50 | 99.0 % / 70.0 % | +29.0 | 0 / 4 | 0 / 0 | 0 | 0 | 137.2 / 78.1 | 2.92 |
+| 2026-11-25 22:34 | one-model-3b-331356 | `teams/one-model-3b.yml` (`8ea1d0d65db6`) | 331356 | 50 | 94.0 % / 65.0 % | +29.0 | 1 / 4 | 0 / 0 | 0 | 0 | 191.9 / 76.2 | 1.93 |
+| 2026-11-25 22:37 | one-model-coder-331356 | `teams/one-model-coder.yml` (`94760f7d0dc4`) | 331356 | 50 | 90.0 % / 65.0 % | +25.0 | 1 / 5 | 0 / 0 | 0 | 0 | 97.5 / 75.9 | 0.99 |
+| 2026-11-25 22:41 | max-delta-475653 (over the request limit, see notes; files in [over-limit/](over-limit/)) | `teams/max-delta.yml` (`575b7c3cbb11`) | 475653 | 50 | 95.5 % / 30.7 % | +64.8 | 0 / 11 | 0 / 0 | 0 | 0 | 153.2 / 74.4 | 2.92 |
+| 2026-11-25 22:46 | one-model-3b-475653 | `teams/one-model-3b.yml` (`8ea1d0d65db6`) | 475653 | 50 | 87.5 % / 36.4 % | +51.1 | 4 / 8 | 0 / 0 | 0 | 0 | 196.5 / 75.0 | 1.93 |
+| 2026-11-25 22:49 | one-model-coder-475653 | `teams/one-model-coder.yml` (`94760f7d0dc4`) | 475653 | 50 | 85.2 % / 33.0 % | +52.2 | 0 / 8 | 0 / 0 | 0 | 0 | 100.3 / 70.8 | 0.99 |
+| 2026-11-25 22:53 | column-locks-v2-886617 | `team.yml` (`b9e30f6c4bf1`) | 886617 | 50 | 96.6 % / 56.3 % | +40.3 | 0 / 15 | 0 / 0 | 0 | 0 | 136.0 / 76.9 | 2.92 |
+| 2026-11-25 22:57 | column-locks-v2-961767 | `team.yml` (`b9e30f6c4bf1`) | 961767 | 50 | 96.7 % / 50.0 % | +46.7 | 1 / 11 | 0 / 0 | 0 | 0 | 133.5 / 79.3 | 2.92 |
+| 2026-11-25 23:01 | column-locks-v2-10972 | `team.yml` (`b9e30f6c4bf1`) | 10972 | 50 | 97.8 % / 63.0 % | +34.8 | 0 / 4 | 0 / 0 | 0 | 0 | 139.3 / 83.2 | 2.92 |
+| 2026-11-25 23:04 | column-locks-v2-331356 | `team.yml` (`b9e30f6c4bf1`) | 331356 | 50 | 99.0 % / 69.0 % | +30.0 | 0 / 3 | 0 / 0 | 0 | 0 | 136.9 / 76.2 | 2.92 |
+| 2026-11-25 23:08 | column-locks-v2-475653 | `team.yml` (`b9e30f6c4bf1`) | 475653 | 50 | 95.5 % / 36.4 % | +59.1 | 0 / 8 | 0 / 0 | 0 | 0 | 136.0 / 73.1 | 2.92 |
 
 Notes on the runs:
 
@@ -78,3 +100,32 @@ Notes on the runs:
   recorded in [LAB.md](LAB.md) and [lab/results.jsonl](lab/results.jsonl). Over the five seeds the best configuration per column nets
   445 of 457 dirty cells (fixed minus broken), against 385 for the stages in the three fights above. No held-out seed was used. The next team version
   is built from it and measured here with full fights.
+- J4, 2026-11-26: candidate teams built from the column lab, five tuning seeds each, one run per seed. Second lab round first
+  (runs 57 to 67 in [LAB.md](LAB.md)): of the models under 1 GB only `qwen2.5-coder:1.5b` repairs dates and categories at
+  all well; `gemma3:1b` and `llama3.2:1b` are out. Three candidates, same stage layout (junk, two sweeps, amount, a `route` on
+  vendor to a keep stage or a fixer, category, date, note):
+
+  | Candidate | Models | GB | Mean net repair | Mean delta | Lowest delta | Mean broken | Mean seconds | Junk / dup kept, dropped, failed |
+  |---|---|---|---|---|---|---|---|---|
+  | `teams/max-delta.yml` | `qwen2.5:1.5b` + `qwen2.5:3b` | 2.92 | 96.7 % | +40.9 | +29.0 | 0.4 | 142.6 | 0 |
+  | `teams/one-model-3b.yml` | `qwen2.5:3b` | 1.93 | 86.1 % | +30.2 | +7.6 | 4.6 | 201.2 | 0 |
+  | `teams/one-model-coder.yml` | `qwen2.5-coder:1.5b` | 0.99 | 87.2 % | +36.0 | +25.0 | 1.8 | 100.8 | 1 junk row kept (886617) |
+  | `teams/column-locks.yml` (v2, run as `team.yml`) | `qwen2.5:1.5b` + `qwen2.5:3b` | 2.92 | 97.1 % | +42.2 | +30.0 | 0.2 | 136.3 | 0 |
+
+  Choice (pre-registered rule: higher mean delta first, GB only within 1.0 point): the two-model layout wins by 4.9 points
+  over the next candidate and is the only one that repairs more than 90 % on every seed. One-model `qwen2.5:3b` is slower than
+  the two-model team (its `sweep` stages write about 3,500 completion tokens per 55 rows, against about 700 for `qwen2.5:1.5b`)
+  and broke more clean cells. `qwen2.5-coder:1.5b` is the pound-for-pound option (a third of the weight, two thirds of the
+  time) but loses 9.5 points of net repair and kept a junk row once. The losers stay in `teams/` as evidence.
+
+  `max-delta-475653` broke the request limit: one `sweep` request of 20 rows reached 3,960 tokens (1,360 prompt + 2,600
+  completion) because the model repeated its answer, 173 objects for 20 rows, until it hit `max_tokens`. Every other request in
+  these 15 fights stayed under 3,300 (largest 3,070). The run is in the table above; its card and log are kept in
+  [over-limit/](over-limit/) and do not count. The fix is the v2 file: sweep batches of 15 and 12 and vendor-keep batches of 15,
+  so prompt plus `max_tokens` cannot pass about 3,100 tokens. v2 was then run five times as `team.yml`: largest request 1,406
+  tokens; against `max-delta` its net repair was the same on three seeds, 1.1 points lower on 961767 and 3.2 points higher on
+  10972.
+
+  The stock team's net repair on the same seed moved between runs by up to 11.5 points (886617: 52.9 % to 64.4 % over five
+  runs; 961767: 48.9 % to 58.9 % over four), so a single-seed delta carries that much noise. Net repair of the team itself is
+  the steadier number for comparing candidates.

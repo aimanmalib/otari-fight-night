@@ -34,9 +34,9 @@ through the Otari gateway to Ollama on the same laptop, so the card can show whe
 | Part | State |
 |---|---|
 | Kit history | Joined: the referee commit `c90c3df` from the kit's `main` is an ancestor of this repo's `main`, so a card made here can pass the organizers' `check-card` |
-| Team (`team.yml` + `prompts/`) | First version: `column-locks` ([teams/column-locks.yml](teams/column-locks.yml), prompts in [prompts/column-locks/](prompts/column-locks/)). Junk rows and duplicate copies are removed first, then one stage per column. Not tuned yet and not final |
-| Fight cards | One smoke run of the kit's default team (below) and three fights of the first `column-locks` version, all listed in [evidence/EXPERIMENTS.md](evidence/EXPERIMENTS.md) |
-| Column lab | 56 single-column runs on the five tuning seeds, straight to Ollama, in [evidence/LAB.md](evidence/LAB.md). They pick a model, batch size and prompt per column for the next team version; no fight yet uses them |
+| Team (`team.yml` + `prompts/`) | Second version: `column-locks` v2 ([teams/column-locks.yml](teams/column-locks.yml), prompts in [prompts/column-locks/](prompts/column-locks/)), chosen from three candidates on the five tuning seeds. Junk rows and duplicate copies are removed first, then one stage per column; a `route` sends vendor names that are already right to a stage that may only trim spaces. Two models (`qwen2.5:1.5b` and `qwen2.5:3b`, 2.92 GB). Not final: the stress and held-out seeds come next |
+| Fight cards | One smoke run of the kit's default team (below), three fights of the first version, 15 fights of three candidate teams and five of v2, all listed in [evidence/EXPERIMENTS.md](evidence/EXPERIMENTS.md). One candidate fight broke the 3,300-token request limit; it is listed and kept apart in [evidence/over-limit/](evidence/over-limit/) |
+| Column lab | 67 single-column runs on the five tuning seeds, straight to Ollama, in [evidence/LAB.md](evidence/LAB.md). The first 56 pick a model, batch size and prompt per column; runs 57 to 67 test whether one model, or one under 1 GB, can do every column |
 | `SUBMISSION.md` | The kit's form. Section 2 opens with a note on the card's refused-deletes row; the rest is filled from the final run, not before |
 
 ## A real fight on this laptop
@@ -93,7 +93,7 @@ make check-card CARD=evidence/cards/<card>.json      # the organizers' card chec
 
 ## Limits
 
-- The team is a first version, measured on three seeds only (one tuning seed, two stress seeds). The held-out seeds have not been run, so nothing on this page claims a final result yet.
+- The team is measured on the five tuning seeds only, the same seeds its configuration was tuned on. The stress and held-out seeds have not been run with it, so nothing on this page claims a final result yet.
 - One fight is a noisy measurement: the stock team's score on the same seed changes from run to run. The final write-up will show
   several stock reruns on one seed so the delta can be read against that spread.
 - Everything is measured on one laptop with a 6 GB GPU. The organizers rerun the top entries on their own 16 GB machine with their own
