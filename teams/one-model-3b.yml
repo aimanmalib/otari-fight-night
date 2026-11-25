@@ -1,5 +1,5 @@
 # Candidate (i): the same stages as teams/max-delta.yml, every stage on qwen2.5:3b (one model, 1.93 GB).
-# Amount runs 10 rows per request (lab: same fixes as qwen2.5:1.5b with 5).
+# Amount runs 10 rows per request (lab: same fixes as qwen2.5:1.5b with 5); vendor-keep runs 10 rows per request.
 name: one-model-3b
 stages:
   - name: junk-split            # code: only rows with an empty id reach `junk`
@@ -78,7 +78,7 @@ stages:
     type: vote
     models: [qwen2.5:3b]
     column: vendor
-    batch: 20
+    batch: 10        # lab: 10 rows per request fix more than 20 with this model
     prompt: ../prompts/column-locks/vendor-keep.md
   - name: vendor-fix            # one row per request: with more, the model copies a neighbour's vendor
     type: vote
