@@ -107,24 +107,30 @@ Notes on the runs:
 
   | Candidate | Models | GB | Mean net repair | Mean delta | Lowest delta | Mean broken | Mean seconds | Junk / dup kept, dropped, failed |
   |---|---|---|---|---|---|---|---|---|
-  | `teams/max-delta.yml` | `qwen2.5:1.5b` + `qwen2.5:3b` | 2.92 | 96.7 % | +40.9 | +29.0 | 0.4 | 142.6 | 0 |
+  | `teams/max-delta.yml` (n=4: 475653 over the request limit, not counted) | `qwen2.5:1.5b` + `qwen2.5:3b` | 2.92 | 97.0 % | +34.95 | +29.0 | 0.5 | 140.0 | 0 |
   | `teams/one-model-3b.yml` | `qwen2.5:3b` | 1.93 | 86.1 % | +30.2 | +7.6 | 4.6 | 201.2 | 0 |
   | `teams/one-model-coder.yml` | `qwen2.5-coder:1.5b` | 0.99 | 87.2 % | +36.0 | +25.0 | 1.8 | 100.8 | 1 junk row kept (886617) |
   | `teams/column-locks.yml` (v2, run as `team.yml`) | `qwen2.5:1.5b` + `qwen2.5:3b` | 2.92 | 97.1 % | +42.2 | +30.0 | 0.2 | 136.3 | 0 |
 
-  Choice (pre-registered rule: higher mean delta first, GB only within 1.0 point): the two-model layout wins by 4.9 points
-  over the next candidate and is the only one that repairs more than 90 % on every seed. One-model `qwen2.5:3b` is slower than
-  the two-model team (its `sweep` stages write about 3,500 completion tokens per 55 rows, against about 700 for `qwen2.5:1.5b`)
-  and broke more clean cells. `qwen2.5-coder:1.5b` is the pound-for-pound option (a third of the weight, two thirds of the
-  time) but loses 9.5 points of net repair and kept a junk row once. The losers stay in `teams/` as evidence.
+  Means are over the five tuning seeds, except `max-delta`: its 475653 run broke the request limit (see below) and is left
+  out, so its row is over four seeds.
+
+  Choice (pre-registered rule: higher mean delta first, GB only within 1.0 point): v2 has the highest mean delta of every
+  candidate, +42.2 over five valid seeds, and kept no junk or duplicate row. `qwen2.5-coder:1.5b` has the next mean delta
+  (+36.0) but loses under the same rule because it kept one junk row (886617). One-model `qwen2.5:3b` has the lowest mean
+  delta (+30.2), is slower than the two-model teams (its `sweep` stages write about 3,500 completion tokens per 55 rows,
+  against about 700 for `qwen2.5:1.5b`) and broke more clean cells. On the four seeds where `max-delta` has a valid run,
+  `max-delta` against `qwen2.5-coder:1.5b` is +34.95 to +31.9 in mean delta and 97.0 % to 87.7 % in net repair; v2 on the
+  same four seeds is +37.95 and 97.5 %. `qwen2.5-coder:1.5b` is the pound-for-pound option (a third of the weight, two thirds
+  of the time). The losers stay in `teams/` as evidence.
 
   `max-delta-475653` broke the request limit: one `sweep` request of 20 rows reached 3,960 tokens (1,360 prompt + 2,600
   completion) because the model repeated its answer, 173 objects for 20 rows, until it hit `max_tokens`. Every other request in
   these 15 fights stayed under 3,300 (largest 3,070). The run is in the table above; its card and log are kept in
   [over-limit/](over-limit/) and do not count. The fix is the v2 file: sweep batches of 15 and 12 and vendor-keep batches of 15,
   so prompt plus `max_tokens` cannot pass about 3,100 tokens. v2 was then run five times as `team.yml`: largest request 1,406
-  tokens; against `max-delta` its net repair was the same on three seeds, 1.1 points lower on 961767 and 3.2 points higher on
-  10972.
+  tokens; against `max-delta` on the four seeds where it has a valid run, its net repair was the same on 886617 and 331356, 1.1
+  points lower on 961767 and 3.2 points higher on 10972.
 
   The stock team's net repair on the same seed moved between runs by up to 11.5 points (886617: 52.9 % to 64.4 % over five
   runs; 961767: 48.9 % to 58.9 % over four), so a single-seed delta carries that much noise. Net repair of the team itself is
