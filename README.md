@@ -36,7 +36,7 @@ through the Otari gateway to Ollama on the same laptop, so the card can show whe
 | Kit history | Joined: the referee commit `c90c3df` from the kit's `main` is an ancestor of this repo's `main`, so a card made here can pass the organizers' `check-card` |
 | Team (`team.yml` + `prompts/`) | First version: `column-locks` ([teams/column-locks.yml](teams/column-locks.yml), prompts in [prompts/column-locks/](prompts/column-locks/)). Junk rows and duplicate copies are removed first, then one stage per column. Not tuned yet and not final |
 | Fight cards | One smoke run of the kit's default team (below) and three fights of the first `column-locks` version, all listed in [evidence/EXPERIMENTS.md](evidence/EXPERIMENTS.md) |
-| `SUBMISSION.md` | The kit's blank form. It gets filled from the final run, not before |
+| `SUBMISSION.md` | The kit's form. Section 2 opens with a note on the card's refused-deletes row; the rest is filled from the final run, not before |
 
 ## A real fight on this laptop
 
