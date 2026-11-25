@@ -98,6 +98,34 @@ those single cells repeat.
 Junk and duplicate handling is not in the lab: the fights measure it directly, and all three column-locks fights kept
 0 junk rows and 0 duplicates.
 
+## Second round (J4): one model for the whole team
+
+The best configuration above uses two models (2.92 GB). Pound for pound counts net repair per GB, so the second round
+asked whether one model can do every column. Every run is on the five tuning seeds; category runs set the vendor to
+its right value first (`--clean vendor`), as in the team. Runs 57 to 67 in the table below.
+
+| Model | Size | date b10 (net/111) | category b1 (net/127) | Other columns |
+|---|---|---|---|---|
+| `qwen2.5:3b` | 1.93 GB | 109 (run 54) | 127 (run 55) | vendor keep at b20: 82/90, 3 rows lost (run 64); at b10: 84/90 (run 42) |
+| `qwen2.5:1.5b` | 0.99 GB | 82 (run 57) | 119 (run 58) | |
+| `qwen2.5-coder:1.5b` | 0.99 GB | **111** (run 59) | 103: 105 fixed, 2 broken (run 60) | amount b5 86/90, 0 broken (run 65); vendor route b1 + keep b20 82/90 (run 66); note b1 20: 25 fixed, 5 broken (run 67) |
+| `gemma3:1b` | 0.81 GB | no result: a request ran past the 120-second timeout and the run stopped | 19 (run 61), 475 s | |
+| `llama3.2:1b` | 1.32 GB | 0: 90 of 250 rows not answered in a usable form (run 62) | 42: 63 fixed, 21 broken (run 63) | |
+
+What this says:
+
+1. `gemma3:1b` and `llama3.2:1b` are out: neither repairs dates or categories, and both are several times slower per
+   row than the 1.5b models.
+2. `qwen2.5-coder:1.5b` is the only model under 1 GB that comes close. It is the best date model measured (111/111),
+   and as good as `qwen2.5:1.5b` on amounts, but weaker on categories (103 against 127 for `qwen2.5:3b`) and on notes.
+   Summed over the five columns it nets about 402 cells on these seeds, against about 445 for the two-model
+   configuration and about 440 for `qwen2.5:3b` alone.
+3. For `qwen2.5:3b` alone, the vendor keep stage works better at 10 rows per request than at 20.
+
+These sums are lab estimates. Three candidate teams go to full fights on the five tuning seeds: `teams/max-delta.yml`
+(the two-model configuration), `teams/one-model-3b.yml` and `teams/one-model-coder.yml`. The keep prompt used by
+the teams is `prompts/column-locks/vendor-keep.md`, a copy of `prompts/lab/vendor-keep2.md`.
+
 ## Every run
 
 | Run | Column | Label | Configuration | Prompt (sha) | Seeds | Fixed | Broken | Lost | Net | Seconds | Max tokens |
@@ -158,3 +186,14 @@ Junk and duplicate handling is not in the lab: the fights measure it directly, a
 | 54 | date | final-best | `qwen2.5:3b` b10 | `column-locks/date.md` (0f1030360a62) | 5 | 109/111 | 0/139 | 0 | 109 | 113.9 | 1414 |
 | 55 | category | final-best | `qwen2.5:3b` b1 | `column-locks/category.md` (2afeb8be0344) | 5 | 127/127 | 0/123 | 0 | 127 | 169.5 | 485 |
 | 56 | note | final-best | `qwen2.5:3b` b1 | `column-locks/note.md` (e1073a774b36) | 5 | 33/39 | 1/211 | 0 | 32 | 148.3 | 386 |
+| 57 | date | j4-small-date-b10 | `qwen2.5:1.5b` b10 | `column-locks/date.md` (0f1030360a62) | 5 | 82/111 | 0/139 | 0 | 82 | 85.8 | 1473 |
+| 58 | category | j4-small-cat-b1 | `qwen2.5:1.5b` b1 | `column-locks/category.md` (2afeb8be0344) | 5 | 119/127 | 0/123 | 0 | 119 | 105.6 | 566 |
+| 59 | date | j4-small-date-b10 | `qwen2.5-coder:1.5b` b10 | `column-locks/date.md` (0f1030360a62) | 5 | 111/111 | 0/139 | 0 | 111 | 86.1 | 1462 |
+| 60 | category | j4-small-cat-b1 | `qwen2.5-coder:1.5b` b1 | `column-locks/category.md` (2afeb8be0344) | 5 | 105/127 | 2/123 | 0 | 103 | 126.0 | 495 |
+| 61 | category | j4-small-cat-b1 | `gemma3:1b` b1 | `column-locks/category.md` (2afeb8be0344) | 5 | 19/127 | 0/123 | 1 | 19 | 475.4 | 737 |
+| 62 | date | j4-small-date-b10 | `llama3.2:1b` b10 | `column-locks/date.md` (0f1030360a62) | 5 | 0/111 | 0/139 | 90 | 0 | 201.6 | 2298 |
+| 63 | category | j4-small-cat-b1 | `llama3.2:1b` b1 | `column-locks/category.md` (2afeb8be0344) | 5 | 63/127 | 21/123 | 0 | 42 | 462.1 | 741 |
+| 64 | vendor | j4-3b-keep2-b20 | `qwen2.5:3b` b1 route + keep `qwen2.5:3b` `vendor-keep2.md` b20 | `column-locks/vendor.md` (4277e78576c1) | 5 | 82/90 | 0/160 | 3 | 82 | 105.3 | 1700 |
+| 65 | amount | j4-coder-amount-b5 | `qwen2.5-coder:1.5b` b5 | `column-locks/amount.md` (edb6c2c0612f) | 5 | 86/90 | 0/160 | 0 | 86 | 47.2 | 850 |
+| 66 | vendor | j4-coder-vendor | `qwen2.5-coder:1.5b` b1 route + keep `qwen2.5-coder:1.5b` `vendor-keep2.md` b20 | `column-locks/vendor.md` (4277e78576c1) | 5 | 82/90 | 0/160 | 0 | 82 | 66.9 | 1808 |
+| 67 | note | j4-coder-note-b1 | `qwen2.5-coder:1.5b` b1 | `column-locks/note.md` (e1073a774b36) | 5 | 25/39 | 5/211 | 0 | 20 | 46.2 | 337 |
