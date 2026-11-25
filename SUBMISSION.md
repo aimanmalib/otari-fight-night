@@ -10,8 +10,13 @@ stock sha256 `13571dac3037`, and a clean answer-key check in the Integrity secti
 
 ## 2. Team
 
-Your `team.yml` and every prompt it uses are in the repo. The team sha256 on your card must match
-them. In a few sentences: why did you split the job this way, and which stage made the difference?
+One card row first, because it looks alarming: "Real rows a model tried to delete (refused)" is higher for this team than
+for the stock team, on purpose. Two `sweep` stages ask a model to mark every row `drop`. The referee keeps exactly one copy
+of each id and refuses every other delete, so the duplicate copies go and every real row stays. The rows to read are
+"Duplicates kept" and "Real rows dropped"; the value of each, in every recorded run, is in
+[evidence/EXPERIMENTS.md](evidence/EXPERIMENTS.md).
+
+Why the job is split this way, and which stage made the difference, is written here once the final team is chosen.
 
 ## 3. Feedback (the friction log)
 

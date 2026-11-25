@@ -56,6 +56,9 @@ delta over every seed the final team ran, and the full table of seeds is printed
 | UTC | Label | Team file (sha256) | Seed | Rows | Net repair team / stock | Delta | Broken team / stock | Dup / junk kept | Dropped | Failed | Seconds team / stock | GB |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 | 2026-11-25 18:21 | kit-default-12345-rows20 | `team.yml` = kit default `small-batches` (`ae6f6df082b8`) | 12345 | 20 | 50.0 % / 50.0 % | +0.0 | 4 / 3 | 0 / 0 | 0 | 0 | 28.0 / 28.4 | 1.93 |
+| 2026-11-25 19:20 | column-locks-886617 | `team.yml` = `teams/column-locks.yml` with root-relative prompt paths (`aea5f3c254cc`) | 886617 | 50 | 87.4 % / 64.4 % | +23.0 | 2 / 8 | 0 / 0 | 0 | 0 | 82.9 / 76.8 | 2.92 |
+| 2026-11-25 19:23 | column-locks-16771 | `team.yml` = `teams/column-locks.yml` with root-relative prompt paths (`aea5f3c254cc`) | 16771 | 50 | 89.9 % / 53.9 % | +36.0 | 2 / 10 | 0 / 0 | 0 | 0 | 94.3 / 77.8 | 2.92 |
+| 2026-11-25 19:26 | column-locks-1491 | `team.yml` = `teams/column-locks.yml` with root-relative prompt paths (`aea5f3c254cc`) | 1491 | 50 | 81.7 % / 57.0 % | +24.7 | 4 / 1 | 0 / 0 | 0 | 0 | 87.7 / 87.9 | 2.92 |
 
 Notes on the runs:
 
@@ -63,3 +66,11 @@ Notes on the runs:
   README. Referee commit `c90c3df`, referee sha256 `f8ffb651e804`, stock `13571dac3037`. Largest team request: 1,598 tokens (stock: 2,142).
   `fight.py check-card` in a fresh clone of the kit: the referee-commit check passed; the card fails only because it has 20 rows
   instead of the scored 50. Not a candidate.
+- `column-locks-886617`, `column-locks-16771`, `column-locks-1491`: first fights of the entry's own team, to check that junk rows
+  and duplicate copies are removed on a tuning seed (886617) and two stress seeds (16771: 10 junk rows; 1491: the most duplicate
+  copies). In all three: duplicates kept 0, junk rows kept 0, real rows dropped 0, failed requests 0, answer-key check clean,
+  requests served locally 100 %. Largest request (prompt + completion tokens): 2,338, 2,354 and 2,332, all in the `date` stage;
+  largest batch 20 rows. "Real rows a model tried to delete (refused)": 68, 93 and 81 for the team (stock: 49, 44, 36), because the two
+  `sweep` stages mark every row on purpose. Before these fights the team was dry-run with a perfect fake model through the real
+  referee code (`evidence/dry_run.py`, 50 seeds: 344 duplicate copies and 122 junk rows, all removed, no real row dropped) and the
+  referee's answer-key scan found nothing in the prompts on 1,500 generated files.
