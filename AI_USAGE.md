@@ -11,6 +11,7 @@ mine.
 |---|---|---|
 | `team.yml`, `teams/*.yml`, `prompts/` | coding agent | the kit's `AGENTS.md` ("What you may edit") and the event's AI policy |
 | Fights on the laptop, copying cards and logs into `evidence/` | coding agent, over SSH to my laptop | same |
+| Column lab runs on the laptop (`evidence/lab/lab.py`, results in `evidence/LAB.md`) | coding agent, over SSH to my laptop | same |
 | `README.md`, `AI_USAGE.md`, `evidence/*.md`, the drafts of `SUBMISSION.md` sections 1 and 2 | coding agent | `AGENTS.md`: the agent may draft `SUBMISSION.md` |
 | Diagrams in `docs/media/` | coding agent, drawn as plain SVG by hand-written code, no image generator | same |
 | Terminal screenshot in `docs/media/` | rendered from the real terminal recording of a fight on my laptop | same |

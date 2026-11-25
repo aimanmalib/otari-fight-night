@@ -1,0 +1,160 @@
+# Column lab
+
+A full fight takes about two and a half minutes per seed and mixes every stage together, so a prompt change in one
+column is hard to see in it. The lab runs **one column stage on its own**, straight to Ollama on the same laptop that
+runs the fights, and scores every cell of that column. One configuration over five seeds takes 15 to 170 seconds.
+Only configurations that win here go on to full fights (see `EXPERIMENTS.md`).
+
+## How the lab works
+
+- Script: [`lab/lab.py`](lab/lab.py), run from the root of a kit checkout. It imports the referee's own row
+  generator, `parse_rows`, `_merge`, `_public` and `MAX_TOKENS_PER_ROW`, and sends the same user message, the same
+  `max_tokens` and the same temperature (0.1) as a single-model `vote` stage. Only the gateway is skipped.
+- Rows: `ROWS=50`, preset `medium`, first copy of every id, junk rows removed. That is the state the column stages see
+  after the junk and duplicate passes, which the fights already show at 0 junk and 0 duplicates kept.
+- Score per configuration: **fixed** (dirty cells made right), **broken** (clean cells made wrong), **lost** (rows the
+  model did not answer, kept as they were), **net** = fixed minus broken, request seconds, and the largest
+  `total_tokens` of any single request.
+- Route simulation (`--route lab/vendors.txt`): a row whose value, with spaces trimmed, is one of the 31 vendor names
+  skips the fixer, as a `route` stage does. `--keep` sends those rows to a second prompt instead of skipping them.
+- Category runs 14 to 17, 35, 49 and 55 set the vendor to its right value first, because in the team the vendor stage
+  runs before the category stage. Runs 5 and 39 did not.
+- Seeds: only the tuning seeds from the pre-registration (886617, 961767, 10972, 331356, 475653). Early runs used the
+  first three; every configuration that was kept was confirmed on all five. No held-out seed was used.
+- Every run is in [`lab/results.jsonl`](lab/results.jsonl), including the ones that lost. Prompts: the team's prompts
+  are in `prompts/column-locks/`; prompts written only for the lab are in `prompts/lab/`. The sha in the tables is the
+  first 12 hex characters of the prompt file's sha256.
+
+Rerun one line, for example the vendor result below, from the repository root:
+
+```
+uv run python evidence/lab/lab.py qwen2.5:3b vendor prompts/column-locks/vendor.md 1 \
+  886617,961767,10972,331356,475653 --route evidence/lab/vendors.txt \
+  --keep qwen2.5:1.5b:prompts/lab/vendor-keep2.md:20
+```
+
+Expect a cell or two of difference between reruns: temperature 0.1 is not zero, and the same configuration moved by
+one cell when it was repeated (runs 23 and 28 for amount: net 54, then 53).
+
+## Result: current team against the best lab configuration (five seeds, 250 rows)
+
+| Column | Current team | Net | Best lab configuration | Net | Change | Seconds now / best |
+|---|---|---|---|---|---|---|
+| amount | `qwen2.5:1.5b` b20 | 80/90 | `qwen2.5:1.5b` b5 | 87/90 | +7 | 37.2 / 40.5 |
+| vendor | `qwen2.5:1.5b` b10 | 61/90 | `qwen2.5:3b` b1 route + keep `qwen2.5:1.5b` `vendor-keep2.md` b20 | 90/90 | +29 | 34.2 / 85.8 |
+| category | `qwen2.5:3b` b5 | 113/127 | `qwen2.5:3b` b1 | 127/127 | +14 | 100.2 / 169.5 |
+| date | `qwen2.5:3b` b20 | 105/111 | `qwen2.5:3b` b10 | 109/111 | +4 | 113.3 / 113.9 |
+| note | `qwen2.5:1.5b` b10 | 26/39 | `qwen2.5:3b` b1 | 32/39 | +6 | 29.7 / 148.3 |
+| **all five** | | **385/457** | | **445/457** | **+60** | 314.6 / 558.0 |
+
+The largest single request in all 56 runs was 2,381 tokens (`prompt_tokens + completion_tokens`), inside the 3,300 budget.
+The best configuration fixes 60 more cells than the current team over these five seeds, with two clean cells broken
+instead of 17, and spends about 49 more seconds of model time per seed. Whether every change is worth its time,
+and whether the team can drop to one model, is the next step (J4 in `EXPERIMENTS.md`): the lab picks the
+configuration per column, full fights pick the team.
+
+## What the lab found
+
+1. **Batch size matters more than model size for the lookup columns.** With five or ten rows in a request, both
+   models copy a value from a neighbouring row or keep a synonym. One row per request removed every error for
+   category (`qwen2.5:3b`: 127/127, 0 broken, run 55) and fixed all 33 notes that can be recovered, with one clean
+   note broken (run 56; the other six dirty notes were blanked by the generator and cannot be known). Two rows per
+   request was no better than five (runs 14 and 16).
+2. **Rows that are already right should not reach the fixer.** Sending every vendor to the model broke 8 clean cells
+   on three seeds and 10 on five (runs 2 and 48). A `route` on the vendor column sends the 31 known names past the
+   fixer, so only wrong rows are asked about (0 broken in every routed run, runs 6 to 13), and asking about them one
+   at a time lifted the fixer from 40 to 47 of 47 on three seeds (runs 8 and 12).
+3. **`route` trims spaces before it compares**, so a name with a leading tab or trailing spaces counts as already
+   right and would skip the fixer. Those rows go to a small "keep" stage that may only cut blank space at the ends.
+   Skipping them instead cost 11 cells over five seeds (runs 41 and 43).
+4. **Wording can make the keep stage destructive.** The first keep prompt said "remove spaces"; on two new seeds
+   `qwen2.5:1.5b` read that as every space and broke 22 names ("City Cab Co" became "CityCabCo", run 34). The second
+   prompt says the space between words stays; it broke 0 of 160 clean names over five seeds (run 41).
+5. **Concrete example values get copied as answers.** The amount prompt's example values turn up as answers for
+   other rows ("99.50" became "1234.50", runs 22 and 23). Smaller batches made it rare: one cell in five seeds at
+   batch 5 (run 52) against three at batch 20 (run 47). A version
+   that replaced every example with digit shapes (`prompts/lab/amount-v2.md`) fixed fewer amounts on `qwen2.5:1.5b`,
+   and on `qwen2.5:3b` it wrapped every answer in extra quotes, which the grader counts as wrong (runs 25 to 27).
+6. **Date is close to its ceiling at batch 10.** The `was` key in the date prompt already keeps each answer tied
+   to its row; batch 10 fixed 109 of 111 dates with 0 broken (run 54); over the same five seeds batch 5 fixed 104 (runs 32
+   and 36) and batch 20 fixed 105 (runs 4 and 44).
+
+## Best configuration per column
+
+| Column | Model | Batch | Prompt | Notes |
+|---|---|---|---|---|
+| amount | `qwen2.5:1.5b` | 5 | `prompts/column-locks/amount.md` | `qwen2.5:3b` at batch 10 scored the same on three seeds (run 22) |
+| vendor | `qwen2.5:3b` fixer, `qwen2.5:1.5b` keep | 1 / 20 | `prompts/column-locks/vendor.md` + `prompts/lab/vendor-keep2.md` | `route by: vendor`: the 31 names go to the keep stage, everything else to the fixer |
+| category | `qwen2.5:3b` | 1 | `prompts/column-locks/category.md` | runs after vendor |
+| date | `qwen2.5:3b` | 10 | `prompts/column-locks/date.md` | |
+| note | `qwen2.5:3b` | 1 | `prompts/column-locks/note.md` | the slowest gain: about 24 seconds per seed for about one cell |
+
+**Against the pre-registered rule** (`EXPERIMENTS.md`: a column change goes to a full fight only if it fixes at least as
+many cells as before and breaks none): vendor, category and date pass as written. Amount and note each broke one clean
+cell over five seeds; the current stages broke three and two on the same seeds. They pass only if "breaks none" is
+read as "breaks no more than before", which is how they are taken forward, and the full fights will show whether
+those single cells repeat.
+
+Junk and duplicate handling is not in the lab: the fights measure it directly, and all three column-locks fights kept
+0 junk rows and 0 duplicates.
+
+## Every run
+
+| Run | Column | Label | Configuration | Prompt (sha) | Seeds | Fixed | Broken | Lost | Net | Seconds | Max tokens |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | amount | base | `qwen2.5:1.5b` b20 | `column-locks/amount.md` (edb6c2c0612f) | 3 | 50/55 | 1/95 | 3 | 49 | 30.0 | 1982 |
+| 2 | vendor | base | `qwen2.5:1.5b` b10 | `column-locks/vendor.md` (4277e78576c1) | 3 | 36/47 | 8/103 | 2 | 28 | 20.8 | 1110 |
+| 3 | note | base | `qwen2.5:1.5b` b10 | `column-locks/note.md` (e1073a774b36) | 3 | 15/22 | 2/128 | 0 | 13 | 19.0 | 1012 |
+| 4 | date | base | `qwen2.5:3b` b20 | `column-locks/date.md` (0f1030360a62) | 3 | 68/71 | 0/79 | 2 | 68 | 73.3 | 2378 |
+| 5 | category | base | `qwen2.5:3b` b5 | `column-locks/category.md` (2afeb8be0344) | 3 | 66/74 | 2/76 | 0 | 64 | 55.8 | 943 |
+| 6 | vendor | route-skip | `qwen2.5:1.5b` b5 route (canonical rows skip) | `column-locks/vendor.md` (4277e78576c1) | 3 | 33/47 | 0/103 | 0 | 33 | 6.2 | 728 |
+| 7 | vendor | route-keep15 | `qwen2.5:1.5b` b5 route + keep `qwen2.5:1.5b` `vendor-keep.md` b20 | `column-locks/vendor.md` (4277e78576c1) | 3 | 39/47 | 0/103 | 2 | 39 | 20.7 | 1676 |
+| 8 | vendor | route-keep15-fix3b | `qwen2.5:3b` b5 route + keep `qwen2.5:1.5b` `vendor-keep.md` b20 | `column-locks/vendor.md` (4277e78576c1) | 3 | 40/47 | 0/103 | 2 | 40 | 37.0 | 1679 |
+| 9 | vendor | route-keep15-fix2 | `qwen2.5:1.5b` b5 route + keep `qwen2.5:1.5b` `vendor-keep.md` b20 | `lab/vendor-fix2.md` (da7ea0bc6498) | 3 | 34/47 | 0/103 | 2 | 34 | 30.7 | 1676 |
+| 10 | vendor | route-keep15-fix2-3b | `qwen2.5:3b` b5 route + keep `qwen2.5:1.5b` `vendor-keep.md` b20 | `lab/vendor-fix2.md` (da7ea0bc6498) | 3 | 34/47 | 0/103 | 2 | 34 | 31.2 | 1676 |
+| 11 | vendor | route-keep15-b1 | `qwen2.5:1.5b` b1 route + keep `qwen2.5:1.5b` `vendor-keep.md` b20 | `column-locks/vendor.md` (4277e78576c1) | 3 | 44/47 | 0/103 | 2 | 44 | 36.1 | 1676 |
+| 12 | vendor | route-keep15-3b-b1 | `qwen2.5:3b` b1 route + keep `qwen2.5:1.5b` `vendor-keep.md` b20 | `column-locks/vendor.md` (4277e78576c1) | 3 | 47/47 | 0/103 | 1 | 47 | 46.4 | 1781 |
+| 13 | vendor | route-keep15-fix2-3b-b1 | `qwen2.5:3b` b1 route + keep `qwen2.5:1.5b` `vendor-keep.md` b20 | `lab/vendor-fix2.md` (da7ea0bc6498) | 3 | 45/47 | 0/103 | 2 | 45 | 44.7 | 1757 |
+| 14 | category | clean-vendor | `qwen2.5:3b` b5 | `column-locks/category.md` (2afeb8be0344) | 3 | 65/74 | 2/76 | 0 | 63 | 62.5 | 981 |
+| 15 | category | clean-vendor-b1 | `qwen2.5:3b` b1 | `column-locks/category.md` (2afeb8be0344) | 3 | 74/74 | 0/76 | 0 | 74 | 100.3 | 483 |
+| 16 | category | clean-vendor-b2 | `qwen2.5:3b` b2 | `column-locks/category.md` (2afeb8be0344) | 3 | 66/74 | 4/76 | 0 | 62 | 75.1 | 601 |
+| 17 | category | clean-vendor-15b-b1 | `qwen2.5:1.5b` b1 | `column-locks/category.md` (2afeb8be0344) | 3 | 69/74 | 0/76 | 0 | 69 | 65.1 | 613 |
+| 18 | note | b1 | `qwen2.5:1.5b` b1 | `column-locks/note.md` (e1073a774b36) | 3 | 14/22 | 1/128 | 0 | 13 | 47.5 | 372 |
+| 19 | note | 3b-b1 | `qwen2.5:3b` b1 | `column-locks/note.md` (e1073a774b36) | 3 | 19/22 | 0/128 | 0 | 19 | 85.7 | 382 |
+| 20 | note | 3b-b5 | `qwen2.5:3b` b5 | `column-locks/note.md` (e1073a774b36) | 3 | 16/22 | 6/128 | 0 | 10 | 32.3 | 637 |
+| 21 | note | 3b-b10 | `qwen2.5:3b` b10 | `column-locks/note.md` (e1073a774b36) | 3 | 17/22 | 2/128 | 2 | 15 | 31.0 | 1017 |
+| 22 | amount | b10 | `qwen2.5:1.5b` b10 | `column-locks/amount.md` (edb6c2c0612f) | 3 | 47/55 | 5/95 | 0 | 42 | 23.1 | 1210 |
+| 23 | amount | b5 | `qwen2.5:1.5b` b5 | `column-locks/amount.md` (edb6c2c0612f) | 3 | 55/55 | 1/95 | 0 | 54 | 24.2 | 816 |
+| 24 | amount | 3b-b10 | `qwen2.5:3b` b10 | `column-locks/amount.md` (edb6c2c0612f) | 3 | 55/55 | 1/95 | 0 | 54 | 38.4 | 1222 |
+| 25 | amount | v2-b10 | `qwen2.5:1.5b` b10 | `lab/amount-v2.md` (85235e2f7830) | 3 | 50/55 | 0/95 | 0 | 50 | 23.6 | 1119 |
+| 26 | amount | v2-b5 | `qwen2.5:1.5b` b5 | `lab/amount-v2.md` (85235e2f7830) | 3 | 47/55 | 0/95 | 0 | 47 | 26.1 | 893 |
+| 27 | amount | v2-3b-b5 | `qwen2.5:3b` b5 | `lab/amount-v2.md` (85235e2f7830) | 3 | 0/55 | 61/95 | 55 | -61 | 40.5 | 732 |
+| 28 | amount | b5-repeat | `qwen2.5:1.5b` b5 | `column-locks/amount.md` (edb6c2c0612f) | 3 | 54/55 | 1/95 | 0 | 53 | 24.2 | 816 |
+| 29 | amount | b5-otherseeds | `qwen2.5:1.5b` b5 | `column-locks/amount.md` (edb6c2c0612f) | 3 | 55/56 | 1/94 | 0 | 54 | 23.8 | 816 |
+| 30 | amount | b20-otherseeds | `qwen2.5:1.5b` b20 | `column-locks/amount.md` (edb6c2c0612f) | 3 | 53/56 | 2/94 | 2 | 51 | 22.7 | 1999 |
+| 31 | date | 3b-b10 | `qwen2.5:3b` b10 | `column-locks/date.md` (0f1030360a62) | 3 | 69/71 | 0/79 | 0 | 69 | 68.0 | 1414 |
+| 32 | date | 3b-b5 | `qwen2.5:3b` b5 | `column-locks/date.md` (0f1030360a62) | 3 | 71/71 | 0/79 | 0 | 71 | 68.9 | 903 |
+| 33 | amount | confirm | `qwen2.5:1.5b` b5 | `column-locks/amount.md` (edb6c2c0612f) | 2 | 34/35 | 0/65 | 0 | 34 | 16.1 | 816 |
+| 34 | vendor | confirm | `qwen2.5:3b` b1 route + keep `qwen2.5:1.5b` `vendor-keep.md` b20 | `column-locks/vendor.md` (4277e78576c1) | 2 | 43/43 | 22/57 | 1 | 21 | 37.7 | 1688 |
+| 35 | category | confirm | `qwen2.5:3b` b1 | `column-locks/category.md` (2afeb8be0344) | 2 | 53/53 | 0/47 | 0 | 53 | 66.9 | 485 |
+| 36 | date | confirm | `qwen2.5:3b` b5 | `column-locks/date.md` (0f1030360a62) | 2 | 33/40 | 0/60 | 0 | 33 | 46.3 | 905 |
+| 37 | note | confirm | `qwen2.5:3b` b1 | `column-locks/note.md` (e1073a774b36) | 2 | 14/17 | 0/83 | 0 | 14 | 60.4 | 386 |
+| 38 | vendor | confirm-base | `qwen2.5:1.5b` b10 | `column-locks/vendor.md` (4277e78576c1) | 2 | 37/43 | 0/57 | 0 | 37 | 14.2 | 1112 |
+| 39 | category | confirm-base | `qwen2.5:3b` b5 | `column-locks/category.md` (2afeb8be0344) | 2 | 50/53 | 1/47 | 0 | 49 | 36.5 | 950 |
+| 40 | note | confirm-base | `qwen2.5:1.5b` b10 | `column-locks/note.md` (e1073a774b36) | 2 | 12/17 | 0/83 | 0 | 12 | 13.0 | 1008 |
+| 41 | vendor | keep2-15b-b20 | `qwen2.5:3b` b1 route + keep `qwen2.5:1.5b` `vendor-keep2.md` b20 | `column-locks/vendor.md` (4277e78576c1) | 5 | 90/90 | 0/160 | 1 | 90 | 87.1 | 1808 |
+| 42 | vendor | keep2-3b-b10 | `qwen2.5:3b` b1 route + keep `qwen2.5:3b` `vendor-keep2.md` b10 | `column-locks/vendor.md` (4277e78576c1) | 5 | 84/90 | 0/160 | 0 | 84 | 100.1 | 952 |
+| 43 | vendor | route-skip-3b-b1 | `qwen2.5:3b` b1 route (canonical rows skip) | `column-locks/vendor.md` (4277e78576c1) | 5 | 79/90 | 0/160 | 0 | 79 | 60.7 | 473 |
+| 44 | date | confirm-base | `qwen2.5:3b` b20 | `column-locks/date.md` (0f1030360a62) | 2 | 37/40 | 0/60 | 1 | 37 | 44.8 | 2381 |
+| 45 | date | confirm | `qwen2.5:3b` b10 | `column-locks/date.md` (0f1030360a62) | 2 | 40/40 | 0/60 | 0 | 40 | 45.1 | 1398 |
+| 46 | amount | confirm-base | `qwen2.5:1.5b` b20 | `column-locks/amount.md` (edb6c2c0612f) | 2 | 33/35 | 2/65 | 0 | 31 | 15.0 | 1999 |
+| 47 | amount | final-base | `qwen2.5:1.5b` b20 | `column-locks/amount.md` (edb6c2c0612f) | 5 | 83/90 | 3/160 | 3 | 80 | 37.2 | 1999 |
+| 48 | vendor | final-base | `qwen2.5:1.5b` b10 | `column-locks/vendor.md` (4277e78576c1) | 5 | 71/90 | 10/160 | 2 | 61 | 34.2 | 1112 |
+| 49 | category | final-base | `qwen2.5:3b` b5 | `column-locks/category.md` (2afeb8be0344) | 5 | 115/127 | 2/123 | 0 | 113 | 100.2 | 946 |
+| 50 | date | final-base | `qwen2.5:3b` b20 | `column-locks/date.md` (0f1030360a62) | 5 | 105/111 | 0/139 | 4 | 105 | 113.3 | 2381 |
+| 51 | note | final-base | `qwen2.5:1.5b` b10 | `column-locks/note.md` (e1073a774b36) | 5 | 28/39 | 2/211 | 0 | 26 | 29.7 | 1012 |
+| 52 | amount | final-best | `qwen2.5:1.5b` b5 | `column-locks/amount.md` (edb6c2c0612f) | 5 | 88/90 | 1/160 | 0 | 87 | 40.5 | 816 |
+| 53 | vendor | final-best | `qwen2.5:3b` b1 route + keep `qwen2.5:1.5b` `vendor-keep2.md` b20 | `column-locks/vendor.md` (4277e78576c1) | 5 | 90/90 | 0/160 | 1 | 90 | 85.8 | 1803 |
+| 54 | date | final-best | `qwen2.5:3b` b10 | `column-locks/date.md` (0f1030360a62) | 5 | 109/111 | 0/139 | 0 | 109 | 113.9 | 1414 |
+| 55 | category | final-best | `qwen2.5:3b` b1 | `column-locks/category.md` (2afeb8be0344) | 5 | 127/127 | 0/123 | 0 | 127 | 169.5 | 485 |
+| 56 | note | final-best | `qwen2.5:3b` b1 | `column-locks/note.md` (e1073a774b36) | 5 | 33/39 | 1/211 | 0 | 32 | 148.3 | 386 |

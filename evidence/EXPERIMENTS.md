@@ -74,3 +74,7 @@ Notes on the runs:
   `sweep` stages mark every row on purpose. Before these fights the team was dry-run with a perfect fake model through the real
   referee code (`evidence/dry_run.py`, 50 seeds: 344 duplicate copies and 122 junk rows, all removed, no real row dropped) and the
   referee's answer-key scan found nothing in the prompts on 1,500 generated files.
+- Column lab, 2026-11-25 (no fight, no card): 56 single-column runs on the five tuning seeds, straight to Ollama on the same laptop,
+  recorded in [LAB.md](LAB.md) and [lab/results.jsonl](lab/results.jsonl). Over the five seeds the best configuration per column nets
+  445 of 457 dirty cells (fixed minus broken), against 385 for the stages in the three fights above. No held-out seed was used. The next team version
+  is built from it and measured here with full fights.

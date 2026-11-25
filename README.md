@@ -36,6 +36,7 @@ through the Otari gateway to Ollama on the same laptop, so the card can show whe
 | Kit history | Joined: the referee commit `c90c3df` from the kit's `main` is an ancestor of this repo's `main`, so a card made here can pass the organizers' `check-card` |
 | Team (`team.yml` + `prompts/`) | First version: `column-locks` ([teams/column-locks.yml](teams/column-locks.yml), prompts in [prompts/column-locks/](prompts/column-locks/)). Junk rows and duplicate copies are removed first, then one stage per column. Not tuned yet and not final |
 | Fight cards | One smoke run of the kit's default team (below) and three fights of the first `column-locks` version, all listed in [evidence/EXPERIMENTS.md](evidence/EXPERIMENTS.md) |
+| Column lab | 56 single-column runs on the five tuning seeds, straight to Ollama, in [evidence/LAB.md](evidence/LAB.md). They pick a model, batch size and prompt per column for the next team version; no fight yet uses them |
 | `SUBMISSION.md` | The kit's form. Section 2 opens with a note on the card's refused-deletes row; the rest is filled from the final run, not before |
 
 ## A real fight on this laptop
@@ -84,6 +85,9 @@ make check-card CARD=evidence/cards/<card>.json      # the organizers' card chec
   configuration is 50). The final card will be a 50-row run.
 - Every request the team sends must stay under 3,300 tokens (prompt plus completion), with at most 20 rows per batch, because Ollama's
   default context is 4096 tokens and a longer request is cut without an error. The request log of each recorded run is checked for this.
+- Prompt and batch changes are tried one column at a time in [the column lab](evidence/LAB.md) before any full fight. The lab
+  script ([evidence/lab/lab.py](evidence/lab/lab.py)) uses the referee's own row generator, parser and merge, and every lab run
+  is kept in [evidence/lab/results.jsonl](evidence/lab/results.jsonl).
 - Tuning seeds and held-out seeds are fixed in the experiments log before the team's first fight. The held-out seeds are not
   used until the team is chosen.
 
