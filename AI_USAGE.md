@@ -1,8 +1,8 @@
 # Use of AI in this entry
 
-Short version: a coding agent (Claude Code) read the kit, joined the kit history, wrote the README and ran the smoke fight on my
-laptop over SSH. It will also write the prompts and run the tuning fights. The held-out seeds and the rule for picking the team will be
-written down before any held-out run. The video will be my own screen recording with my own voice. The three feedback answers will be
+Short version: a coding agent (Claude Code) read the kit, joined the kit history, wrote the README and the first team and prompts, and
+ran the fights on my laptop over SSH. It will also run the tuning fights. The held-out seeds and the rule for picking the team were
+committed before the team's first fight. The video will be my own screen recording with my own voice. The three feedback answers will be
 mine.
 
 ## What the agent does

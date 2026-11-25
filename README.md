@@ -34,8 +34,8 @@ through the Otari gateway to Ollama on the same laptop, so the card can show whe
 | Part | State |
 |---|---|
 | Kit history | Joined: the referee commit `c90c3df` from the kit's `main` is an ancestor of this repo's `main`, so a card made here can pass the organizers' `check-card` |
-| Team (`team.yml` + `prompts/`) | Not written yet. `team.yml` is still the kit's default `small-batches` team |
-| Fight cards | One smoke run of the kit's default team (below). No card of this entry's own team exists yet |
+| Team (`team.yml` + `prompts/`) | First version: `column-locks` ([teams/column-locks.yml](teams/column-locks.yml), prompts in [prompts/column-locks/](prompts/column-locks/)). Junk rows and duplicate copies are removed first, then one stage per column. Not tuned yet and not final |
+| Fight cards | One smoke run of the kit's default team (below) and three fights of the first `column-locks` version, all listed in [evidence/EXPERIMENTS.md](evidence/EXPERIMENTS.md) |
 | `SUBMISSION.md` | The kit's blank form. It gets filled from the final run, not before |
 
 ## A real fight on this laptop
@@ -89,7 +89,7 @@ make check-card CARD=evidence/cards/<card>.json      # the organizers' card chec
 
 ## Limits
 
-- The entry's own team does not exist yet; nothing on this page claims that it beats the stock team.
+- The team is a first version, measured on three seeds only (one tuning seed, two stress seeds). The held-out seeds have not been run, so nothing on this page claims a final result yet.
 - One fight is a noisy measurement: the stock team's score on the same seed changes from run to run. The final write-up will show
   several stock reruns on one seed so the delta can be read against that spread.
 - Everything is measured on one laptop with a 6 GB GPU. The organizers rerun the top entries on their own 16 GB machine with their own
@@ -98,9 +98,8 @@ make check-card CARD=evidence/cards/<card>.json      # the organizers' card chec
 
 ## Use of AI
 
-A coding agent (Claude Code) read the kit, joined the kit history, wrote this README and ran the smoke fight on my laptop over SSH. It
-will also write the prompts and run the tuning fights. The held-out seeds and the rule for picking the team will be written down before
-any held-out run. The video will be my own screen recording with my own voice. The three feedback answers will be mine. Details:
+A coding agent (Claude Code) read the kit, joined the kit history, wrote this README and the first team and prompts, and ran the fights on my laptop over SSH.
+It will also run the tuning fights. The held-out seeds and the rule for picking the team were committed before the team's first fight. The video will be my own screen recording with my own voice. The three feedback answers will be mine. Details:
 [AI_USAGE.md](AI_USAGE.md).
 
 ## License
