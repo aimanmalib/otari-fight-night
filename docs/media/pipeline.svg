@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="560" viewBox="0 0 1200 560" role="img" aria-label="How a fight runs: a seeded messy CSV goes to the stock team and to this entry's team; every model call passes through the Otari gateway to Ollama on the same laptop; the referee grades both outputs against the hidden clean file and writes the fight card and the request log.">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#8FA79C"/></marker>
+    <marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#E8A23A"/></marker>
+  </defs>
+  <rect width="1200" height="560" rx="16" fill="#12261F"/>
+  <g font-family="Geist, Inter, system-ui, sans-serif" fill="#F4F1EA">
+    <text x="40" y="52" font-size="22" font-weight="700">How a fight runs</text>
+    <text x="40" y="78" font-size="14" fill="#8FA79C">Everything on one laptop. The referee and the stock team come from the kit and are not edited.</text>
+
+    <!-- generator -->
+    <rect x="40" y="118" width="210" height="112" rx="10" fill="none" stroke="#8FA79C" stroke-width="1.5"/>
+    <text x="58" y="148" font-size="16" font-weight="700">Generator</text>
+    <text x="58" y="172" font-size="13" fill="#C9D3CC">seed, 50 rows, preset medium</text>
+    <text x="58" y="194" font-size="13" fill="#C9D3CC">messy.csv: dirty cells,</text>
+    <text x="58" y="214" font-size="13" fill="#C9D3CC">duplicates, junk rows</text>
+
+    <!-- teams -->
+    <rect x="320" y="100" width="250" height="70" rx="10" fill="none" stroke="#8FA79C" stroke-width="1.5"/>
+    <text x="338" y="130" font-size="16" font-weight="700">Stock team</text>
+    <text x="338" y="152" font-size="13" fill="#C9D3CC">teams/stock.yml (kit baseline)</text>
+    <rect x="320" y="186" width="250" height="70" rx="10" fill="#1B352C" stroke="#E8A23A" stroke-width="2"/>
+    <text x="338" y="216" font-size="16" font-weight="700">This entry's team</text>
+    <text x="338" y="238" font-size="13" fill="#F4D9A8">team.yml + prompts/</text>
+
+    <!-- gateway + ollama -->
+    <rect x="640" y="118" width="230" height="112" rx="10" fill="none" stroke="#8FA79C" stroke-width="1.5"/>
+    <text x="658" y="148" font-size="16" font-weight="700">Otari gateway</text>
+    <text x="658" y="172" font-size="13" fill="#C9D3CC">one key per team,</text>
+    <text x="658" y="194" font-size="13" fill="#C9D3CC">logs every request</text>
+    <text x="658" y="214" font-size="13" fill="#C9D3CC">and its token counts</text>
+    <rect x="940" y="118" width="220" height="112" rx="10" fill="none" stroke="#8FA79C" stroke-width="1.5"/>
+    <text x="958" y="148" font-size="16" font-weight="700">Ollama, local</text>
+    <text x="958" y="172" font-size="13" fill="#C9D3CC">public tags only,</text>
+    <text x="958" y="194" font-size="13" fill="#C9D3CC">digests on the card,</text>
+    <text x="958" y="214" font-size="13" fill="#C9D3CC">4096-token context</text>
+
+    <!-- referee + card -->
+    <rect x="320" y="330" width="250" height="96" rx="10" fill="none" stroke="#8FA79C" stroke-width="1.5"/>
+    <text x="338" y="360" font-size="16" font-weight="700">Referee</text>
+    <text x="338" y="384" font-size="13" fill="#C9D3CC">grades each output against</text>
+    <text x="338" y="404" font-size="13" fill="#C9D3CC">the hidden clean file</text>
+    <rect x="640" y="330" width="520" height="96" rx="10" fill="none" stroke="#E8A23A" stroke-width="1.5"/>
+    <text x="658" y="360" font-size="16" font-weight="700">Fight card + request log</text>
+    <text x="658" y="384" font-size="13" fill="#C9D3CC">net repair = (dirty cells fixed − clean cells broken) / dirty cells</text>
+    <text x="658" y="404" font-size="13" fill="#C9D3CC">headline = team minus stock on the same file and machine</text>
+
+    <!-- arrows -->
+    <g stroke="#8FA79C" stroke-width="1.6" fill="none">
+      <path d="M250 160 L316 136" marker-end="url(#a)"/>
+      <path d="M250 190 L316 218" marker-end="url(#b)" stroke="#E8A23A"/>
+      <path d="M570 136 L636 160" marker-end="url(#a)"/>
+      <path d="M570 220 L636 194" marker-end="url(#b)" stroke="#E8A23A"/>
+      <path d="M870 174 L936 174" marker-start="url(#a)" marker-end="url(#a)"/>
+      <path d="M445 256 L445 326" marker-end="url(#a)"/>
+      <path d="M570 378 L636 378" marker-end="url(#a)"/>
+    </g>
+
+    <!-- planned design -->
+    <text x="40" y="478" font-size="14" font-weight="700" fill="#E8A23A">Planned team design (being measured, not final):</text>
+    <text x="40" y="504" font-size="14" fill="#C9D3CC">junk rows routed one at a time → two duplicate sweeps with different batch sizes → one stage per column</text>
+    <text x="40" y="526" font-size="14" fill="#C9D3CC">(date, vendor, amount, category, note), each stage allowed to change only its own column.</text>
+  </g>
+</svg>

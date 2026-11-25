@@ -1,298 +1,115 @@
-# Otari Fight Night
+<p align="center"><img src="docs/media/logo-512.png" width="112" height="112" alt="Otari Fight Night entry logo"></p>
 
-⭐️ Before you start, please star the Otari repo, it helps: https://github.com/mozilla-ai/otari ⭐️
+<h1 align="center">Column Locks · Otari Fight Night</h1>
 
-📝 Register for the jam on DoraHacks: https://dorahacks.io/hackathon/mozilla-jam-sesh-1/detail 📝
+<p align="center"><a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-12261F" alt="License: Apache-2.0"></a> <a href="https://dorahacks.io/hackathon/mozilla-jam-sesh-1"><img src="https://img.shields.io/badge/Mozilla-Otari%20Jam%20Sesh%20%231-E8A23A" alt="Event: Mozilla Otari Jam Sesh #1"></a> <img src="https://img.shields.io/badge/models-local%20Ollama%20only-2F5D4E" alt="Models: local Ollama only"></p>
 
-💬 Then join the Mozilla OSAI Discord through this link: https://discord.gg/TqvzGH9mwz. It gives you the `devs-wilding` role, which is how we reach entrants with updates, answers and results. 💬
+<p align="center"><b>Small local models that each fix one column, through one gateway, on one laptop.</b> · <i>Model kecil tempatan, setiap satu membaiki satu lajur sahaja.</i><br>
+<a href="#run-it">Run it</a> · <a href="#evidence-and-tests">Evidence</a> · <a href="#limits">Limits</a> · <a href="#use-of-ai">Use of AI</a> · <a href="#bahasa-melayu">Bahasa Melayu</a><br>
+Built in Malaysia by <a href="https://aimanmalib.com">Aiman Malib</a></p>
 
-Two teams of local models. One messy spreadsheet. One gateway. Whose team cleans it best on your machine?
+---
 
-[Otari](https://github.com/mozilla-ai/otari) is Mozilla.ai's open-source model gateway, which
-can run as a container on your own machine. Here it sits in front of a few small Ollama models, and
-every model call goes through it. ([otari.ai](https://otari.ai) is the hosted version; this kit
-does not need it.)
+This repository is my entry for the **Mozilla Otari Hackathon - Developers Wilding Jam Sesh #1!** (Mozilla Otari Jam Sesh #1:
+Fight Night, on DoraHacks). It is built on Mozilla.ai's starter kit
+[`mozilla-ai/otari-fight-night`](https://github.com/mozilla-ai/otari-fight-night). The kit's own README, with the full rules
+of the fight, is kept in [docs/KIT-README.md](docs/KIT-README.md).
 
-**The challenge.** A *team* here is a pipeline of models, not people: one short YAML file,
-`team.yml`, that says which model does which part of the job, in what batch sizes, with which
-prompts. The referee (a Python script in this repo) generates a deliberately terrible CSV, runs the
-*stock team* (`teams/stock.yml`, the fixed pipeline everyone is measured against) and then yours on
-the same file and the same hardware, and grades both. Edit `team.yml` and its prompts until yours
-beats the stock team by as much as you can, then submit the fight card that shows it.
-The jam runs online from November 25 to December 2, 2026, 11:59 PM ET, for one $100 prize ([details below](#submit)).
+## The problem and the approach
 
-Bring your coding agent. It will read [AGENTS.md](AGENTS.md), which says what it may edit and what
-gets you disqualified. The fight itself stays local: every model call goes through Otari on your
-machine, and the card proves it.
+A fight hands two teams of local models the same messy spreadsheet of expense rows: dates in mixed formats, vendor names with typos,
+amounts with stray symbols, wrong categories, duplicated rows and junk rows. The referee knows the clean file and scores each team by
+net repair: dirty cells fixed minus clean cells broken, divided by the number of dirty cells. The headline is how far a team beats the
+kit's stock team on the same file and the same machine.
 
-Nothing leaves your machine unless you decide it should, and the card shows which provider served
-every request, taken from the header Otari stamps on each response.
+The stock team asks one model to fix every column of every row at once. My plan is the opposite: split the job so that each stage
+owns exactly one column and may not touch any other, and deal with junk and duplicates in their own stages first. A small model that
+only has to fix dates has less to get wrong, and a stage that cannot see the amount column cannot break it. Every call still goes
+through the Otari gateway to Ollama on the same laptop, so the card can show where the time and tokens went, stage by stage.
 
-```
-Otari Fight Night: CSV cleanup
-  stock: teams/stock.yml (qwen2.5:3b)
-  yours: team.yml (qwen2.5:3b)
-  Ollama 0.40.2, models present
-  Otari 0.54.0 at http://localhost:8000, roster ready
-  preflight qwen2.5:3b: served by ollama in 0.3s
-  dataset: 50 clean rows -> 63 messy rows, preset medium, seed 20261120
-  stock (stock): net repair 40.9% (54/88 fixed, 18 broken) in 130s, 14 requests, 1.93 GB of models, dup kept 0, dropped 0, junk kept 3
-  team (small-batches): net repair 47.7% (57/88 fixed, 15 broken) in 124s, 26 requests, 1.93 GB of models, dup kept 0, dropped 0, junk kept 2
+![How a fight runs: a seeded messy CSV goes to both teams, every model call goes through the Otari gateway to local Ollama, and the referee writes the fight card](docs/media/pipeline.svg)
 
-small-batches net repair 47.7% vs stock 40.9%: +6.8 points.
-wrote fight-card.md, fight-card.json, fight-log.jsonl and data/{stock,team}.clean.csv
-```
+## Where the entry stands today
 
-That is a real run on an M2 Pro with 16 GB, about four minutes end to end. The full card is in
-[examples/fight-card-m2pro-16gb.md](examples/fight-card-m2pro-16gb.md).
+| Part | State |
+|---|---|
+| Kit history | Joined: the referee commit `c90c3df` from the kit's `main` is an ancestor of this repo's `main`, so a card made here can pass the organizers' `check-card` |
+| Team (`team.yml` + `prompts/`) | Not written yet. `team.yml` is still the kit's default `small-batches` team |
+| Fight cards | One smoke run of the kit's default team (below). No card of this entry's own team exists yet |
+| `SUBMISSION.md` | The kit's blank form. It gets filled from the final run, not before |
 
-## You need
+## A real fight on this laptop
 
-- [Otari](https://github.com/mozilla-ai/otari), the gateway every model call goes through. You do
-  not install it: `make fight` pulls the `mzdotai/otari:0.54.0` image and runs it with Docker
-  compose, configured by `otari.yml`. It is the point of the exercise, so it is worth a look at
-  `docker compose logs otari` and the dashboard at http://localhost:8000 once it is up.
-- [Ollama](https://ollama.com) running on the host (`ollama serve`, or the app). This serves the
-  models; Otari sits in front of it.
-- Docker (Desktop or Engine with compose), to run Otari.
-- [uv](https://docs.astral.sh/uv/), to run the referee.
-- `make` (macOS and Linux have it; Windows see below)
+The screenshot below is the terminal of a short real fight (`ROWS=20`, seed 12345) run on my laptop before any team change: the kit's
+default team against the stock team, both on `qwen2.5:3b`. They drew at 50.0 % net repair. It is here to show the loop and the
+machine, not a result. The card and the request log of this run are in
+[evidence/cards/kit-default-12345-rows20.md](evidence/cards/kit-default-12345-rows20.md).
 
-Nothing in this kit talks to a model except through Otari. The referee holds one scoped Otari
-key per team, the dashboard shows every request, and the fight card is built from Otari's usage
-API and response headers.
+![Terminal output of a real ROWS=20 fight on the entrant's laptop: stock 50.0 % against the kit's default team 50.0 %](docs/media/fight-terminal.svg)
+
+Machine on the card: Windows laptop with WSL2, Intel i7-10870H, 12 GB RAM as reported inside WSL2, Nvidia RTX 3060 Laptop GPU (6 GB),
+Ollama 0.40.18, Otari 0.54.0.
 
 ## Run it
 
-```bash
-make fight
-```
-
-First run: writes `.env` with generated keys, starts Otari, pulls the models your team files name
-(the defaults are about 2 GB each), switches them on in Otari, generates the messy file, runs the
-stock team, runs yours, grades both, writes the card. A quick check:
+You need Docker, [Ollama](https://ollama.com) running on the host with `qwen2.5:3b` pulled, and [uv](https://docs.astral.sh/uv/).
 
 ```bash
-ROWS=20 make fight
+git clone https://github.com/aimanmalib/otari-fight-night.git
+cd otari-fight-night
+ROWS=20 make fight                                   # quick loop, about a minute on a laptop GPU
+TEAM=team.yml SEED=12345 PRESET=medium ROWS=50 make fight   # the scored configuration
+make check-card CARD=evidence/cards/<card>.json      # the organizers' card check
 ```
 
-No `make`? The same thing is three commands:
+`make fight` starts the Otari gateway in Docker, generates the messy file from the seed, runs the stock team and `team.yml`, and writes
+`fight-card.md`, `fight-card.json` and `fight-log.jsonl`. Details and troubleshooting are in [docs/KIT-README.md](docs/KIT-README.md).
 
-```
-uv run fight.py init-env
-docker compose up -d
-uv run fight.py
-```
+## How the job will be judged, and where to look
 
-## What you get
-
-- `fight-card.md`: machine specs, stock vs yours (net repair, delta, problems fixed, clean cells
-  broken, duplicates kept, rows dropped, junk kept, seconds, requests, model weights loaded,
-  repair per GB, share of requests served locally), Otari's own per-key usage, and a
-  stage-by-stage table for your team. This is what you
-  submit.
-  Its "Where the work went" table gives each stage's tokens, share of request time and
-  tokens, and which provider served it, so you can see which stage costs the most before you
-  decide whether it earns its place.
-- `fight-card.json`: the same data for the community "what runs on what" table.
-- `fight-log.jsonl`: every request (stage, model, provider, rows in and out, seconds, tokens).
-- `data/team.clean.csv` and `data/stock.clean.csv` next to `data/messy.csv` and `data/golden.csv`,
-  so you can diff what each team got wrong.
-- `runs/<timestamp>/`: every fight saved whole (card, log, data, and a copy of both teams' YAML
-  and prompts), so editing `team.yml` never loses a result. Compare two on the same seed with
-  `uv run fight.py compare runs/<before> runs/<after>`: change in net repair, broken cells, time,
-  requests and tokens. Try `TEAM=teams/no-verifier.yml` against the starter to see whether the
-  check stage earns its time ([one measured pair](examples/verifier-comparison.md)). Runs stay
-  until you delete them; `make reset` keeps them.
-- The Otari dashboard at http://localhost:8000 with one API key per team. Sign in with the admin
-  key from `make keys`.
-
-## The one lever: `team.yml`
-
-Rows flow through stages in order. Four stage types, no code. The shipped `team.yml` is the
-stock team with batches of 5 instead of 10, which on the reference machine was enough to win.
-A bigger example, `teams/triage-and-route.yml`, sorts rows by what is wrong with them and sends
-each kind to a specialist:
-
-```yaml
-name: triage-and-route
-stages:
-  - name: triage          # tag each row with what is wrong with it
-    type: map
-    model: qwen2.5:3b
-    batch: 15
-    prompt: ../prompts/triage.md
-  - name: route           # send each tag to a specialist; rows tagged ok pass through
-    type: route
-    by: tag
-    to: {junk: junk, date: dates, dirty: cleaner}
-  - name: junk
-    type: map
-    model: qwen2.5:3b
-    batch: 20
-    prompt: ../prompts/clean.md
-  - name: dates
-    type: map
-    model: llama3.2:3b
-    batch: 10
-    prompt: ../prompts/dates.md
-  - name: cleaner
-    type: map
-    model: qwen2.5:3b
-    batch: 5
-    prompt: ../prompts/clean.md
-  - name: check           # re-read everything against the clean sample
-    type: verify
-    model: qwen2.5:3b
-    batch: 10
-    prompt: ../prompts/check.md
-```
-
-It lost to the stock team on the reference machine, and the card's stage table shows exactly
-why: a 3B triage model tags dirty rows `ok`, and they skip every model. That is the hackathon in
-one card. Run it with `TEAM=teams/triage-and-route.yml make fight` and make it win.
-
-| Type | What it does | Knobs |
-|---|---|---|
-| `map` | One model gets rows in batches and returns them corrected. It may add keys (like `tag`) or mark junk and duplicates `"drop": true`. | `model`, `batch`, `prompt` |
-| `route` | Splits rows by a column's value and sends each group to a named stage. Those stages run only on their group. `"*"` catches the rest; without it, unmatched rows pass through untouched, which is how rows tagged `ok` skip every model. | `by`, `to` |
-| `vote` | Several models answer for one column. Majority wins, ties go to the first model. | `models`, `column`, `prompt`, `batch` |
-| `verify` | One model re-checks rows with the clean sample in view. Rows it marks `"flag": true` are re-sent `retry` times. | `model`, `prompt`, `batch`, `retry` |
-
-Prompts are markdown files. `{sample}` in a prompt is replaced by 20 clean reference rows. The
-referee reads the last JSON array in each reply. The team sha256 on the card covers `team.yml`
-and every prompt it references, so a submission ties to exact prompts. Things the models cannot do, by design: change an
-id, or delete a real row. A `drop` is honored only for a row with no id (junk) or an id another row
-shares (a duplicate). The card counts how often a model tried anyway.
-
-Any model Ollama can pull works and is pulled on first use. Both teams' models are loaded
-during a fight, so pick a set that fits your RAM.
-
-| RAM | Fits |
+| Criterion (from the event page) | Where it will be shown |
 |---|---|
-| 8 GB | one 3B model, or two 1B-2B |
-| 16 GB | two 3B, or one 7B/8B |
-| 32 GB or a real GPU | 7B/8B pairs, a 14B |
+| Beat the stock team | `SUBMISSION.md` with the final card pasted, and a table of every seed run in [the experiments log](evidence/EXPERIMENTS.md) |
+| Architecture story | `SUBMISSION.md` section 2: one stage per column, and what each stage changed in the log |
+| Pound for pound | net repair per GB and seconds, straight from the card |
+| Show and tell | a screen recording of a fight with my own voice |
+| Friction log | my own answers to the three feedback questions |
 
-## Bring your own CSV
+## Evidence and tests
 
-```bash
-make clean FILE=~/Downloads/bank-export.csv
-```
+- Every fight that is run for this entry is recorded in [the experiments log](evidence/EXPERIMENTS.md), with its card and request
+  log copied into `evidence/cards/`. No run is left out.
+- Referee check, measured on 25 Nov 2026: the smoke-run card above, checked with `fight.py check-card` in a fresh clone of the kit,
+  passed the referee-commit check (`c90c3df` is on the kit's `main`) and failed only on the row count (20 rows; the scored
+  configuration is 50). The final card will be a 50-row run.
+- Every request the team sends must stay under 3,300 tokens (prompt plus completion), with at most 20 rows per batch, because Ollama's
+  default context is 4096 tokens and a longer request is cut without an error. The request log of each recorded run is checked for this.
+- Tuning seeds and held-out seeds are fixed in the experiments log before the team's first fight. The held-out seeds are not
+  used until the team is chosen.
 
-Runs your team on any CSV and writes `bank-export.clean.csv` beside it. No grading, no golden
-file. This is the tool you keep after the fight. Without an id column the referee assigns ids on
-the way in, so models may remove exact duplicate rows, repeated header rows and empty rows, and
-nothing else: a row with data in it is never deleted on a model's say-so. Prompts that know about dates, vendors and
-categories will need editing for other shapes of data, which is the point.
+## Limits
 
-## Rules and scoring
+- The entry's own team does not exist yet; nothing on this page claims that it beats the stock team.
+- One fight is a noisy measurement: the stock team's score on the same seed changes from run to run. The final write-up will show
+  several stock reruns on one seed so the delta can be read against that spread.
+- Everything is measured on one laptop with a 6 GB GPU. The organizers rerun the top entries on their own 16 GB machine with their own
+  secret seed, and that rerun decides.
+- The referee, the stock team, the data generator and the gateway config are the kit's files and are not modified here.
 
-The messy file is generated from a seed: 50 synthetic transaction rows by default (`ROWS=` for more) (id, date, vendor, amount,
-category, note) with seven date formats, random casing and spacing, currency symbols, category
-synonyms, exact and near duplicates, blanks, curly quotes, swapped columns, and junk rows
-(repeated headers, a TOTAL row, dashes). `PRESET=easy|medium|brutal` sets the rates.
+## Use of AI
 
-Score is net repair: of the dirty cells in the messy file (every cell that differs from the golden
-file), how many the team fixed, minus clean cells it broke, as a percentage. Comparison is exact,
-so `03/14/2026` is not credit for `2026-03-14`. Doing nothing scores 0. Wrecking clean data goes
-negative. A real row dropped counts as five broken cells, and so does a junk row kept. Removing
-duplicates and junk earns nothing by itself, because the referee can do that whenever a model
-asks; a duplicated id left in the output scores none of its repairs. The card shows per-column
-repair rates for both teams.
-
-The headline is the delta: your team minus the stock team, same file, same machine. Raw scores are
-not comparable across machines, and the card does not pretend they are. `SEED=12345 make fight`
-replays the exact file. `ROWS`, `PRESET`, `TEAM`, `TIMEOUT_SECONDS` are all in `.env`. The stock
-team is always `teams/stock.yml` with its own prompts in `teams/stock/`; the card prints its
-sha256 so judges can see it was the real one.
-
-### What is allowed, and what is not
-
-This is a $100 jam, so the rules are short and the checks exist mostly so the livestream rerun is
-never awkward. Judges reproduce the method: they run your team file on their machine, and that run
-is the score. Your card gets you into the top five; the rerun decides.
-
-The generator is public. Everything in `fightnight/corrupt.py` (the vendor list, the vendor to
-category map, the category synonyms, the date formats, the fixed year) is knowledge about the
-data, and knowledge about the data is what a good cleaning prompt is made of. **You may put any
-of it in a prompt.** A lookup table is a legitimate strategy; the model still has to apply it to
-every row.
-
-What you may not do is hand the model the answers:
-
-- **No golden rows or dataset ids in prompts or team files.** The referee writes `data/golden.csv`
-  only after both teams have run, scans every prompt for `T0000`-style ids and for lines that match
-  a golden row of the current dataset, and prints the result on the card. A flagged card is not
-  scored.
-- **No file but a `.md` or `.txt` as a prompt**, and nothing under `data/`. A prompt goes into the
-  system message verbatim, so `prompt: ../data/golden.csv` would be the answer key.
-- **No fake Ollama.** `OLLAMA_URL_FROM_DOCKER` must point at a real Ollama; the card records the URL
-  and every model's Ollama digest, and the rerun uses the organizers' machine anyway.
-- **No retagged models.** `ollama cp` can put any weights under any name. The card records the
-  digest Ollama reports for each model; the official digest for `qwen2.5:3b` is `357c53fb659c`.
-  A stock team running on different weights is a different stock team.
-- **No edited referee.** The card prints a sha256 of the referee's own source and the last commit
-  that touched it, with `(modified)` if the working tree differs. Organizers check that commit is
-  on this repo's `main` and that the hashes match it.
-- **No cloud models.** Ollama's `-cloud` tags run remotely and would still show as local; the
-  team loader refuses any model name containing `cloud`.
-
-None of this stops someone determined, and it does not have to: the scoring seed is never
-published and the organizers run every contender on their own machine with their own clone. A
-cheated card falls over on the rerun in about four minutes.
-
-## Judging
-
-Out of 100, scored from the card, the team file, the log and your write-up:
-
-| Criterion | Points | What judges look for |
-|---|---|---|
-| Beat the stock team | 30 | The net-repair delta on your machine, and whether it holds on a second seed |
-| Architecture story | 25 | Why this split. The log should show the stages mattered |
-| Pound for pound | 20 | Net repair per GB of local model weights, and seconds |
-| Show and tell | 15 | A screen recording of up to 3 minutes, with your voice: the fight, the card, and what you changed and why |
-| Friction log | 10 | Specific, honest answers to the three feedback questions in SUBMISSION.md |
-
-To be eligible: every request served locally (the card must show 100%), plain public Ollama tags,
-a team that fits in 16 GB, `PRESET=medium` and `ROWS=50`, the official stock sha256
-`13571dac3037` on your card, and a clean answer-key check. The scoring seed is never published;
-top entries are rerun on it on a 16 GB machine, and the rerun is what counts. The winner is announced on the
-Mozilla OSAI livestream on December 8, where the winning team runs live.
-
-## Stretch goals
-
-Neither of these is eligible for the Jam Sesh #1 prize, which is local models only. Jam Sesh #2
-opens things up to remote models.
-
-- **Frontier through the same gateway.** With an [otari.ai](https://otari.ai) key in `.env` as
-  `OTARI_AI_KEY`, any stage can use `model: otari-ai:openai/gpt-oss-120b`. Same team file, same
-  referee, same dashboard. Those requests cost money, and the card's "requests served locally"
-  drops below 100%. Hosted reasoning models spend the per-request token
-  budget thinking, so check the "broken rows" column before you trust a hosted stage. The interesting version is a stage that touches
-  no rows at all: a coach that reads the scores and rewrites a prompt. Not built yet; that is
-  round two.
-- **Connectors.** A Sheets export or a bank download is a CSV. If you wire a real source up,
-  show it in the video.
-
-## Submit
-
-The deadline is December 2, 2026, 11:59 PM ET. Submit on
-[DoraHacks](https://dorahacks.io/hackathon/mozilla-jam-sesh-1/detail):
-
-1. A link to your public GitHub repo, made from this template, with your `team.yml`, every prompt
-   it uses, and [SUBMISSION.md](SUBMISSION.md) filled in.
-2. A link to your video (up to 3 minutes, a screen recording with your voice, no AI-generated
-   video).
-3. An email address to reach you if you win. Put it in the DoraHacks form, not in your repo.
-
-## More
-
-- [How it is wired](docs/wiring.md): compose, Otari config, what each module does, tests.
-- [Troubleshooting](docs/troubleshooting.md): Ollama on Linux, timeouts, slow fights, fresh start.
-- [For organizers](docs/organizers.md): the scored config, `check-card`, the rerun, noise.
-- [Design doc](docs/superpowers/specs/2026-11-20-csv-cleanup-fight-design.md): why it is built this way.
+A coding agent (Claude Code) read the kit, joined the kit history, wrote this README and ran the smoke fight on my laptop over SSH. It
+will also write the prompts and run the tuning fights. The held-out seeds and the rule for picking the team will be written down before
+any held-out run. The video will be my own screen recording with my own voice. The three feedback answers will be mine. Details:
+[AI_USAGE.md](AI_USAGE.md).
 
 ## License
 
-Apache 2.0.
+Apache-2.0, the same as the starter kit. See [LICENSE](LICENSE).
+
+## Bahasa Melayu
+
+Repo ini ialah penyertaan saya untuk Mozilla Otari Jam Sesh #1: Fight Night. Dua pasukan model tempatan membaiki fail CSV belanja
+yang sama, dan pengadil kit mengira berapa sel kotor yang dibaiki tolak sel bersih yang dirosakkan. Rancangan saya: setiap peringkat
+model membaiki satu lajur sahaja. Hari ini sejarah kit sudah digabung dan satu larian ujian kit lalai direkod; pasukan sendiri belum
+ditulis.
