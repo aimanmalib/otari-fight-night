@@ -1,6 +1,6 @@
 # Column locks: junk rows and duplicate copies are handled first, then one stage per column,
 # each allowed to change that one column only.
-name: column-locks
+name: column-locks-v1
 stages:
   - name: junk-split            # code: only rows with an empty id reach `junk`
     type: route
