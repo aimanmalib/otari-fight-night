@@ -1,0 +1,64 @@
+# Column locks: junk rows and duplicate copies are handled first, then one stage per column,
+# each allowed to change that one column only.
+name: column-locks
+stages:
+  - name: junk-split            # code: only rows with an empty id reach `junk`
+    type: route
+    by: id
+    to:
+      "": junk
+  - name: junk
+    type: map
+    model: qwen2.5:3b
+    batch: 1
+    prompt: ../prompts/column-locks/junk.md
+  - name: junk-split-again      # insurance: anything still without an id gets a second pass
+    type: route
+    by: id
+    to:
+      "": junk-again
+  - name: junk-again
+    type: map
+    model: qwen2.5:3b
+    batch: 1
+    prompt: ../prompts/column-locks/junk.md
+  - name: sweep                 # every row marked drop; the referee keeps one copy per id
+    type: map
+    model: qwen2.5:1.5b
+    batch: 20
+    prompt: ../prompts/column-locks/sweep.md
+  - name: sweep-again           # different batch size, so a pair lost in one pass is caught in the other
+    type: map
+    model: qwen2.5:1.5b
+    batch: 15
+    prompt: ../prompts/column-locks/sweep.md
+  - name: amount
+    type: vote
+    models: [qwen2.5:1.5b]
+    column: amount
+    batch: 20
+    prompt: ../prompts/column-locks/amount.md
+  - name: vendor
+    type: vote
+    models: [qwen2.5:1.5b]
+    column: vendor
+    batch: 10
+    prompt: ../prompts/column-locks/vendor.md
+  - name: category
+    type: vote
+    models: [qwen2.5:3b]
+    column: category
+    batch: 5
+    prompt: ../prompts/column-locks/category.md
+  - name: date
+    type: vote
+    models: [qwen2.5:3b]
+    column: date
+    batch: 20
+    prompt: ../prompts/column-locks/date.md
+  - name: note
+    type: vote
+    models: [qwen2.5:1.5b]
+    column: note
+    batch: 10
+    prompt: ../prompts/column-locks/note.md
