@@ -2,9 +2,10 @@
 # relies on: a `vote` stage with a single voter, and a sweep that marks every row "drop". It has neither. Every
 # column is fixed by a `map` stage that answers only "id" plus its one column (map applies only the keys a reply
 # carries). Duplicates: once vendors are clean, both copies of a duplicate share a vendor, so a `route` by vendor
-# puts each pair in the same small slice (one slice per category, about 7 rows), and a map there answers
-# "drop" only on an id that appears twice in that slice (the referee gives every copy the first answer for its id
-# and keeps one copy). Ids that appear once are never marked. Not the submitted team; numbers in evidence/EXPERIMENTS.md.
+# puts each pair in the same small slice (one slice per category, about 7 rows), and a 3b map there lists only
+# the ids that are on two rows, with "drop" (the referee gives every copy the first answer for its id and keeps one
+# copy). The route and the check run twice. Rows that appear once are not asked to be marked.
+# Not the submitted team; its numbers are in evidence/EXPERIMENTS.md and evidence/LAB.md (fourth round).
 name: no-vote-fallback
 stages:
   - name: junk-split            # code: only rows with an empty id reach `junk`
@@ -116,49 +117,130 @@ stages:
       "*": repeats-other
   - name: repeats-groceries
     type: map
-    model: qwen2.5:1.5b
+    model: qwen2.5:3b
     batch: 20
-    prompt: ../prompts/no-vote-fallback/repeated-ids.md
+    prompt: ../prompts/no-vote-fallback/same-row-twice.md
   - name: repeats-dining
     type: map
-    model: qwen2.5:1.5b
+    model: qwen2.5:3b
     batch: 20
-    prompt: ../prompts/no-vote-fallback/repeated-ids.md
+    prompt: ../prompts/no-vote-fallback/same-row-twice.md
   - name: repeats-transport
     type: map
-    model: qwen2.5:1.5b
+    model: qwen2.5:3b
     batch: 20
-    prompt: ../prompts/no-vote-fallback/repeated-ids.md
+    prompt: ../prompts/no-vote-fallback/same-row-twice.md
   - name: repeats-utilities
     type: map
-    model: qwen2.5:1.5b
+    model: qwen2.5:3b
     batch: 20
-    prompt: ../prompts/no-vote-fallback/repeated-ids.md
+    prompt: ../prompts/no-vote-fallback/same-row-twice.md
   - name: repeats-rent
     type: map
-    model: qwen2.5:1.5b
+    model: qwen2.5:3b
     batch: 20
-    prompt: ../prompts/no-vote-fallback/repeated-ids.md
+    prompt: ../prompts/no-vote-fallback/same-row-twice.md
   - name: repeats-entertainment
     type: map
-    model: qwen2.5:1.5b
+    model: qwen2.5:3b
     batch: 20
-    prompt: ../prompts/no-vote-fallback/repeated-ids.md
+    prompt: ../prompts/no-vote-fallback/same-row-twice.md
   - name: repeats-health
     type: map
-    model: qwen2.5:1.5b
+    model: qwen2.5:3b
     batch: 20
-    prompt: ../prompts/no-vote-fallback/repeated-ids.md
+    prompt: ../prompts/no-vote-fallback/same-row-twice.md
   - name: repeats-office
     type: map
-    model: qwen2.5:1.5b
+    model: qwen2.5:3b
     batch: 20
-    prompt: ../prompts/no-vote-fallback/repeated-ids.md
+    prompt: ../prompts/no-vote-fallback/same-row-twice.md
   - name: repeats-other
     type: map
-    model: qwen2.5:1.5b
+    model: qwen2.5:3b
     batch: 20
-    prompt: ../prompts/no-vote-fallback/repeated-ids.md
+    prompt: ../prompts/no-vote-fallback/same-row-twice.md
+  - name: pair-split-again      # a second look at the same slices catches most copies the first one missed
+    type: route
+    by: vendor
+    to:
+      "Whole Harvest Market": again-groceries
+      "Corner Grocer": again-groceries
+      "Fresh Fields": again-groceries
+      "Daily Pantry": again-groceries
+      "Blue Fork Bistro": again-dining
+      "Taco Lane": again-dining
+      "Noodle House": again-dining
+      "Sunrise Diner": again-dining
+      "Metro Transit": again-transport
+      "City Cab Co": again-transport
+      "Rapid Rail": again-transport
+      "Blue Line Scooters": again-transport
+      "Northside Power": again-utilities
+      "Clearwater Utility": again-utilities
+      "Fiber Net": again-utilities
+      "Metro Gas": again-utilities
+      "Maple Court Apartments": again-rent
+      "Riverside Lofts": again-rent
+      "Oak Street Property": again-rent
+      "Starlight Cinema": again-entertainment
+      "Vinyl Vault": again-entertainment
+      "Game Den": again-entertainment
+      "Riverside Theater": again-entertainment
+      "Greenleaf Pharmacy": again-health
+      "Summit Dental": again-health
+      "Wellness Clinic": again-health
+      "Clear Vision Optics": again-health
+      "Paper Trail Supply": again-office
+      "Desk Depot": again-office
+      "Print Hub": again-office
+      "Cable Depot": again-office
+      "*": again-other
+  - name: again-groceries
+    type: map
+    model: qwen2.5:3b
+    batch: 20
+    prompt: ../prompts/no-vote-fallback/same-row-twice.md
+  - name: again-dining
+    type: map
+    model: qwen2.5:3b
+    batch: 20
+    prompt: ../prompts/no-vote-fallback/same-row-twice.md
+  - name: again-transport
+    type: map
+    model: qwen2.5:3b
+    batch: 20
+    prompt: ../prompts/no-vote-fallback/same-row-twice.md
+  - name: again-utilities
+    type: map
+    model: qwen2.5:3b
+    batch: 20
+    prompt: ../prompts/no-vote-fallback/same-row-twice.md
+  - name: again-rent
+    type: map
+    model: qwen2.5:3b
+    batch: 20
+    prompt: ../prompts/no-vote-fallback/same-row-twice.md
+  - name: again-entertainment
+    type: map
+    model: qwen2.5:3b
+    batch: 20
+    prompt: ../prompts/no-vote-fallback/same-row-twice.md
+  - name: again-health
+    type: map
+    model: qwen2.5:3b
+    batch: 20
+    prompt: ../prompts/no-vote-fallback/same-row-twice.md
+  - name: again-office
+    type: map
+    model: qwen2.5:3b
+    batch: 20
+    prompt: ../prompts/no-vote-fallback/same-row-twice.md
+  - name: again-other
+    type: map
+    model: qwen2.5:3b
+    batch: 20
+    prompt: ../prompts/no-vote-fallback/same-row-twice.md
   - name: category            # one row per request
     type: map
     model: qwen2.5:3b
