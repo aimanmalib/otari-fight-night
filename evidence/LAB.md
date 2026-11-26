@@ -126,6 +126,43 @@ These sums are lab estimates. Three candidate teams go to full fights on the fiv
 (the two-model configuration), `teams/one-model-3b.yml` and `teams/one-model-coder.yml`. The keep prompt used by
 the teams is `prompts/column-locks/vendor-keep.md`, a copy of `prompts/lab/vendor-keep2.md`.
 
+## Third round (J6b): the duplicate sweep
+
+The ablation (ABLATION.md) found two runs on seed 886617 that kept one duplicate copy although both `sweep` stages were
+in the team. The request logs show why: `sweep` replies left out 14 to 17 of 60 rows. A row missing from a reply keeps
+no `drop` mark, so a duplicate copy in that row stays unless the second sweep marks it.
+
+- Script: [`lab/sweep_lab.py`](lab/sweep_lab.py), run from the root of a kit checkout. It runs only the sweep stages
+  through the referee's own `run_team`, so the message, `max_tokens`, parsing, merging and drop rules are the kit's.
+  Rows: `ROWS=50`, preset `medium`, junk rows removed (as after the junk stages), duplicate copies kept.
+- Score: **lost** = rows left out of a reply (the card's "unparsed"), per sweep stage; **dup kept** = duplicate copies
+  still there after both sweeps; real ids lost; seconds; the largest `total_tokens` of one request.
+- Each configuration ran the five tuning seeds twice (10 runs, 574 rows into the first sweep). One change at a time
+  against the v2 sweep.
+- Looking at the replies showed the cause: the 1.5b model treats the list as a choice and returns objects only for some
+  rows, all with `"drop": true`. It does not cut the reply short (`finish_reason` was `stop`, about 100 tokens).
+
+| Configuration | Model | Prompt (sha) | Batches | Lost, first sweep | Lost, second sweep | Dup kept | Real ids lost | Seconds | Max tokens |
+|---|---|---|---|---|---|---|---|---|---|
+| v2 (as in the team) | `qwen2.5:1.5b` | `sweep.md` (80e6843046de) | 15, 12 | 90 / 574 | 39 / 505 | 0 | 0 | 107.5 | 1308 |
+| **prompt asks for one object per row** | `qwen2.5:1.5b` | `sweep-every-row.md` (a190cf370798) | 15, 12 | **13 / 574** | **0 / 501** | 0 | 0 | 118.4 | 1357 |
+| coder model | `qwen2.5-coder:1.5b` | `sweep.md` (80e6843046de) | 15, 12 | 5 / 574 | 4 / 500 | 0 | 0 | 137.7 | 1328 |
+| 3b model | `qwen2.5:3b` | `sweep.md` (80e6843046de) | 15, 12 | 5 / 574 | 9 / 500 | 0 | 0 | 683.5 | 2200 |
+| smaller batches | `qwen2.5:1.5b` | `sweep.md` (80e6843046de) | 8, 6 | 57 / 574 | 18 / 502 | 0 | 0 | 119.0 | 802 |
+
+No configuration kept a duplicate in the lab, so the lab measures the risk through lost rows. The new prompt loses the
+fewest rows of the configurations that add no model weights: the coder model loses fewer in the first sweep but adds
+0.99 GB to the team, and the 3b model is six times slower. The prompt goes to full fights as `teams/column-locks-v3.yml`
+(v2 with only the sweep prompt changed). In `lab/sweep-results.jsonl` the file is named `sweep-every-row.md` (same sha;
+it was `sweep-v3.md` in the lab folder). The first line there is a three-run smoke test of the v2 sweep on 886617.
+
+Rerun the winning line from the repository root:
+
+```
+LAB_OUT=/tmp/sweep.jsonl uv run python evidence/lab/sweep_lab.py 886617,961767,10972,331356,475653 2 every-row \
+  qwen2.5:1.5b:15:prompts/column-locks/sweep-every-row.md qwen2.5:1.5b:12:prompts/column-locks/sweep-every-row.md
+```
+
 ## Every run
 
 | Run | Column | Label | Configuration | Prompt (sha) | Seeds | Fixed | Broken | Lost | Net | Seconds | Max tokens |

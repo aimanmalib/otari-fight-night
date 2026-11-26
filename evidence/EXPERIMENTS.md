@@ -53,6 +53,9 @@ delta over every seed the final team ran, and the full table of seeds is printed
 - 2026-11-26: the ablation rule in ABLATION.md and the tuning rule above disagree on stages that change nothing and save little
   time. Noticed after the first ablation results, before any change to the team: a stage is removed only if the ablation rule
   removes it and the removal also passes the tuning rule. Both are written out in ABLATION.md under Decision.
+- 2026-11-26: a change that only makes the duplicate sweep safer is also held to "no duplicate kept in any run". Decided in the
+  working plan before the first `column-locks-v3` fight, written here after the first five: two v2 ablation runs on 886617 kept a
+  duplicate, and a team that keeps one loses the final comparison.
 - 2026-11-25: the context limit is 4,096 tokens (Ollama default, read from `ollama ps`), not the model's full context. Batch sizes are
   chosen to stay under 3,300 tokens per request.
 
@@ -119,6 +122,11 @@ delta over every seed the final team ran, and the full table of seeds is printed
 | 2026-11-26 02:19 | ablate-no-note-886617 | `teams/ablate-no-note.yml` (`32c5ab3aac32`) | 886617 | 50 | 87.4 % / 58.6 % | +28.8 | 0 / 11 | 1 / 0 | 0 | 0 | 102.4 / 77.2 | 2.92 |
 | 2026-11-26 02:22 | ablate-no-note-961767 | `teams/ablate-no-note.yml` (`32c5ab3aac32`) | 961767 | 50 | 88.9 % / 60.0 % | +28.9 | 1 / 5 | 0 / 0 | 0 | 0 | 100.2 / 78.3 | 2.92 |
 | 2026-11-26 02:25 | ablate-no-note-10972 | `teams/ablate-no-note.yml` (`32c5ab3aac32`) | 10972 | 50 | 93.5 % / 65.2 % | +28.3 | 0 / 3 | 0 / 0 | 0 | 0 | 103.9 / 81.9 | 2.92 |
+| 2026-11-26 03:07 | column-locks-v3-886617-a | `teams/column-locks-v3.yml` (`a0837c4fb13f`) | 886617 | 50 | 98.9 % / 56.3 % | +42.6 | 0 / 16 | 0 / 0 | 0 | 0 | 136.7 / 77.5 | 2.92 |
+| 2026-11-26 03:10 | column-locks-v3-886617-b | `teams/column-locks-v3.yml` (`a0837c4fb13f`) | 886617 | 50 | 97.7 % / 57.5 % | +40.2 | 0 / 14 | 0 / 0 | 0 | 0 | 136.1 / 74.6 | 2.92 |
+| 2026-11-26 03:14 | column-locks-v3-886617-c | `teams/column-locks-v3.yml` (`a0837c4fb13f`) | 886617 | 50 | 98.9 % / 55.2 % | +43.7 | 0 / 15 | 0 / 0 | 0 | 0 | 137.7 / 75.6 | 2.92 |
+| 2026-11-26 03:18 | column-locks-v3-961767 | `teams/column-locks-v3.yml` (`a0837c4fb13f`) | 961767 | 50 | 98.9 % / 48.9 % | +50.0 | 1 / 8 | 0 / 0 | 0 | 0 | 138.1 / 79.4 | 2.92 |
+| 2026-11-26 03:21 | column-locks-v3-10972 | `teams/column-locks-v3.yml` (`a0837c4fb13f`) | 10972 | 50 | 97.8 % / 60.9 % | +36.9 | 0 / 4 | 0 / 0 | 0 | 0 | 142.2 / 83.8 | 2.92 |
 
 Notes on the runs:
 
@@ -195,4 +203,22 @@ Notes on the runs:
   the time. Removing `sweep` or the second junk pass changed nothing on these seeds, and both stay under the tuning rule above (no
   10 % time saving). Two ablation runs on 886617 that kept both sweeps (no-date, no-note) still kept one duplicate each, because
   one pair fell in rows that neither sweep reply could be read for. `team.yml` is unchanged.
+- J6b, 2026-11-26: the duplicate sweep, first part. Sweep lab first (third round in [LAB.md](LAB.md)): the `qwen2.5:1.5b`
+  sweep replies leave rows out because the model returns objects only for some of the rows it is given. A prompt that asks for
+  one object per row given (`prompts/column-locks/sweep-every-row.md`) cut the rows left out from 90 to 13 of 574 in the first
+  sweep and from 39 to 0 in the second, with no new model. It goes to full fights as `teams/column-locks-v3.yml` (v2 with only
+  the sweep prompt changed). Five fights so far: 886617 three times (the seed where the ablation kept a duplicate twice),
+  961767 and 10972. Duplicates kept 0, junk kept 0, real rows dropped 0 and failed requests 0 in all five; largest request 1,406
+  tokens. Rows left out by the sweeps: 0 to 7 in the first sweep and 0 in every second sweep, against 0 to 24 and 0 to 21 in the
+  27 ablation runs with the old prompt.
 
+  | Seed | v2 net repair (one run) | v3 net repair | v3 delta |
+  |---|---|---|---|
+  | 886617 | 96.6 % | 98.9 %, 97.7 %, 98.9 % | +42.6, +40.2, +43.7 |
+  | 961767 | 96.7 % | 98.9 % | +50.0 |
+  | 10972 | 97.8 % | 97.8 % | +36.9 |
+
+  No decision yet: 331356 and 475653 are still to run, and the run limit of 40 fights per UTC day was reached with these five.
+  Acceptance follows the tuning rule above on the five tuning seeds (first run on 886617 counts; if the means are under 2.0
+  points apart both files run once more on the five seeds), with one more condition from the Deviations list: v3 must keep no
+  duplicate in any run. `team.yml` is still v2.
