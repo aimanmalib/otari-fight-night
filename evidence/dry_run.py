@@ -23,6 +23,10 @@ def mk(G):
             out = [dict(r, drop=True) for r in rows]
         elif sysm.startswith("You mark rows for the duplicate"):
             out = [{"id": r["id"], "drop": True} for r in rows]
+        elif sysm.startswith("You look for repeated ids"):
+            n = {}
+            for r in rows: n[r["id"]] = n.get(r["id"], 0) + 1
+            out = [{"id": r["id"], "drop": n[r["id"]] > 1} for r in rows]
         else:
             col = sysm.split('"')[1]
             out = []

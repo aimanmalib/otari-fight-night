@@ -1,0 +1,176 @@
+# Fallback team "no-vote-fallback", kept in case the kit's main branch starts refusing two things the submitted team
+# relies on: a `vote` stage with a single voter, and a sweep that marks every row "drop". It has neither. Every
+# column is fixed by a `map` stage that answers only "id" plus its one column (map applies only the keys a reply
+# carries). Duplicates: once vendors are clean, both copies of a duplicate share a vendor, so a `route` by vendor
+# puts each pair in the same small slice (one slice per category, about 7 rows), and a map there answers
+# "drop" only on an id that appears twice in that slice (the referee gives every copy the first answer for its id
+# and keeps one copy). Ids that appear once are never marked. Not the submitted team; numbers in evidence/EXPERIMENTS.md.
+name: no-vote-fallback
+stages:
+  - name: junk-split            # code: only rows with an empty id reach `junk`
+    type: route
+    by: id
+    to:
+      "": junk
+  - name: junk
+    type: map
+    model: qwen2.5:3b
+    batch: 1
+    prompt: ../prompts/column-locks/junk.md
+  - name: junk-split-again
+    type: route
+    by: id
+    to:
+      "": junk-again
+  - name: junk-again
+    type: map
+    model: qwen2.5:3b
+    batch: 1
+    prompt: ../prompts/column-locks/junk.md
+  - name: amount
+    type: map
+    model: qwen2.5:1.5b
+    batch: 5
+    prompt: ../prompts/column-locks/amount.md
+  - name: vendor-split          # code: a vendor that is already one of the 31 names (spaces trimmed) only gets its spaces cut
+    type: route
+    by: vendor
+    to:
+      "Whole Harvest Market": vendor-keep
+      "Corner Grocer": vendor-keep
+      "Fresh Fields": vendor-keep
+      "Daily Pantry": vendor-keep
+      "Blue Fork Bistro": vendor-keep
+      "Taco Lane": vendor-keep
+      "Noodle House": vendor-keep
+      "Sunrise Diner": vendor-keep
+      "Metro Transit": vendor-keep
+      "City Cab Co": vendor-keep
+      "Rapid Rail": vendor-keep
+      "Blue Line Scooters": vendor-keep
+      "Northside Power": vendor-keep
+      "Clearwater Utility": vendor-keep
+      "Fiber Net": vendor-keep
+      "Metro Gas": vendor-keep
+      "Maple Court Apartments": vendor-keep
+      "Riverside Lofts": vendor-keep
+      "Oak Street Property": vendor-keep
+      "Starlight Cinema": vendor-keep
+      "Vinyl Vault": vendor-keep
+      "Game Den": vendor-keep
+      "Riverside Theater": vendor-keep
+      "Greenleaf Pharmacy": vendor-keep
+      "Summit Dental": vendor-keep
+      "Wellness Clinic": vendor-keep
+      "Clear Vision Optics": vendor-keep
+      "Paper Trail Supply": vendor-keep
+      "Desk Depot": vendor-keep
+      "Print Hub": vendor-keep
+      "Cable Depot": vendor-keep
+      "*": vendor-fix
+  - name: vendor-keep
+    type: map
+    model: qwen2.5:1.5b
+    batch: 15
+    prompt: ../prompts/column-locks/vendor-keep.md
+  - name: vendor-fix            # one row per request
+    type: map
+    model: qwen2.5:3b
+    batch: 1
+    prompt: ../prompts/column-locks/vendor.md
+  - name: pair-split            # code: rows with the same clean vendor land in the same slice
+    type: route
+    by: vendor
+    to:
+      "Whole Harvest Market": repeats-groceries
+      "Corner Grocer": repeats-groceries
+      "Fresh Fields": repeats-groceries
+      "Daily Pantry": repeats-groceries
+      "Blue Fork Bistro": repeats-dining
+      "Taco Lane": repeats-dining
+      "Noodle House": repeats-dining
+      "Sunrise Diner": repeats-dining
+      "Metro Transit": repeats-transport
+      "City Cab Co": repeats-transport
+      "Rapid Rail": repeats-transport
+      "Blue Line Scooters": repeats-transport
+      "Northside Power": repeats-utilities
+      "Clearwater Utility": repeats-utilities
+      "Fiber Net": repeats-utilities
+      "Metro Gas": repeats-utilities
+      "Maple Court Apartments": repeats-rent
+      "Riverside Lofts": repeats-rent
+      "Oak Street Property": repeats-rent
+      "Starlight Cinema": repeats-entertainment
+      "Vinyl Vault": repeats-entertainment
+      "Game Den": repeats-entertainment
+      "Riverside Theater": repeats-entertainment
+      "Greenleaf Pharmacy": repeats-health
+      "Summit Dental": repeats-health
+      "Wellness Clinic": repeats-health
+      "Clear Vision Optics": repeats-health
+      "Paper Trail Supply": repeats-office
+      "Desk Depot": repeats-office
+      "Print Hub": repeats-office
+      "Cable Depot": repeats-office
+      "*": repeats-other
+  - name: repeats-groceries
+    type: map
+    model: qwen2.5:1.5b
+    batch: 20
+    prompt: ../prompts/no-vote-fallback/repeated-ids.md
+  - name: repeats-dining
+    type: map
+    model: qwen2.5:1.5b
+    batch: 20
+    prompt: ../prompts/no-vote-fallback/repeated-ids.md
+  - name: repeats-transport
+    type: map
+    model: qwen2.5:1.5b
+    batch: 20
+    prompt: ../prompts/no-vote-fallback/repeated-ids.md
+  - name: repeats-utilities
+    type: map
+    model: qwen2.5:1.5b
+    batch: 20
+    prompt: ../prompts/no-vote-fallback/repeated-ids.md
+  - name: repeats-rent
+    type: map
+    model: qwen2.5:1.5b
+    batch: 20
+    prompt: ../prompts/no-vote-fallback/repeated-ids.md
+  - name: repeats-entertainment
+    type: map
+    model: qwen2.5:1.5b
+    batch: 20
+    prompt: ../prompts/no-vote-fallback/repeated-ids.md
+  - name: repeats-health
+    type: map
+    model: qwen2.5:1.5b
+    batch: 20
+    prompt: ../prompts/no-vote-fallback/repeated-ids.md
+  - name: repeats-office
+    type: map
+    model: qwen2.5:1.5b
+    batch: 20
+    prompt: ../prompts/no-vote-fallback/repeated-ids.md
+  - name: repeats-other
+    type: map
+    model: qwen2.5:1.5b
+    batch: 20
+    prompt: ../prompts/no-vote-fallback/repeated-ids.md
+  - name: category            # one row per request
+    type: map
+    model: qwen2.5:3b
+    batch: 1
+    prompt: ../prompts/column-locks/category.md
+  - name: date
+    type: map
+    model: qwen2.5:3b
+    batch: 10
+    prompt: ../prompts/column-locks/date.md
+  - name: note
+    type: map
+    model: qwen2.5:3b
+    batch: 1
+    prompt: ../prompts/column-locks/note.md
