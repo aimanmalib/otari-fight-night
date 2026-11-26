@@ -1,0 +1,210 @@
+{
+  "schema_version": 2,
+  "request_timing": "includes_failed_requests",
+  "generated_at": "2026-11-26T00:39:07+00:00",
+  "dataset": {
+    "seed": 10972,
+    "preset": "medium",
+    "rows": 50,
+    "messy_rows": 56,
+    "sha256": "1098f18a0da0"
+  },
+  "machine": {
+    "os": "Linux 6.18.33.2-microsoft-standard-WSL2",
+    "arch": "x86_64",
+    "python": "3.14.4",
+    "cpu": "Intel(R) Core(TM) i7-10870H CPU @ 2.20GHz",
+    "ram_gb": 12,
+    "gpu": "NVIDIA GeForce RTX 3060 Laptop GPU",
+    "gpu_note": "6144 MiB"
+  },
+  "gateway": {
+    "otari_url": "http://localhost:8000",
+    "otari_version": "0.54.0",
+    "ollama_version": "0.40.18",
+    "ollama_url_from_docker": "http://host.docker.internal:11434",
+    "integrity": {
+      "referee": {
+        "code_sha256": "f8ffb651e804",
+        "git": "c90c3df",
+        "files": [
+          "corrupt.py",
+          "grade.py",
+          "pipeline.py",
+          "referee.py",
+          "team.py",
+          "card.py",
+          "otari.py",
+          "integrity.py"
+        ]
+      },
+      "model_digests": {
+        "qwen2.5:3b": "357c53fb659c"
+      },
+      "prompt_bytes": {
+        "team": 3540,
+        "stock": 1746
+      },
+      "prompt_leaks": {
+        "team": [],
+        "stock": []
+      }
+    }
+  },
+  "stock": {
+    "name": "stock",
+    "file": "teams/stock.yml",
+    "sha256": "13571dac3037",
+    "models": [
+      "qwen2.5:3b"
+    ],
+    "repair_pct": 55.4,
+    "problems": 92,
+    "fixed": 54,
+    "broken": 3,
+    "accuracy_pct": 83.6,
+    "per_column_repair_pct": {
+      "date": 79.2,
+      "vendor": 33.3,
+      "amount": 83.3,
+      "category": 41.4,
+      "note": 50.0
+    },
+    "dup_kept": 0,
+    "dropped": 0,
+    "junk_kept": 0,
+    "rows_out": 50,
+    "seconds": 72.1,
+    "requests": 12,
+    "unparsed_rows": 15,
+    "failed_requests": 0,
+    "refused_drops": 42,
+    "weights_gb": 1.93,
+    "repair_per_gb": 28.7,
+    "local_requests_pct": 100.0,
+    "otari_usage": {
+      "requests": 12,
+      "errors": 0,
+      "prompt_tokens": 17433,
+      "completion_tokens": 6354,
+      "avg_gateway_latency_ms": 5974,
+      "cost_usd": 0.0
+    },
+    "stages": [
+      {
+        "name": "clean",
+        "model": "qwen2.5:3b",
+        "requests": 6,
+        "rows": 56,
+        "seconds": 35.6,
+        "unparsed": 11,
+        "failed_requests": 0,
+        "local_requests": 6,
+        "prompt_tokens": 9179,
+        "completion_tokens": 3133,
+        "token_share_pct": 51.8,
+        "time_share_pct": 49.4,
+        "provider_requests": {
+          "ollama": 6
+        }
+      },
+      {
+        "name": "check",
+        "model": "qwen2.5:3b",
+        "requests": 6,
+        "rows": 55,
+        "seconds": 36.5,
+        "unparsed": 4,
+        "failed_requests": 0,
+        "local_requests": 6,
+        "prompt_tokens": 8254,
+        "completion_tokens": 3221,
+        "token_share_pct": 48.2,
+        "time_share_pct": 50.6,
+        "provider_requests": {
+          "ollama": 6
+        }
+      }
+    ]
+  },
+  "team": {
+    "name": "rulebook",
+    "file": "teams/rulebook.yml",
+    "sha256": "9c749c558a82",
+    "models": [
+      "qwen2.5:3b"
+    ],
+    "repair_pct": 69.6,
+    "problems": 92,
+    "fixed": 68,
+    "broken": 4,
+    "accuracy_pct": 88.8,
+    "per_column_repair_pct": {
+      "date": 83.3,
+      "vendor": 40.0,
+      "amount": 100.0,
+      "category": 75.9,
+      "note": 33.3
+    },
+    "dup_kept": 0,
+    "dropped": 0,
+    "junk_kept": 0,
+    "rows_out": 50,
+    "seconds": 76.8,
+    "requests": 17,
+    "unparsed_rows": 5,
+    "failed_requests": 0,
+    "refused_drops": 49,
+    "weights_gb": 1.93,
+    "repair_per_gb": 36.1,
+    "local_requests_pct": 100.0,
+    "otari_usage": {
+      "requests": 17,
+      "errors": 0,
+      "prompt_tokens": 19561,
+      "completion_tokens": 6836,
+      "avg_gateway_latency_ms": 4483,
+      "cost_usd": 0.0
+    },
+    "stages": [
+      {
+        "name": "clean",
+        "model": "qwen2.5:3b",
+        "requests": 12,
+        "rows": 56,
+        "seconds": 43.6,
+        "unparsed": 4,
+        "failed_requests": 0,
+        "local_requests": 12,
+        "prompt_tokens": 12071,
+        "completion_tokens": 3905,
+        "token_share_pct": 60.5,
+        "time_share_pct": 56.8,
+        "provider_requests": {
+          "ollama": 12
+        }
+      },
+      {
+        "name": "check",
+        "model": "qwen2.5:3b",
+        "requests": 5,
+        "rows": 50,
+        "seconds": 33.2,
+        "unparsed": 1,
+        "failed_requests": 0,
+        "local_requests": 5,
+        "prompt_tokens": 7490,
+        "completion_tokens": 2931,
+        "token_share_pct": 39.5,
+        "time_share_pct": 43.2,
+        "provider_requests": {
+          "ollama": 5
+        }
+      }
+    ]
+  },
+  "result": {
+    "delta_points": 14.2,
+    "winner": "rulebook"
+  }
+}

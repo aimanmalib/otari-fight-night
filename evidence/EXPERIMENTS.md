@@ -81,6 +81,14 @@ delta over every seed the final team ran, and the full table of seeds is printed
 | 2026-11-25 23:01 | column-locks-v2-10972 | `team.yml` (`b9e30f6c4bf1`) | 10972 | 50 | 97.8 % / 63.0 % | +34.8 | 0 / 4 | 0 / 0 | 0 | 0 | 139.3 / 83.2 | 2.92 |
 | 2026-11-25 23:04 | column-locks-v2-331356 | `team.yml` (`b9e30f6c4bf1`) | 331356 | 50 | 99.0 % / 69.0 % | +30.0 | 0 / 3 | 0 / 0 | 0 | 0 | 136.9 / 76.2 | 2.92 |
 | 2026-11-25 23:08 | column-locks-v2-475653 | `team.yml` (`b9e30f6c4bf1`) | 475653 | 50 | 95.5 % / 36.4 % | +59.1 | 0 / 8 | 0 / 0 | 0 | 0 | 136.0 / 73.1 | 2.92 |
+| 2026-11-26 00:15 | column-locks-v2-16771 | `team.yml` (`b9e30f6c4bf1`) | 16771 | 50 | 97.8 % / 62.9 % | +34.9 | 1 / 5 | 0 / 0 | 0 | 0 | 152.8 / 78.6 | 2.92 |
+| 2026-11-26 00:19 | column-locks-v2-1491 | `team.yml` (`b9e30f6c4bf1`) | 1491 | 50 | 96.8 % / 53.8 % | +43.0 | 0 / 1 | 0 / 0 | 0 | 0 | 139.3 / 87.2 | 2.92 |
+| 2026-11-26 00:23 | column-locks-v2-4419 | `team.yml` (`b9e30f6c4bf1`) | 4419 | 50 | 97.2 % / 73.6 % | +23.6 | 0 / 1 | 0 / 0 | 0 | 0 | 135.8 / 73.7 | 2.92 |
+| 2026-11-26 00:27 | column-locks-v2-8063 | `team.yml` (`b9e30f6c4bf1`) | 8063 | 50 | 97.5 % / 43.8 % | +53.7 | 1 / 13 | 0 / 0 | 0 | 0 | 155.1 / 79.7 | 2.92 |
+| 2026-11-26 00:31 | column-locks-v2-18698 | `team.yml` (`b9e30f6c4bf1`) | 18698 | 50 | 95.6 % / 46.7 % | +48.9 | 1 / 15 | 0 / 0 | 0 | 0 | 148.5 / 95.6 | 2.92 |
+| 2026-11-26 00:33 | rulebook-886617 | `teams/rulebook.yml` (`9c749c558a82`) | 886617 | 50 | 65.5 % / 59.8 % | +5.7 | 11 / 13 | 1 / 0 | 0 | 0 | 79.2 / 76.4 | 1.93 |
+| 2026-11-26 00:36 | rulebook-961767 | `teams/rulebook.yml` (`9c749c558a82`) | 961767 | 50 | 54.4 % / 51.1 % | +3.3 | 19 / 7 | 0 / 1 | 0 | 0 | 75.2 / 79.8 | 1.93 |
+| 2026-11-26 00:39 | rulebook-10972 | `teams/rulebook.yml` (`9c749c558a82`) | 10972 | 50 | 69.6 % / 55.4 % | +14.2 | 4 / 3 | 0 / 0 | 0 | 0 | 76.8 / 72.1 | 1.93 |
 
 Notes on the runs:
 
@@ -135,3 +143,19 @@ Notes on the runs:
   The stock team's net repair on the same seed moved between runs by up to 11.5 points (886617: 52.9 % to 64.4 % over five
   runs; 961767: 48.9 % to 58.9 % over four), so a single-seed delta carries that much noise. Net repair of the team itself is
   the steadier number for comparing candidates.
+
+- J5, 2026-11-26: stress seeds and a control team.
+  - `team.yml` (column-locks v2, the same file and sha as the five tuning runs above) on the five stress seeds: junk rows kept 0,
+    duplicates kept 0, real rows dropped 0 and failed requests 0 on all five; answer-key check clean, requests served locally
+    100 %. Mean net repair 97.0 %, mean delta +40.8, lowest delta +23.6 (4419, where the stock team itself reached 73.6 %).
+    Largest request 2,543 tokens (a `sweep-again` request on 8063); every other request stayed under 1,400. Some `sweep` replies
+    could not be read for a few rows (up to 16 rows over the two sweeps on 4419); those rows go on unmarked, and the other sweep
+    still marks their copies, so no duplicate was kept. With 886617 from the tuning runs, the team has now passed all six seeds
+    chosen for the worst cases of the generator, so no fix was needed and no seed was rerun.
+  - Control team C1, `teams/rulebook.yml`: the stock team's shape (one `qwen2.5:3b` cleaner and one checker), with every rule the
+    column-locks prompts use written into the single cleaner prompt (batch 5; checker batch 10, one retry). On three tuning seeds:
+    mean net repair 63.2 % and mean delta +7.7 (+5.7, +3.3, +14.2), against 97.0 % and +40.6 for v2 on the same seeds. It kept
+    one duplicate (886617) and one junk row (961767), and broke 11.3 clean cells per run on average (v2: 0.3). Per column, the
+    rules lift vendor and category above the stock team, but one model asked to fix six columns at once still leaves about half
+    of the dirty vendors and three in ten dirty categories (vendor 52.7 %, category 69.9 % over the three seeds; v2 on the same
+    seeds: 100 % category, 92.9 % or more vendor). Splitting the work into one stage per column is what the extra 0.99 GB buys.
