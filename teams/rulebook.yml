@@ -1,0 +1,16 @@
+# Control team C1, "rulebook": the stock team's shape (one cleaner, one checker, one model) with every rule from
+# fightnight/corrupt.py written into the cleaner. It is here to show what the column-locks team beats and why;
+# it is not the submitted team. Batch 5 for the cleaner and 10 for the checker keep each request under 3,300 tokens.
+name: rulebook
+stages:
+  - name: clean
+    type: map
+    model: qwen2.5:3b
+    batch: 5
+    prompt: ../prompts/rulebook/clean.md
+  - name: check
+    type: verify
+    model: qwen2.5:3b
+    batch: 10
+    retry: 1
+    prompt: ../prompts/rulebook/check.md
