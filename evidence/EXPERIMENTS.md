@@ -50,6 +50,9 @@ delta over every seed the final team ran, and the full table of seeds is printed
   dirty dates and categories in a column test; `qwen2.5:3b` (the stock team's model) does those two columns.
 - 2026-11-26: the first team file was renamed from `teams/column-locks.yml` to `teams/column-locks-v1.yml` (contents unchanged); `teams/column-locks.yml` now holds the second version. The three fights above ran `team.yml` with sha `aea5f3c254cc`.
 - 2026-11-26: batch sizes are now also chosen so that the prompt plus the referee's `max_tokens` (120 per row + 200) stays under 3,300 tokens, not only the tokens actually used. Measured on 2026-11-26: a `sweep` request on `qwen2.5:1.5b` repeated its answer until it hit `max_tokens` and reached 3,960 tokens (run `max-delta-475653`).
+- 2026-11-26: the ablation rule in ABLATION.md and the tuning rule above disagree on stages that change nothing and save little
+  time. Noticed after the first ablation results, before any change to the team: a stage is removed only if the ablation rule
+  removes it and the removal also passes the tuning rule. Both are written out in ABLATION.md under Decision.
 - 2026-11-25: the context limit is 4,096 tokens (Ollama default, read from `ollama ps`), not the model's full context. Batch sizes are
   chosen to stay under 3,300 tokens per request.
 
@@ -89,6 +92,33 @@ delta over every seed the final team ran, and the full table of seeds is printed
 | 2026-11-26 00:33 | rulebook-886617 | `teams/rulebook.yml` (`9c749c558a82`) | 886617 | 50 | 65.5 % / 59.8 % | +5.7 | 11 / 13 | 1 / 0 | 0 | 0 | 79.2 / 76.4 | 1.93 |
 | 2026-11-26 00:36 | rulebook-961767 | `teams/rulebook.yml` (`9c749c558a82`) | 961767 | 50 | 54.4 % / 51.1 % | +3.3 | 19 / 7 | 0 / 1 | 0 | 0 | 75.2 / 79.8 | 1.93 |
 | 2026-11-26 00:39 | rulebook-10972 | `teams/rulebook.yml` (`9c749c558a82`) | 10972 | 50 | 69.6 % / 55.4 % | +14.2 | 4 / 3 | 0 / 0 | 0 | 0 | 76.8 / 72.1 | 1.93 |
+| 2026-11-26 00:56 | ablate-no-junk-again-886617 | `teams/ablate-no-junk-again.yml` (`0789eb7997f7`) | 886617 | 50 | 96.6 % / 64.4 % | +32.2 | 0 / 8 | 0 / 0 | 0 | 0 | 134.8 / 74.4 | 2.92 |
+| 2026-11-26 01:00 | ablate-no-junk-again-961767 | `teams/ablate-no-junk-again.yml` (`0789eb7997f7`) | 961767 | 50 | 96.7 % / 52.2 % | +44.5 | 2 / 10 | 0 / 0 | 0 | 0 | 136.4 / 78.8 | 2.92 |
+| 2026-11-26 01:04 | ablate-no-junk-again-10972 | `teams/ablate-no-junk-again.yml` (`0789eb7997f7`) | 10972 | 50 | 97.8 % / 55.4 % | +42.4 | 0 / 8 | 0 / 0 | 0 | 0 | 137.8 / 73.0 | 2.92 |
+| 2026-11-26 01:07 | ablate-no-sweep-886617 | `teams/ablate-no-sweep.yml` (`7998e91d0f0f`) | 886617 | 50 | 96.6 % / 58.6 % | +38.0 | 0 / 14 | 0 / 0 | 0 | 0 | 131.6 / 75.9 | 2.92 |
+| 2026-11-26 01:11 | ablate-no-sweep-961767 | `teams/ablate-no-sweep.yml` (`7998e91d0f0f`) | 961767 | 50 | 96.7 % / 50.0 % | +46.7 | 2 / 13 | 0 / 0 | 0 | 0 | 132.9 / 78.8 | 2.92 |
+| 2026-11-26 01:14 | ablate-no-sweep-10972 | `teams/ablate-no-sweep.yml` (`7998e91d0f0f`) | 10972 | 50 | 97.8 % / 60.9 % | +36.9 | 0 / 4 | 0 / 0 | 0 | 0 | 132.5 / 72.3 | 2.92 |
+| 2026-11-26 01:18 | ablate-no-sweep-again-886617 | `teams/ablate-no-sweep-again.yml` (`dc5db51a8a43`) | 886617 | 50 | 94.3 % / 51.7 % | +42.6 | 0 / 18 | 1 / 0 | 0 | 0 | 134.8 / 84.1 | 2.92 |
+| 2026-11-26 01:21 | ablate-no-sweep-again-961767 | `teams/ablate-no-sweep-again.yml` (`dc5db51a8a43`) | 961767 | 50 | 95.6 % / 43.3 % | +52.3 | 2 / 17 | 0 / 0 | 0 | 0 | 132.0 / 78.8 | 2.92 |
+| 2026-11-26 01:25 | ablate-no-sweep-again-10972 | `teams/ablate-no-sweep-again.yml` (`dc5db51a8a43`) | 10972 | 50 | 97.8 % / 55.4 % | +42.4 | 0 / 4 | 0 / 0 | 0 | 0 | 131.0 / 73.0 | 2.92 |
+| 2026-11-26 01:28 | ablate-no-amount-886617 | `teams/ablate-no-amount.yml` (`9f4a4ee9d33b`) | 886617 | 50 | 75.9 % / 56.3 % | +19.6 | 0 / 14 | 0 / 0 | 0 | 0 | 128.2 / 75.9 | 2.92 |
+| 2026-11-26 01:32 | ablate-no-amount-961767 | `teams/ablate-no-amount.yml` (`9f4a4ee9d33b`) | 961767 | 50 | 80.0 % / 62.2 % | +17.8 | 0 / 2 | 0 / 0 | 0 | 0 | 126.9 / 77.5 | 2.92 |
+| 2026-11-26 01:35 | ablate-no-amount-10972 | `teams/ablate-no-amount.yml` (`9f4a4ee9d33b`) | 10972 | 50 | 78.3 % / 52.2 % | +26.1 | 0 / 4 | 0 / 0 | 0 | 0 | 129.0 / 74.1 | 2.92 |
+| 2026-11-26 01:39 | ablate-no-vendor-split-886617 | `teams/ablate-no-vendor-split.yml` (`2a0a12e88a20`) | 886617 | 50 | 96.6 % / 63.2 % | +33.4 | 0 / 9 | 0 / 0 | 0 | 0 | 160.0 / 75.4 | 2.92 |
+| 2026-11-26 01:43 | ablate-no-vendor-split-961767 | `teams/ablate-no-vendor-split.yml` (`2a0a12e88a20`) | 961767 | 50 | 96.7 % / 62.2 % | +34.5 | 2 / 2 | 0 / 0 | 0 | 0 | 162.9 / 78.0 | 2.92 |
+| 2026-11-26 01:47 | ablate-no-vendor-split-10972 | `teams/ablate-no-vendor-split.yml` (`2a0a12e88a20`) | 10972 | 50 | 97.8 % / 56.5 % | +41.3 | 0 / 4 | 0 / 0 | 0 | 0 | 162.9 / 73.9 | 2.92 |
+| 2026-11-26 01:50 | ablate-no-vendor-fix-886617 | `teams/ablate-no-vendor-fix.yml` (`953982ef0aca`) | 886617 | 50 | 78.2 % / 54.0 % | +24.2 | 1 / 16 | 0 / 0 | 0 | 0 | 125.9 / 75.4 | 2.92 |
+| 2026-11-26 01:54 | ablate-no-vendor-fix-961767 | `teams/ablate-no-vendor-fix.yml` (`953982ef0aca`) | 961767 | 50 | 82.2 % / 67.8 % | +14.4 | 1 / 2 | 0 / 0 | 0 | 0 | 123.2 / 81.5 | 2.92 |
+| 2026-11-26 01:57 | ablate-no-vendor-fix-10972 | `teams/ablate-no-vendor-fix.yml` (`953982ef0aca`) | 10972 | 50 | 76.1 % / 64.1 % | +12.0 | 0 / 4 | 0 / 0 | 0 | 0 | 123.2 / 82.8 | 2.92 |
+| 2026-11-26 02:00 | ablate-no-category-886617 | `teams/ablate-no-category.yml` (`87ee1bf65e47`) | 886617 | 50 | 70.1 % / 54.0 % | +16.1 | 1 / 16 | 0 / 0 | 0 | 0 | 98.8 / 75.2 | 2.92 |
+| 2026-11-26 02:03 | ablate-no-category-961767 | `teams/ablate-no-category.yml` (`87ee1bf65e47`) | 961767 | 50 | 70.0 % / 53.3 % | +16.7 | 2 / 7 | 0 / 0 | 0 | 0 | 98.5 / 78.8 | 2.92 |
+| 2026-11-26 02:06 | ablate-no-category-10972 | `teams/ablate-no-category.yml` (`87ee1bf65e47`) | 10972 | 50 | 66.3 % / 51.1 % | +15.2 | 0 / 7 | 0 / 0 | 0 | 0 | 98.9 / 81.8 | 2.92 |
+| 2026-11-26 02:10 | ablate-no-date-886617 | `teams/ablate-no-date.yml` (`5ee4cd46892b`) | 886617 | 50 | 67.8 % / 57.5 % | +10.3 | 0 / 13 | 1 / 0 | 0 | 0 | 113.8 / 75.2 | 2.92 |
+| 2026-11-26 02:13 | ablate-no-date-961767 | `teams/ablate-no-date.yml` (`5ee4cd46892b`) | 961767 | 50 | 71.1 % / 67.8 % | +3.3 | 2 / 2 | 0 / 0 | 0 | 0 | 111.5 / 81.1 | 2.92 |
+| 2026-11-26 02:16 | ablate-no-date-10972 | `teams/ablate-no-date.yml` (`5ee4cd46892b`) | 10972 | 50 | 71.7 % / 45.7 % | +26.0 | 0 / 7 | 0 / 0 | 0 | 0 | 111.6 / 73.4 | 2.92 |
+| 2026-11-26 02:19 | ablate-no-note-886617 | `teams/ablate-no-note.yml` (`32c5ab3aac32`) | 886617 | 50 | 87.4 % / 58.6 % | +28.8 | 0 / 11 | 1 / 0 | 0 | 0 | 102.4 / 77.2 | 2.92 |
+| 2026-11-26 02:22 | ablate-no-note-961767 | `teams/ablate-no-note.yml` (`32c5ab3aac32`) | 961767 | 50 | 88.9 % / 60.0 % | +28.9 | 1 / 5 | 0 / 0 | 0 | 0 | 100.2 / 78.3 | 2.92 |
+| 2026-11-26 02:25 | ablate-no-note-10972 | `teams/ablate-no-note.yml` (`32c5ab3aac32`) | 10972 | 50 | 93.5 % / 65.2 % | +28.3 | 0 / 3 | 0 / 0 | 0 | 0 | 103.9 / 81.9 | 2.92 |
 
 Notes on the runs:
 
@@ -159,3 +189,10 @@ Notes on the runs:
     rules lift vendor and category above the stock team, but one model asked to fix six columns at once still leaves about half
     of the dirty vendors and three in ten dirty categories (vendor 52.7 %, category 69.9 % over the three seeds; v2 on the same
     seeds: 100 % category, 92.9 % or more vendor). Splitting the work into one stage per column is what the extra 0.99 GB buys.
+- J6, 2026-11-26: ablation of v2, one stage (or one stage and the route that feeds it) removed at a time, three tuning seeds each,
+  27 fights. Full table and reasoning in [ABLATION.md](ABLATION.md). Every column stage carries 7 to 28 points of net repair;
+  removing `sweep-again` costs 1.13 points and kept a duplicate; removing the vendor route costs no net repair but adds 18.8 % to
+  the time. Removing `sweep` or the second junk pass changed nothing on these seeds, and both stay under the tuning rule above (no
+  10 % time saving). Two ablation runs on 886617 that kept both sweeps (no-date, no-note) still kept one duplicate each, because
+  one pair fell in rows that neither sweep reply could be read for. `team.yml` is unchanged.
+

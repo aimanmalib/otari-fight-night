@@ -1,0 +1,329 @@
+{
+  "schema_version": 2,
+  "request_timing": "includes_failed_requests",
+  "generated_at": "2026-11-26T01:28:41+00:00",
+  "dataset": {
+    "seed": 886617,
+    "preset": "medium",
+    "rows": 50,
+    "messy_rows": 63,
+    "sha256": "c4a0adc9d0e5"
+  },
+  "machine": {
+    "os": "Linux 6.18.33.2-microsoft-standard-WSL2",
+    "arch": "x86_64",
+    "python": "3.14.4",
+    "cpu": "Intel(R) Core(TM) i7-10870H CPU @ 2.20GHz",
+    "ram_gb": 12,
+    "gpu": "NVIDIA GeForce RTX 3060 Laptop GPU",
+    "gpu_note": "6144 MiB"
+  },
+  "gateway": {
+    "otari_url": "http://localhost:8000",
+    "otari_version": "0.54.0",
+    "ollama_version": "0.40.18",
+    "ollama_url_from_docker": "http://host.docker.internal:11434",
+    "integrity": {
+      "referee": {
+        "code_sha256": "f8ffb651e804",
+        "git": "c90c3df",
+        "files": [
+          "corrupt.py",
+          "grade.py",
+          "pipeline.py",
+          "referee.py",
+          "team.py",
+          "card.py",
+          "otari.py",
+          "integrity.py"
+        ]
+      },
+      "model_digests": {
+        "qwen2.5:3b": "357c53fb659c",
+        "qwen2.5:1.5b": "65ec06548149"
+      },
+      "prompt_bytes": {
+        "team": 6136,
+        "stock": 1746
+      },
+      "prompt_leaks": {
+        "team": [],
+        "stock": []
+      }
+    }
+  },
+  "stock": {
+    "name": "stock",
+    "file": "teams/stock.yml",
+    "sha256": "13571dac3037",
+    "models": [
+      "qwen2.5:3b"
+    ],
+    "repair_pct": 56.3,
+    "problems": 87,
+    "fixed": 63,
+    "broken": 14,
+    "accuracy_pct": 85.4,
+    "per_column_repair_pct": {
+      "date": 87.5,
+      "vendor": 21.4,
+      "amount": 100.0,
+      "category": 63.6,
+      "note": 75.0
+    },
+    "dup_kept": 0,
+    "dropped": 0,
+    "junk_kept": 2,
+    "rows_out": 52,
+    "seconds": 75.9,
+    "requests": 13,
+    "unparsed_rows": 14,
+    "failed_requests": 0,
+    "refused_drops": 44,
+    "weights_gb": 1.93,
+    "repair_per_gb": 29.2,
+    "local_requests_pct": 100.0,
+    "otari_usage": {
+      "requests": 13,
+      "errors": 0,
+      "prompt_tokens": 19026,
+      "completion_tokens": 6655,
+      "avg_gateway_latency_ms": 5756,
+      "cost_usd": 0.0
+    },
+    "stages": [
+      {
+        "name": "clean",
+        "model": "qwen2.5:3b",
+        "requests": 7,
+        "rows": 63,
+        "seconds": 36.5,
+        "unparsed": 10,
+        "failed_requests": 0,
+        "local_requests": 7,
+        "prompt_tokens": 10538,
+        "completion_tokens": 3147,
+        "token_share_pct": 53.3,
+        "time_share_pct": 48.1,
+        "provider_requests": {
+          "ollama": 7
+        }
+      },
+      {
+        "name": "check",
+        "model": "qwen2.5:3b",
+        "requests": 6,
+        "rows": 60,
+        "seconds": 39.3,
+        "unparsed": 4,
+        "failed_requests": 0,
+        "local_requests": 6,
+        "prompt_tokens": 8488,
+        "completion_tokens": 3508,
+        "token_share_pct": 46.7,
+        "time_share_pct": 51.8,
+        "provider_requests": {
+          "ollama": 6
+        }
+      }
+    ]
+  },
+  "team": {
+    "name": "ablate-no-amount",
+    "file": "teams/ablate-no-amount.yml",
+    "sha256": "9f4a4ee9d33b",
+    "models": [
+      "qwen2.5:3b",
+      "qwen2.5:1.5b"
+    ],
+    "repair_pct": 75.9,
+    "problems": 87,
+    "fixed": 66,
+    "broken": 0,
+    "accuracy_pct": 91.6,
+    "per_column_repair_pct": {
+      "date": 95.8,
+      "vendor": 100.0,
+      "amount": 0.0,
+      "category": 100.0,
+      "note": 87.5
+    },
+    "dup_kept": 0,
+    "dropped": 0,
+    "junk_kept": 0,
+    "rows_out": 50,
+    "seconds": 128.2,
+    "requests": 133,
+    "unparsed_rows": 13,
+    "failed_requests": 0,
+    "refused_drops": 79,
+    "weights_gb": 2.92,
+    "repair_per_gb": 26.0,
+    "local_requests_pct": 100.0,
+    "otari_usage": {
+      "requests": 133,
+      "errors": 0,
+      "prompt_tokens": 57075,
+      "completion_tokens": 11257,
+      "avg_gateway_latency_ms": 928,
+      "cost_usd": 0.0
+    },
+    "stages": [
+      {
+        "name": "junk",
+        "model": "qwen2.5:3b",
+        "requests": 3,
+        "rows": 3,
+        "seconds": 4.3,
+        "unparsed": 0,
+        "failed_requests": 0,
+        "local_requests": 3,
+        "prompt_tokens": 544,
+        "completion_tokens": 379,
+        "token_share_pct": 1.4,
+        "time_share_pct": 3.4,
+        "provider_requests": {
+          "ollama": 3
+        }
+      },
+      {
+        "name": "junk-again",
+        "model": "qwen2.5:3b",
+        "requests": 0,
+        "rows": 0,
+        "seconds": 0.0,
+        "unparsed": 0,
+        "failed_requests": 0,
+        "local_requests": 0,
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "token_share_pct": 0.0,
+        "time_share_pct": 0.0,
+        "provider_requests": {}
+      },
+      {
+        "name": "sweep",
+        "model": "qwen2.5:1.5b",
+        "requests": 4,
+        "rows": 60,
+        "seconds": 5.7,
+        "unparsed": 9,
+        "failed_requests": 0,
+        "local_requests": 4,
+        "prompt_tokens": 4276,
+        "completion_tokens": 759,
+        "token_share_pct": 7.4,
+        "time_share_pct": 4.4,
+        "provider_requests": {
+          "ollama": 4
+        }
+      },
+      {
+        "name": "sweep-again",
+        "model": "qwen2.5:1.5b",
+        "requests": 5,
+        "rows": 51,
+        "seconds": 5.6,
+        "unparsed": 4,
+        "failed_requests": 0,
+        "local_requests": 5,
+        "prompt_tokens": 3960,
+        "completion_tokens": 700,
+        "token_share_pct": 6.8,
+        "time_share_pct": 4.3,
+        "provider_requests": {
+          "ollama": 5
+        }
+      },
+      {
+        "name": "vendor-keep",
+        "model": "qwen2.5:1.5b",
+        "requests": 3,
+        "rows": 37,
+        "seconds": 5.6,
+        "unparsed": 0,
+        "failed_requests": 0,
+        "local_requests": 3,
+        "prompt_tokens": 2614,
+        "completion_tokens": 732,
+        "token_share_pct": 4.9,
+        "time_share_pct": 4.4,
+        "provider_requests": {
+          "ollama": 3
+        }
+      },
+      {
+        "name": "vendor-fix",
+        "model": "qwen2.5:3b",
+        "requests": 13,
+        "rows": 13,
+        "seconds": 10.5,
+        "unparsed": 0,
+        "failed_requests": 0,
+        "local_requests": 13,
+        "prompt_tokens": 5128,
+        "completion_tokens": 853,
+        "token_share_pct": 8.8,
+        "time_share_pct": 8.2,
+        "provider_requests": {
+          "ollama": 13
+        }
+      },
+      {
+        "name": "category",
+        "model": "qwen2.5:3b",
+        "requests": 50,
+        "rows": 50,
+        "seconds": 37.0,
+        "unparsed": 0,
+        "failed_requests": 0,
+        "local_requests": 50,
+        "prompt_tokens": 20534,
+        "completion_tokens": 2915,
+        "token_share_pct": 34.3,
+        "time_share_pct": 28.9,
+        "provider_requests": {
+          "ollama": 50
+        }
+      },
+      {
+        "name": "date",
+        "model": "qwen2.5:3b",
+        "requests": 5,
+        "rows": 50,
+        "seconds": 23.2,
+        "unparsed": 0,
+        "failed_requests": 0,
+        "local_requests": 5,
+        "prompt_tokens": 4819,
+        "completion_tokens": 2034,
+        "token_share_pct": 10.0,
+        "time_share_pct": 18.1,
+        "provider_requests": {
+          "ollama": 5
+        }
+      },
+      {
+        "name": "note",
+        "model": "qwen2.5:3b",
+        "requests": 50,
+        "rows": 50,
+        "seconds": 36.3,
+        "unparsed": 0,
+        "failed_requests": 0,
+        "local_requests": 50,
+        "prompt_tokens": 15200,
+        "completion_tokens": 2885,
+        "token_share_pct": 26.5,
+        "time_share_pct": 28.3,
+        "provider_requests": {
+          "ollama": 50
+        }
+      }
+    ]
+  },
+  "result": {
+    "delta_points": 19.6,
+    "winner": "ablate-no-amount"
+  }
+}
