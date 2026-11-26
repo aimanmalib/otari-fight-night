@@ -3,31 +3,23 @@
 # Used to measure a team before it gets a full fight. Run from the root of a kit checkout with Ollama on
 # localhost:11434. Prints one JSON line per seed and a SUMMARY line; LAB_OUT=<file> also appends the summary there.
 # usage: team_lab.py <team.yml> <seeds comma separated> <label>
-import sys, os, json, random, time
+import sys, os, json, time
 from collections import Counter
-import httpx
 sys.path.insert(0, ".")
-from fightnight.corrupt import make_golden, corrupt
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from labkit import chat, messy, MAXTOK
 from fightnight.grade import grade
 from fightnight.pipeline import run_team
 from fightnight.team import load_team
-from fightnight.otari import ChatResult
 from fightnight.referee import load_sample
 
 team = load_team(sys.argv[1]); seeds = [int(x) for x in sys.argv[2].split(",")]; label = sys.argv[3]
-maxtok = [0]
 
-def chat(model, messages, max_tokens):
-    t0 = time.perf_counter()
-    r = httpx.post("http://localhost:11434/v1/chat/completions", json={"model": model.split(":", 1)[1], "messages": messages, "max_tokens": max_tokens, "temperature": 0.1}, timeout=120).json()
-    u = r.get("usage") or {}
-    maxtok[0] = max(maxtok[0], u.get("total_tokens", 0))
-    return ChatResult(r["choices"][0]["message"]["content"] or "", u.get("prompt_tokens", 0), u.get("completion_tokens", 0), time.perf_counter() - t0, None, "ollama", model)
 
 sample = load_sample()
 runs = []
 for seed in seeds:
-    g = make_golden(50, random.Random(seed)); m = corrupt(g, random.Random(seed + 1), "medium")
+    g, m = messy(seed)
     t0 = time.perf_counter()
     cleaned, st = run_team(team, [dict(r) for r in m], sample, chat, lambda c: None)
     gr = grade(g, m, cleaned)
@@ -38,7 +30,7 @@ for seed in seeds:
                unparsed={s.name: s.unparsed for s in st if s.unparsed}, per_column=gr.per_column,
                sec=round(time.perf_counter() - t0, 1))
     runs.append(rec); print(json.dumps(rec), flush=True)
-summ = dict(label=label, team=team.name, sha=team.sha256[:12], seeds=seeds, maxtok=maxtok[0],
+summ = dict(label=label, team=team.name, sha=team.sha256[:12], seeds=seeds, maxtok=MAXTOK[0],
             net_mean=round(sum(r["net"] for r in runs) / len(runs), 2),
             **{k: sum(r[k] for r in runs) for k in ("broken", "dup_copies", "dup_kept", "junk_kept", "dropped", "refused", "failed")},
             sec_total=round(sum(r["sec"] for r in runs), 1), runs=runs)

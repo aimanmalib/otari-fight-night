@@ -163,6 +163,65 @@ LAB_OUT=/tmp/sweep.jsonl uv run python evidence/lab/sweep_lab.py 886617,961767,1
   qwen2.5:1.5b:15:prompts/column-locks/sweep-every-row.md qwen2.5:1.5b:12:prompts/column-locks/sweep-every-row.md
 ```
 
+## Fourth round (J7, first part): a fallback team with no single-voter `vote` and no sweep of every row
+
+The submitted team relies on two documented referee behaviours: a `vote` stage with one voter (it may change only its
+column), and a `sweep` that marks every row `"drop": true` (the referee keeps one copy of each id and refuses the rest).
+If the kit's `main` starts refusing either, the team fails to load or keeps duplicates. `teams/no-vote-fallback.yml` has
+neither. This round built it in the lab; its fights follow in the second part of J7.
+
+- Columns: the same prompts as the submitted team, each in a `map` stage. A `map` applies only the keys a reply carries,
+  and the prompts ask for `id` plus one column.
+- Duplicates: the hard part. The copies of a duplicate are spread over the shuffled file, so a check in batches of 20
+  rarely sees both. Once vendors are clean (after the vendor stages), both copies share a vendor, so a `route` by vendor
+  sends each category's four vendors to its own `map` stage (about 7 rows per slice). In the one traced run (first
+  candidate, seed 886617), 9 of the 10 duplicate copies reached a slice that also held their other copy.
+- A finding about the referee that shaped the prompt: in one reply, every copy of an id takes the first answer that
+  carries that id. A prompt that asks for "drop" only on the second copy cannot work. The prompt asks for the ids that
+  are on two rows, and the referee keeps one copy when every copy in the slice is marked.
+- Script: [`lab/repeats_lab.py`](lab/repeats_lab.py) runs only the vendor route and the duplicate stages through the
+  referee's own `run_team`, on the five tuning seeds twice (10 runs, 74 duplicate copies), with junk removed and every
+  vendor set to its clean name. Optional `passes` repeats the route and the check. Results in
+  [`lab/repeats-results.jsonl`](lab/repeats-results.jsonl). Seconds include loading a model that was not in memory.
+
+| Configuration | Model | Prompt (sha) | Passes | Dup kept (of 74) | Real ids lost | Rows left out | Drops refused | Seconds | Max tokens |
+|---|---|---|---|---|---|---|---|---|---|
+| one object per row, "drop" on repeated ids | `qwen2.5:1.5b` | `no-vote-fallback/repeated-ids.md` (1215fff9ff8c) | 1 | 42 | 0 | 48 | 83 | 55.7 | 1255 |
+| same | `qwen2.5:3b` | same | 1 | 33 | 0 | 14 | 64 | 241.8 | 1962 |
+| list only the repeated ids | `qwen2.5:1.5b` | `lab/repeated-ids-only.md` (d95728a92f87) | 1 | 31 | 0 | 224 | 249 | 44.4 | 1153 |
+| same | `qwen2.5:3b` | same | 1 | 15 | 0 | 159 | 242 | 259.1 | 1856 |
+| same | `qwen2.5:3b` | same | 2 | 12 | 0 | 388 | 489 | 450.2 | 1920 |
+| rows pasted twice, list their ids | `qwen2.5:1.5b` | `no-vote-fallback/same-row-twice.md` (8cea112d8734) | 1 | 18 | 0 | 190 | 272 | 44.2 | 1202 |
+| same | `qwen2.5:3b` | same | 1 | 5 | 0 | 249 | 187 | 67.5 | 1204 |
+| **same, twice** | `qwen2.5:3b` | same | **2** | **1** | 0 | 498 | 433 | 125.7 | 1221 |
+
+The traced replies of the first configuration show why it failed: the 1.5b model returned each id once (it merged the
+two copies itself) and put `"drop": true` on rows that were not repeated. "Rows left out" is expected to be high for the
+prompts that list only repeated ids, because unique rows are meant to be left out; those rows go on unchanged. The
+referee refused every drop of a real row, so no real id was lost in any configuration. The refused drops are counted on
+the card ("Real rows a model tried to delete (refused)") and cost nothing under the current referee; if a later referee
+charges for them, this team would be hit too, and that risk is written down here rather than hidden.
+
+Whole team, [`lab/team_lab.py`](lab/team_lab.py) (every stage, no stock team, the referee's own `grade()`), three tuning
+seeds, results in [`lab/team-results.jsonl`](lab/team-results.jsonl). The label `no-vote-fallback-v2-tala3` there means
+the second fallback candidate, not column-locks v2.
+
+| Team (card sha) | Net repair 886617 / 961767 / 10972 | Mean | Broken | Dup kept | Junk kept | Dropped | Failed | Seconds per run | Max tokens |
+|---|---|---|---|---|---|---|---|---|---|
+| fallback, first candidate (f83261f2ee81) | 77.0 / 82.2 / 85.9 % | 81.7 % | 8 | 17 | 0 | 0 | 0 | 154.4 | 1422 |
+| **fallback, as committed (e48657cb2e50)** | 92.0 / 94.4 / 92.4 % | **92.9 %** | 11 | **0** | 0 | 0 | 0 | 148.3 | 1422 |
+| `team.yml` (column-locks v2, b9e30f6c4bf1) | 96.6 / 95.6 / 97.8 % | 96.7 % | 2 | 0 | 0 | 0 | 0 | 129.4 | 1406 |
+
+The lab number for `team.yml` on 886617 and 10972 is the same as in its fights (96.6 % and 97.8 %), so the whole-team
+lab tracks a fight closely. The fallback is 3.7 points below the submitted team and slower, and it is kept only as
+insurance. Rerun from the repository root:
+
+```
+uv run python evidence/lab/repeats_lab.py teams/no-vote-fallback.yml 886617,961767,10972,331356,475653 2 \
+  same-row-twice-3b-2pass qwen2.5:3b prompts/no-vote-fallback/same-row-twice.md 2
+uv run python evidence/lab/team_lab.py teams/no-vote-fallback.yml 886617,961767,10972 fallback
+```
+
 ## Every run
 
 | Run | Column | Label | Configuration | Prompt (sha) | Seeds | Fixed | Broken | Lost | Net | Seconds | Max tokens |

@@ -222,3 +222,12 @@ Notes on the runs:
   Acceptance follows the tuning rule above on the five tuning seeds (first run on 886617 counts; if the means are under 2.0
   points apart both files run once more on the five seeds), with one more condition from the Deviations list: v3 must keep no
   duplicate in any run. `team.yml` is still v2.
+- J7, first part, 2026-11-26: the fallback team `teams/no-vote-fallback.yml` (lab only, no fights yet; the fight limit for
+  this UTC day was already reached). It has no single-voter `vote` and no sweep that marks every row, in case the kit's
+  `main` starts refusing either. Fourth round in [LAB.md](LAB.md): every column in a `map` stage with the submitted team's
+  prompts; duplicates found after vendors are clean, by a `route` on vendor into one slice per category and a `qwen2.5:3b`
+  check that lists only the ids on two rows, run twice (1 of 74 duplicate copies kept in the duplicate lab). Whole-team lab
+  on 886617, 961767 and 10972: mean net repair 92.9 % against 96.7 % for `team.yml` in the same lab, no duplicate, junk row,
+  dropped real row or failed request, largest request 1,422 tokens. Dry run with a perfect model over 60 seeds: all 411
+  duplicate copies and 146 junk rows removed, no real row dropped. Answer-key scan over 2,000 seeds: none flagged. Its
+  fights on three tuning seeds come in the second part of J7. `team.yml` is unchanged.
