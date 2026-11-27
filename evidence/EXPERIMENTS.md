@@ -127,6 +127,8 @@ delta over every seed the final team ran, and the full table of seeds is printed
 | 2026-11-26 03:14 | column-locks-v3-886617-c | `teams/column-locks-v3.yml` (`a0837c4fb13f`) | 886617 | 50 | 98.9 % / 55.2 % | +43.7 | 0 / 15 | 0 / 0 | 0 | 0 | 137.7 / 75.6 | 2.92 |
 | 2026-11-26 03:18 | column-locks-v3-961767 | `teams/column-locks-v3.yml` (`a0837c4fb13f`) | 961767 | 50 | 98.9 % / 48.9 % | +50.0 | 1 / 8 | 0 / 0 | 0 | 0 | 138.1 / 79.4 | 2.92 |
 | 2026-11-26 03:21 | column-locks-v3-10972 | `teams/column-locks-v3.yml` (`a0837c4fb13f`) | 10972 | 50 | 97.8 % / 60.9 % | +36.9 | 0 / 4 | 0 / 0 | 0 | 0 | 142.2 / 83.8 | 2.92 |
+| 2026-11-27 07:30 | column-locks-v3-331356 | `teams/column-locks-v3.yml` (`a0837c4fb13f`) | 331356 | 50 | 99.0 % / 65.0 % | +34.0 | 0 / 3 | 0 / 0 | 0 | 0 | 235.1 / 118.9 | 2.92 |
+| 2026-11-27 07:36 | column-locks-v3-475653 | `teams/column-locks-v3.yml` (`a0837c4fb13f`) | 475653 | 50 | 95.5 % / 33.0 % | +62.5 | 0 / 8 | 0 / 0 | 0 | 0 | 246.2 / 113.6 | 2.92 |
 
 Notes on the runs:
 
