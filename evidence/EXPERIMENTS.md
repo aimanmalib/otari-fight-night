@@ -129,6 +129,16 @@ delta over every seed the final team ran, and the full table of seeds is printed
 | 2026-11-26 03:21 | column-locks-v3-10972 | `teams/column-locks-v3.yml` (`a0837c4fb13f`) | 10972 | 50 | 97.8 % / 60.9 % | +36.9 | 0 / 4 | 0 / 0 | 0 | 0 | 142.2 / 83.8 | 2.92 |
 | 2026-11-27 07:30 | column-locks-v3-331356 | `teams/column-locks-v3.yml` (`a0837c4fb13f`) | 331356 | 50 | 99.0 % / 65.0 % | +34.0 | 0 / 3 | 0 / 0 | 0 | 0 | 235.1 / 118.9 | 2.92 |
 | 2026-11-27 07:36 | column-locks-v3-475653 | `teams/column-locks-v3.yml` (`a0837c4fb13f`) | 475653 | 50 | 95.5 % / 33.0 % | +62.5 | 0 / 8 | 0 / 0 | 0 | 0 | 246.2 / 113.6 | 2.92 |
+| 2026-11-27 07:42 | column-locks-v2-886617-r2 | `team.yml` (`b9e30f6c4bf1`) | 886617 | 50 | 97.7 % / 54.0 % | +43.7 | 0 / 17 | 0 / 0 | 0 | 0 | 239.1 / 116.8 | 2.92 |
+| 2026-11-28 12:25 | column-locks-v3-886617-r2 | `teams/column-locks-v3.yml` (`a0837c4fb13f`) | 886617 | 50 | 97.7 % / 60.9 % | +36.8 | 0 / 8 | 0 / 0 | 0 | 0 | 153.5 / 81.8 | 2.92 |
+| 2026-11-28 12:29 | column-locks-v2-961767-r2 | `team.yml` (`b9e30f6c4bf1`) | 961767 | 50 | 95.6 % / 40.0 % | +55.6 | 2 / 18 | 0 / 0 | 0 | 0 | 141.9 / 80.1 | 2.92 |
+| 2026-11-28 12:33 | column-locks-v3-961767-r2 | `teams/column-locks-v3.yml` (`a0837c4fb13f`) | 961767 | 50 | 95.6 % / 37.8 % | +57.8 | 2 / 17 | 0 / 0 | 0 | 0 | 150.0 / 87.9 | 2.92 |
+| 2026-11-28 12:37 | column-locks-v2-10972-r2 | `team.yml` (`b9e30f6c4bf1`) | 10972 | 50 | 97.8 % / 57.6 % | +40.2 | 0 / 3 | 0 / 0 | 0 | 0 | 150.2 / 76.1 | 2.92 |
+| 2026-11-28 12:40 | column-locks-v3-10972-r2 | `teams/column-locks-v3.yml` (`a0837c4fb13f`) | 10972 | 50 | 97.8 % / 50.0 % | +47.8 | 0 / 7 | 0 / 0 | 0 | 0 | 142.9 / 75.6 | 2.92 |
+| 2026-11-28 12:44 | column-locks-v2-331356-r2 | `team.yml` (`b9e30f6c4bf1`) | 331356 | 50 | 100.0 % / 70.0 % | +30.0 | 0 / 2 | 0 / 0 | 0 | 0 | 144.9 / 80.0 | 2.92 |
+| 2026-11-28 12:48 | column-locks-v3-331356-r2 | `teams/column-locks-v3.yml` (`a0837c4fb13f`) | 331356 | 50 | 99.0 % / 67.0 % | +32.0 | 0 / 3 | 0 / 0 | 0 | 0 | 146.4 / 80.5 | 2.92 |
+| 2026-11-28 12:52 | column-locks-v2-475653-r2 | `team.yml` (`b9e30f6c4bf1`) | 475653 | 50 | 95.5 % / 44.3 % | +51.2 | 0 / 0 | 0 / 0 | 0 | 0 | 150.7 / 82.0 | 2.92 |
+| 2026-11-28 12:56 | column-locks-v3-475653-r2 | `teams/column-locks-v3.yml` (`a0837c4fb13f`) | 475653 | 50 | 95.5 % / 36.4 % | +59.1 | 0 / 5 | 0 / 0 | 0 | 0 | 145.8 / 77.4 | 2.92 |
 
 Notes on the runs:
 
@@ -223,7 +233,7 @@ Notes on the runs:
   No decision yet: 331356 and 475653 are still to run, and the run limit of 40 fights per UTC day was reached with these five.
   Acceptance follows the tuning rule above on the five tuning seeds (first run on 886617 counts; if the means are under 2.0
   points apart both files run once more on the five seeds), with one more condition from the Deviations list: v3 must keep no
-  duplicate in any run. `team.yml` is still v2.
+  duplicate in any run. `team.yml` is still v2. (Decided in J6c below.)
 - J7, first part, 2026-11-26: the fallback team `teams/no-vote-fallback.yml` (lab only, no fights yet; the fight limit for
   this UTC day was already reached). It has no single-voter `vote` and no sweep that marks every row, in case the kit's
   `main` starts refusing either. Fourth round in [LAB.md](LAB.md): every column in a `map` stage with the submitted team's
@@ -233,3 +243,23 @@ Notes on the runs:
   dropped real row or failed request, largest request 1,422 tokens. Dry run with a perfect model over 60 seeds: all 411
   duplicate copies and 146 junk rows removed, no real row dropped. Answer-key scan over 2,000 seeds: none flagged. Its
   fights on three tuning seeds come in the second part of J7. `team.yml` is unchanged.
+- J6c, 2026-11-27 and 2026-11-28: the v3 decision. v3 on 331356 and 475653 completed the five tuning seeds: mean net repair
+  98.02 % against 97.12 % for v2, a rise of 0.90 points (under 1.0, and under 2.0 apart), so both files ran once more on the
+  five seeds (labels ending `-r2`, v2 and v3 interleaved). One more run was started and is not in the table: v3 on 886617 at
+  07:42 UTC on 2026-11-27 stopped after about five minutes when the laptop went to sleep and wrote no card; it was run again
+  on 2026-11-28 as `column-locks-v3-886617-r2`. The laptop was about 1.7 times slower on 2026-11-27 than on other days (both
+  teams alike), which is why four rows show about 240 / 115 seconds.
+
+  | Ten runs per file | Mean net repair | Mean broken | Mean delta | Lowest delta | Duplicates / junk kept, dropped, failed |
+  |---|---|---|---|---|---|
+  | v2 (`team.yml`, `b9e30f6c4bf1`) | 97.22 % | 0.30 | +43.16 | +30.0 | 0 in all ten |
+  | v3 (`teams/column-locks-v3.yml`, `a0837c4fb13f`) | 97.57 % | 0.30 | +45.95 | +32.0 | 0 in all ten |
+
+  Decision: **rejected**. The mean of ten runs rises by 0.35 points, under the 1.0 the tuning rule asks for; the weights are
+  the same and v3 is not faster, so the second clause does not apply either. `team.yml` stays v2 (`b9e30f6c4bf1`);
+  `teams/column-locks-v3.yml` stays as a recorded candidate. Mean delta is higher for v3 (+2.8 points), but the rule is on net
+  repair, which does not move with the stock team's run. The risk that stays with v2: its sweep replies still leave rows
+  unread (first sweep 0 to 13 rows, second 0 to 10 in the five `-r2` runs, against 0 to 4 and 0 to 2 for v3), and a duplicate
+  whose copies are both in unread rows is kept. No duplicate was kept in any of the ten v2 runs here; two of the 27 ablation
+  runs that kept both sweeps did keep one. The held-out runs in J7 test this again, and a duplicate kept there loses the comparison under the rule
+  for choosing the submitted team.
