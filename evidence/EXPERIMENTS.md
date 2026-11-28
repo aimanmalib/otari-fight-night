@@ -139,6 +139,14 @@ delta over every seed the final team ran, and the full table of seeds is printed
 | 2026-11-28 12:48 | column-locks-v3-331356-r2 | `teams/column-locks-v3.yml` (`a0837c4fb13f`) | 331356 | 50 | 99.0 % / 67.0 % | +32.0 | 0 / 3 | 0 / 0 | 0 | 0 | 146.4 / 80.5 | 2.92 |
 | 2026-11-28 12:52 | column-locks-v2-475653-r2 | `team.yml` (`b9e30f6c4bf1`) | 475653 | 50 | 95.5 % / 44.3 % | +51.2 | 0 / 0 | 0 / 0 | 0 | 0 | 150.7 / 82.0 | 2.92 |
 | 2026-11-28 12:56 | column-locks-v3-475653-r2 | `teams/column-locks-v3.yml` (`a0837c4fb13f`) | 475653 | 50 | 95.5 % / 36.4 % | +59.1 | 0 / 5 | 0 / 0 | 0 | 0 | 145.8 / 77.4 | 2.92 |
+| 2026-11-28 13:16 | no-vote-fallback-886617 | `teams/no-vote-fallback.yml` (`e48657cb2e50`) | 886617 | 50 | 92.0 % / 58.6 % | +33.4 | 5 / 13 | 0 / 0 | 0 | 0 | 166.2 / 75.5 | 2.92 |
+| 2026-11-28 13:20 | no-vote-fallback-961767 | `teams/no-vote-fallback.yml` (`e48657cb2e50`) | 961767 | 50 | 93.3 % / 41.1 % | +52.2 | 2 / 15 | 0 / 0 | 0 | 0 | 171.7 / 85.7 | 2.92 |
+| 2026-11-28 13:24 | no-vote-fallback-10972 | `teams/no-vote-fallback.yml` (`e48657cb2e50`) | 10972 | 50 | 90.2 % / 60.9 % | +29.3 | 6 / 4 | 0 / 0 | 0 | 0 | 156.2 / 83.0 | 2.92 |
+| 2026-11-28 13:28 | column-locks-v2-588998 | `team.yml` (`b9e30f6c4bf1`) | 588998 | 50 | 92.0 % / 46.0 % | +46.0 | 0 / 6 | 0 / 0 | 0 | 0 | 143.7 / 82.5 | 2.92 |
+| 2026-11-28 13:32 | column-locks-v2-257837 | `team.yml` (`b9e30f6c4bf1`) | 257837 | 50 | 93.7 % / 54.7 % | +39.0 | 0 / 0 | 0 / 0 | 0 | 0 | 140.9 / 77.0 | 2.92 |
+| 2026-11-28 13:35 | column-locks-v2-988644 | `team.yml` (`b9e30f6c4bf1`) | 988644 | 50 | 94.0 % / 57.8 % | +36.2 | 0 / 5 | 0 / 0 | 0 | 0 | 134.4 / 75.4 | 2.92 |
+| 2026-11-28 13:39 | column-locks-v2-39782 | `team.yml` (`b9e30f6c4bf1`) | 39782 | 50 | 98.7 % / 54.4 % | +44.3 | 0 / 5 | 0 / 0 | 0 | 0 | 136.6 / 75.6 | 2.92 |
+| 2026-11-28 13:43 | column-locks-v2-547456 | `team.yml` (`b9e30f6c4bf1`) | 547456 | 50 | 98.9 % / 55.4 % | +43.5 | 0 / 8 | 0 / 0 | 0 | 0 | 140.7 / 81.3 | 2.92 |
 
 Notes on the runs:
 
@@ -263,3 +271,26 @@ Notes on the runs:
   whose copies are both in unread rows is kept. No duplicate was kept in any of the ten v2 runs here; two of the 27 ablation
   runs that kept both sweeps did keep one. The held-out runs in J7 test this again, and a duplicate kept there loses the comparison under the rule
   for choosing the submitted team.
+- J7, second part, 2026-11-28: the fallback team's fights and the held-out comparison. Eight fights in a row on the same laptop,
+  13:12 to 13:43 UTC, all in the Runs table above. No other fight was started.
+
+  The fallback team `teams/no-vote-fallback.yml` (`e48657cb2e50`) on three tuning seeds: mean net repair 91.83 % against
+  97.03 % for v2's first runs on the same seeds, mean broken clean cells 4.33 against 0.33, mean delta +38.3 (lowest +29.3). No
+  duplicate, junk row, dropped real row or failed request in any of the three; largest request 1,415 tokens. It stays a
+  recorded fallback: it is about 5 points weaker, and it is only for the case where the kit's `main` starts refusing a
+  single-voter `vote` or a sweep that marks every row.
+
+  Held-out seeds, one run each of `team.yml` (v2, `b9e30f6c4bf1`), the only candidate: the control team in J5 is more than ten
+  points of mean delta behind on the tuning seeds, so it was not run on them.
+
+  | Held-out seed | Net repair team / stock | Delta | Broken team | Duplicates / junk kept, dropped, failed | Rows the sweeps could not read (first / second) |
+  |---|---|---|---|---|---|
+  | 588998 | 92.0 % / 46.0 % | +46.0 | 0 | 0 | 2 / 2 |
+  | 257837 | 93.7 % / 54.7 % | +39.0 | 0 | 0 | 10 / 0 |
+  | 988644 | 94.0 % / 57.8 % | +36.2 | 0 | 0 | 3 / 0 |
+  | 39782 | 98.7 % / 54.4 % | +44.3 | 0 | 0 | 3 / 1 |
+  | 547456 | 98.9 % / 55.4 % | +43.5 | 0 | 0 | 3 / 3 |
+
+  Mean net repair 95.46 %, mean delta +41.8, lowest delta +36.2, no broken clean cell, largest request 1,389 tokens. Decision
+  under the rule for choosing the submitted team: **`team.yml` stays v2 (`b9e30f6c4bf1`)**; it kept no duplicate or junk row,
+  dropped no real row and had no failed request on any held-out seed. From here on, no prompt, model or batch size is tuned.

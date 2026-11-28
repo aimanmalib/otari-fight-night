@@ -1,0 +1,614 @@
+{
+  "schema_version": 2,
+  "request_timing": "includes_failed_requests",
+  "generated_at": "2026-11-28T13:16:35+00:00",
+  "dataset": {
+    "seed": 886617,
+    "preset": "medium",
+    "rows": 50,
+    "messy_rows": 63,
+    "sha256": "c4a0adc9d0e5"
+  },
+  "machine": {
+    "os": "Linux 6.18.33.2-microsoft-standard-WSL2",
+    "arch": "x86_64",
+    "python": "3.14.4",
+    "cpu": "Intel(R) Core(TM) i7-10870H CPU @ 2.20GHz",
+    "ram_gb": 12,
+    "gpu": "NVIDIA GeForce RTX 3060 Laptop GPU",
+    "gpu_note": "6144 MiB"
+  },
+  "gateway": {
+    "otari_url": "http://localhost:8000",
+    "otari_version": "0.54.0",
+    "ollama_version": "0.40.18",
+    "ollama_url_from_docker": "http://host.docker.internal:11434",
+    "integrity": {
+      "referee": {
+        "code_sha256": "f8ffb651e804",
+        "git": "c90c3df",
+        "files": [
+          "corrupt.py",
+          "grade.py",
+          "pipeline.py",
+          "referee.py",
+          "team.py",
+          "card.py",
+          "otari.py",
+          "integrity.py"
+        ]
+      },
+      "model_digests": {
+        "qwen2.5:3b": "357c53fb659c",
+        "qwen2.5:1.5b": "65ec06548149"
+      },
+      "prompt_bytes": {
+        "team": 7407,
+        "stock": 1746
+      },
+      "prompt_leaks": {
+        "team": [],
+        "stock": []
+      }
+    }
+  },
+  "stock": {
+    "name": "stock",
+    "file": "teams/stock.yml",
+    "sha256": "13571dac3037",
+    "models": [
+      "qwen2.5:3b"
+    ],
+    "repair_pct": 58.6,
+    "problems": 87,
+    "fixed": 64,
+    "broken": 13,
+    "accuracy_pct": 86.2,
+    "per_column_repair_pct": {
+      "date": 87.5,
+      "vendor": 21.4,
+      "amount": 100.0,
+      "category": 68.2,
+      "note": 75.0
+    },
+    "dup_kept": 0,
+    "dropped": 0,
+    "junk_kept": 2,
+    "rows_out": 52,
+    "seconds": 75.5,
+    "requests": 13,
+    "unparsed_rows": 12,
+    "failed_requests": 0,
+    "refused_drops": 49,
+    "weights_gb": 1.93,
+    "repair_per_gb": 30.4,
+    "local_requests_pct": 100.0,
+    "otari_usage": {
+      "requests": 13,
+      "errors": 0,
+      "prompt_tokens": 19022,
+      "completion_tokens": 6712,
+      "avg_gateway_latency_ms": 5771,
+      "cost_usd": 0.0
+    },
+    "stages": [
+      {
+        "name": "clean",
+        "model": "qwen2.5:3b",
+        "requests": 7,
+        "rows": 63,
+        "seconds": 36.1,
+        "unparsed": 8,
+        "failed_requests": 0,
+        "local_requests": 7,
+        "prompt_tokens": 10538,
+        "completion_tokens": 3187,
+        "token_share_pct": 53.3,
+        "time_share_pct": 47.8,
+        "provider_requests": {
+          "ollama": 7
+        }
+      },
+      {
+        "name": "check",
+        "model": "qwen2.5:3b",
+        "requests": 6,
+        "rows": 60,
+        "seconds": 39.4,
+        "unparsed": 4,
+        "failed_requests": 0,
+        "local_requests": 6,
+        "prompt_tokens": 8484,
+        "completion_tokens": 3525,
+        "token_share_pct": 46.7,
+        "time_share_pct": 52.2,
+        "provider_requests": {
+          "ollama": 6
+        }
+      }
+    ]
+  },
+  "team": {
+    "name": "no-vote-fallback",
+    "file": "teams/no-vote-fallback.yml",
+    "sha256": "e48657cb2e50",
+    "models": [
+      "qwen2.5:3b",
+      "qwen2.5:1.5b"
+    ],
+    "repair_pct": 92.0,
+    "problems": 87,
+    "fixed": 85,
+    "broken": 5,
+    "accuracy_pct": 97.2,
+    "per_column_repair_pct": {
+      "date": 100.0,
+      "vendor": 100.0,
+      "amount": 94.7,
+      "category": 100.0,
+      "note": 87.5
+    },
+    "dup_kept": 0,
+    "dropped": 0,
+    "junk_kept": 0,
+    "rows_out": 50,
+    "seconds": 166.2,
+    "requests": 157,
+    "unparsed_rows": 49,
+    "failed_requests": 0,
+    "refused_drops": 42,
+    "weights_gb": 2.92,
+    "repair_per_gb": 31.5,
+    "local_requests_pct": 100.0,
+    "otari_usage": {
+      "requests": 157,
+      "errors": 0,
+      "prompt_tokens": 71991,
+      "completion_tokens": 13382,
+      "avg_gateway_latency_ms": 968,
+      "cost_usd": 0.0
+    },
+    "stages": [
+      {
+        "name": "junk",
+        "model": "qwen2.5:3b",
+        "requests": 3,
+        "rows": 3,
+        "seconds": 4.7,
+        "unparsed": 0,
+        "failed_requests": 0,
+        "local_requests": 3,
+        "prompt_tokens": 544,
+        "completion_tokens": 409,
+        "token_share_pct": 1.1,
+        "time_share_pct": 2.8,
+        "provider_requests": {
+          "ollama": 3
+        }
+      },
+      {
+        "name": "junk-again",
+        "model": "qwen2.5:3b",
+        "requests": 0,
+        "rows": 0,
+        "seconds": 0.0,
+        "unparsed": 0,
+        "failed_requests": 0,
+        "local_requests": 0,
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "token_share_pct": 0.0,
+        "time_share_pct": 0.0,
+        "provider_requests": {}
+      },
+      {
+        "name": "amount",
+        "model": "qwen2.5:1.5b",
+        "requests": 12,
+        "rows": 60,
+        "seconds": 9.3,
+        "unparsed": 0,
+        "failed_requests": 0,
+        "local_requests": 12,
+        "prompt_tokens": 8536,
+        "completion_tokens": 1057,
+        "token_share_pct": 11.2,
+        "time_share_pct": 5.6,
+        "provider_requests": {
+          "ollama": 12
+        }
+      },
+      {
+        "name": "vendor-keep",
+        "model": "qwen2.5:1.5b",
+        "requests": 3,
+        "rows": 42,
+        "seconds": 7.3,
+        "unparsed": 0,
+        "failed_requests": 0,
+        "local_requests": 3,
+        "prompt_tokens": 2926,
+        "completion_tokens": 963,
+        "token_share_pct": 4.6,
+        "time_share_pct": 4.4,
+        "provider_requests": {
+          "ollama": 3
+        }
+      },
+      {
+        "name": "vendor-fix",
+        "model": "qwen2.5:3b",
+        "requests": 18,
+        "rows": 18,
+        "seconds": 14.9,
+        "unparsed": 0,
+        "failed_requests": 0,
+        "local_requests": 18,
+        "prompt_tokens": 7297,
+        "completion_tokens": 1224,
+        "token_share_pct": 10.0,
+        "time_share_pct": 9.0,
+        "provider_requests": {
+          "ollama": 18
+        }
+      },
+      {
+        "name": "repeats-groceries",
+        "model": "qwen2.5:3b",
+        "requests": 1,
+        "rows": 12,
+        "seconds": 1.6,
+        "unparsed": 3,
+        "failed_requests": 0,
+        "local_requests": 1,
+        "prompt_tokens": 931,
+        "completion_tokens": 115,
+        "token_share_pct": 1.2,
+        "time_share_pct": 0.9,
+        "provider_requests": {
+          "ollama": 1
+        }
+      },
+      {
+        "name": "repeats-dining",
+        "model": "qwen2.5:3b",
+        "requests": 1,
+        "rows": 14,
+        "seconds": 1.3,
+        "unparsed": 6,
+        "failed_requests": 0,
+        "local_requests": 1,
+        "prompt_tokens": 1062,
+        "completion_tokens": 83,
+        "token_share_pct": 1.3,
+        "time_share_pct": 0.8,
+        "provider_requests": {
+          "ollama": 1
+        }
+      },
+      {
+        "name": "repeats-transport",
+        "model": "qwen2.5:3b",
+        "requests": 1,
+        "rows": 7,
+        "seconds": 0.8,
+        "unparsed": 3,
+        "failed_requests": 0,
+        "local_requests": 1,
+        "prompt_tokens": 651,
+        "completion_tokens": 51,
+        "token_share_pct": 0.8,
+        "time_share_pct": 0.5,
+        "provider_requests": {
+          "ollama": 1
+        }
+      },
+      {
+        "name": "repeats-utilities",
+        "model": "qwen2.5:3b",
+        "requests": 1,
+        "rows": 4,
+        "seconds": 0.5,
+        "unparsed": 2,
+        "failed_requests": 0,
+        "local_requests": 1,
+        "prompt_tokens": 477,
+        "completion_tokens": 35,
+        "token_share_pct": 0.6,
+        "time_share_pct": 0.3,
+        "provider_requests": {
+          "ollama": 1
+        }
+      },
+      {
+        "name": "repeats-rent",
+        "model": "qwen2.5:3b",
+        "requests": 1,
+        "rows": 4,
+        "seconds": 0.8,
+        "unparsed": 1,
+        "failed_requests": 0,
+        "local_requests": 1,
+        "prompt_tokens": 500,
+        "completion_tokens": 51,
+        "token_share_pct": 0.6,
+        "time_share_pct": 0.5,
+        "provider_requests": {
+          "ollama": 1
+        }
+      },
+      {
+        "name": "repeats-entertainment",
+        "model": "qwen2.5:3b",
+        "requests": 1,
+        "rows": 7,
+        "seconds": 0.8,
+        "unparsed": 2,
+        "failed_requests": 0,
+        "local_requests": 1,
+        "prompt_tokens": 650,
+        "completion_tokens": 51,
+        "token_share_pct": 0.8,
+        "time_share_pct": 0.5,
+        "provider_requests": {
+          "ollama": 1
+        }
+      },
+      {
+        "name": "repeats-health",
+        "model": "qwen2.5:3b",
+        "requests": 1,
+        "rows": 8,
+        "seconds": 1.0,
+        "unparsed": 4,
+        "failed_requests": 0,
+        "local_requests": 1,
+        "prompt_tokens": 706,
+        "completion_tokens": 66,
+        "token_share_pct": 0.9,
+        "time_share_pct": 0.6,
+        "provider_requests": {
+          "ollama": 1
+        }
+      },
+      {
+        "name": "repeats-office",
+        "model": "qwen2.5:3b",
+        "requests": 1,
+        "rows": 3,
+        "seconds": 0.2,
+        "unparsed": 3,
+        "failed_requests": 0,
+        "local_requests": 1,
+        "prompt_tokens": 423,
+        "completion_tokens": 2,
+        "token_share_pct": 0.5,
+        "time_share_pct": 0.1,
+        "provider_requests": {
+          "ollama": 1
+        }
+      },
+      {
+        "name": "repeats-other",
+        "model": "qwen2.5:3b",
+        "requests": 0,
+        "rows": 0,
+        "seconds": 0.0,
+        "unparsed": 0,
+        "failed_requests": 0,
+        "local_requests": 0,
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "token_share_pct": 0.0,
+        "time_share_pct": 0.0,
+        "provider_requests": {}
+      },
+      {
+        "name": "again-groceries",
+        "model": "qwen2.5:3b",
+        "requests": 1,
+        "rows": 10,
+        "seconds": 0.9,
+        "unparsed": 6,
+        "failed_requests": 0,
+        "local_requests": 1,
+        "prompt_tokens": 815,
+        "completion_tokens": 67,
+        "token_share_pct": 1.0,
+        "time_share_pct": 0.5,
+        "provider_requests": {
+          "ollama": 1
+        }
+      },
+      {
+        "name": "again-dining",
+        "model": "qwen2.5:3b",
+        "requests": 1,
+        "rows": 11,
+        "seconds": 1.3,
+        "unparsed": 5,
+        "failed_requests": 0,
+        "local_requests": 1,
+        "prompt_tokens": 891,
+        "completion_tokens": 99,
+        "token_share_pct": 1.2,
+        "time_share_pct": 0.8,
+        "provider_requests": {
+          "ollama": 1
+        }
+      },
+      {
+        "name": "again-transport",
+        "model": "qwen2.5:3b",
+        "requests": 1,
+        "rows": 6,
+        "seconds": 0.7,
+        "unparsed": 3,
+        "failed_requests": 0,
+        "local_requests": 1,
+        "prompt_tokens": 597,
+        "completion_tokens": 51,
+        "token_share_pct": 0.8,
+        "time_share_pct": 0.4,
+        "provider_requests": {
+          "ollama": 1
+        }
+      },
+      {
+        "name": "again-utilities",
+        "model": "qwen2.5:3b",
+        "requests": 1,
+        "rows": 4,
+        "seconds": 0.5,
+        "unparsed": 2,
+        "failed_requests": 0,
+        "local_requests": 1,
+        "prompt_tokens": 477,
+        "completion_tokens": 35,
+        "token_share_pct": 0.6,
+        "time_share_pct": 0.3,
+        "provider_requests": {
+          "ollama": 1
+        }
+      },
+      {
+        "name": "again-rent",
+        "model": "qwen2.5:3b",
+        "requests": 1,
+        "rows": 4,
+        "seconds": 0.5,
+        "unparsed": 2,
+        "failed_requests": 0,
+        "local_requests": 1,
+        "prompt_tokens": 500,
+        "completion_tokens": 35,
+        "token_share_pct": 0.6,
+        "time_share_pct": 0.3,
+        "provider_requests": {
+          "ollama": 1
+        }
+      },
+      {
+        "name": "again-entertainment",
+        "model": "qwen2.5:3b",
+        "requests": 1,
+        "rows": 5,
+        "seconds": 0.9,
+        "unparsed": 1,
+        "failed_requests": 0,
+        "local_requests": 1,
+        "prompt_tokens": 539,
+        "completion_tokens": 67,
+        "token_share_pct": 0.7,
+        "time_share_pct": 0.5,
+        "provider_requests": {
+          "ollama": 1
+        }
+      },
+      {
+        "name": "again-health",
+        "model": "qwen2.5:3b",
+        "requests": 1,
+        "rows": 7,
+        "seconds": 1.1,
+        "unparsed": 3,
+        "failed_requests": 0,
+        "local_requests": 1,
+        "prompt_tokens": 649,
+        "completion_tokens": 87,
+        "token_share_pct": 0.9,
+        "time_share_pct": 0.7,
+        "provider_requests": {
+          "ollama": 1
+        }
+      },
+      {
+        "name": "again-office",
+        "model": "qwen2.5:3b",
+        "requests": 1,
+        "rows": 3,
+        "seconds": 0.2,
+        "unparsed": 3,
+        "failed_requests": 0,
+        "local_requests": 1,
+        "prompt_tokens": 423,
+        "completion_tokens": 2,
+        "token_share_pct": 0.5,
+        "time_share_pct": 0.1,
+        "provider_requests": {
+          "ollama": 1
+        }
+      },
+      {
+        "name": "again-other",
+        "model": "qwen2.5:3b",
+        "requests": 0,
+        "rows": 0,
+        "seconds": 0.0,
+        "unparsed": 0,
+        "failed_requests": 0,
+        "local_requests": 0,
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "token_share_pct": 0.0,
+        "time_share_pct": 0.0,
+        "provider_requests": {}
+      },
+      {
+        "name": "category",
+        "model": "qwen2.5:3b",
+        "requests": 50,
+        "rows": 50,
+        "seconds": 46.1,
+        "unparsed": 0,
+        "failed_requests": 0,
+        "local_requests": 50,
+        "prompt_tokens": 21076,
+        "completion_tokens": 3049,
+        "token_share_pct": 28.3,
+        "time_share_pct": 27.8,
+        "provider_requests": {
+          "ollama": 50
+        }
+      },
+      {
+        "name": "date",
+        "model": "qwen2.5:3b",
+        "requests": 5,
+        "rows": 50,
+        "seconds": 23.1,
+        "unparsed": 0,
+        "failed_requests": 0,
+        "local_requests": 5,
+        "prompt_tokens": 4871,
+        "completion_tokens": 2034,
+        "token_share_pct": 8.1,
+        "time_share_pct": 13.9,
+        "provider_requests": {
+          "ollama": 5
+        }
+      },
+      {
+        "name": "note",
+        "model": "qwen2.5:3b",
+        "requests": 50,
+        "rows": 50,
+        "seconds": 47.6,
+        "unparsed": 0,
+        "failed_requests": 0,
+        "local_requests": 50,
+        "prompt_tokens": 16450,
+        "completion_tokens": 3749,
+        "token_share_pct": 23.7,
+        "time_share_pct": 28.6,
+        "provider_requests": {
+          "ollama": 50
+        }
+      }
+    ]
+  },
+  "result": {
+    "delta_points": 33.4,
+    "winner": "no-vote-fallback"
+  }
+}
