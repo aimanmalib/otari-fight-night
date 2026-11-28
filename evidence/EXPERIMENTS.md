@@ -56,6 +56,9 @@ delta over every seed the final team ran, and the full table of seeds is printed
 - 2026-11-26: a change that only makes the duplicate sweep safer is also held to "no duplicate kept in any run". Decided in the
   working plan before the first `column-locks-v3` fight, written here after the first five: two v2 ablation runs on 886617 kept a
   duplicate, and a team that keeps one loses the final comparison.
+- 2026-11-28: "all recorded runs of that team" for the headline card is read as every run of the final `team.yml` (sha
+  `b9e30f6c4bf1`) on 50 rows: tuning, stress and held-out seeds, and the rehearsal run. Decided after the held-out runs, before
+  the card was picked. The mean and lowest delta next to it are taken over the same runs, so no run is left out of them.
 - 2026-11-25: the context limit is 4,096 tokens (Ollama default, read from `ollama ps`), not the model's full context. Batch sizes are
   chosen to stay under 3,300 tokens per request.
 
@@ -147,6 +150,7 @@ delta over every seed the final team ran, and the full table of seeds is printed
 | 2026-11-28 13:35 | column-locks-v2-988644 | `team.yml` (`b9e30f6c4bf1`) | 988644 | 50 | 94.0 % / 57.8 % | +36.2 | 0 / 5 | 0 / 0 | 0 | 0 | 134.4 / 75.4 | 2.92 |
 | 2026-11-28 13:39 | column-locks-v2-39782 | `team.yml` (`b9e30f6c4bf1`) | 39782 | 50 | 98.7 % / 54.4 % | +44.3 | 0 / 5 | 0 / 0 | 0 | 0 | 136.6 / 75.6 | 2.92 |
 | 2026-11-28 13:43 | column-locks-v2-547456 | `team.yml` (`b9e30f6c4bf1`) | 547456 | 50 | 98.9 % / 55.4 % | +43.5 | 0 / 8 | 0 / 0 | 0 | 0 | 140.7 / 81.3 | 2.92 |
+| 2026-11-28 13:56 | rehearsal | `team.yml` (`b9e30f6c4bf1`) | 483325 | 50 | 97.7 % / 51.1 % | +46.6 | 0 / 3 | 0 / 0 | 0 | 0 | 136.9 / 79.6 | 2.92 |
 
 Notes on the runs:
 
@@ -294,3 +298,34 @@ Notes on the runs:
   Mean net repair 95.46 %, mean delta +41.8, lowest delta +36.2, no broken clean cell, largest request 1,389 tokens. Decision
   under the rule for choosing the submitted team: **`team.yml` stays v2 (`b9e30f6c4bf1`)**; it kept no duplicate or junk row,
   dropped no real row and had no failed request on any held-out seed. From here on, no prompt, model or batch size is tuned.
+- J8, 2026-11-28: the final card and a rehearsal of the organizers' check. `team.yml` (v2, `b9e30f6c4bf1`) and `prompts/` are
+  not changed from here on.
+
+  Rehearsal, on the same laptop as every other run: a fresh clone of the kit's `main` (`5b04833`), with only `team.yml` and
+  `prompts/` copied in and the kit's own `.env` (written by `make fight`, request timeout 120 s). In that clone, `fight.py
+  check-card` on the headline card printed PASS, and the team sha computed there was `b9e30f6c4bf1`, the sha on the card. One
+  fight from that clone on a seed never used before, 483325 (first draw of `random.Random(20261128)`), is the `rehearsal` row
+  in the Runs table: +46.6, no duplicate, junk row, dropped real row or failed request, largest request 1,380 tokens. The same
+  check-card in a fresh clone of the kit on a second machine (no models, only the check) also printed PASS for the headline
+  card, the second card and the rehearsal card, and computed the same team sha.
+
+  Every 50-row run of the final `team.yml`, 21 runs on 16 seeds (tuning, stress, held-out and the rehearsal): mean delta
+  +42.4, lowest +23.6 (4419, where the stock team itself reached 73.6 %), highest +59.1; mean net repair 96.77 %, lowest
+  92.0 %; no duplicate, junk row, dropped real row or failed request in any of them.
+
+  | Card | File | Seed | Net repair team / stock | Delta | Why this one |
+  |---|---|---|---|---|---|
+  | Headline | [cards/final.json](cards/final.json) (copy of `column-locks-v2-475653`) | 475653 | 95.5 % / 36.4 % | +59.1 | highest delta of the 21 runs |
+  | Second | [cards/second.json](cards/second.json) (copy of `column-locks-v2-588998`) | 588998 | 92.0 % / 46.0 % | +46.0 | highest delta on a held-out seed |
+  | Rehearsal | [cards/rehearsal.json](cards/rehearsal.json) | 483325 | 97.7 % / 51.1 % | +46.6 | the fresh-clone run above |
+
+  The headline delta is helped by a low stock run. The stock team's net repair on one seed and one file moves from run to run;
+  every fight runs it again, so the recorded cards already hold these repeats:
+
+  | Seed | Stock runs | Stock net repair, lowest to highest | Mean |
+  |---|---|---|---|
+  | 886617 | 21 | 51.7 % to 64.4 % | 57.5 % |
+  | 475653 | 6 | 33.0 % to 44.3 % | 36.6 % |
+
+  On 475653 the final team ran twice, +59.1 against a stock run of 36.4 % and +51.2 against 44.3 %, with the same team net
+  repair of 95.5 % both times.
