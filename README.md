@@ -22,89 +22,114 @@ amounts with stray symbols, wrong categories, duplicated rows and junk rows. The
 net repair: dirty cells fixed minus clean cells broken, divided by the number of dirty cells. The headline is how far a team beats the
 kit's stock team on the same file and the same machine.
 
-The stock team asks one model to fix every column of every row at once. My plan is the opposite: split the job so that each stage
+The stock team asks one model to fix every column of every row at once. My team does the opposite: split the job so that each stage
 owns exactly one column and may not touch any other, and deal with junk and duplicates in their own stages first. A small model that
 only has to fix dates has less to get wrong, and a stage that cannot see the amount column cannot break it. Every call still goes
 through the Otari gateway to Ollama on the same laptop, so the card can show where the time and tokens went, stage by stage.
 
 ![How a fight runs: a seeded messy CSV goes to both teams, every model call goes through the Otari gateway to local Ollama, and the referee writes the fight card](docs/media/pipeline.svg)
 
-## Where the entry stands today
+## Result
 
-| Part | State |
-|---|---|
-| Kit history | Joined: the referee commit `c90c3df` from the kit's `main` is an ancestor of this repo's `main`, so a card made here can pass the organizers' `check-card` |
-| Team (`team.yml` + `prompts/`) | Second version: `column-locks` v2 ([teams/column-locks.yml](teams/column-locks.yml), prompts in [prompts/column-locks/](prompts/column-locks/)), chosen from three candidates on the five tuning seeds. Junk rows and duplicate copies are removed first, then one stage per column; a `route` sends vendor names that are already right to a stage that may only trim spaces. Two models (`qwen2.5:1.5b` and `qwen2.5:3b`, 2.92 GB). Not final: the stress and held-out seeds come next |
-| Fight cards | One smoke run of the kit's default team (below), three fights of the first version, 15 fights of three candidate teams and five of v2, all listed in [evidence/EXPERIMENTS.md](evidence/EXPERIMENTS.md). One candidate fight broke the 3,300-token request limit; it is listed and kept apart in [evidence/over-limit/](evidence/over-limit/) |
-| Column lab | 67 single-column runs on the five tuning seeds, straight to Ollama, in [evidence/LAB.md](evidence/LAB.md). The first 56 pick a model, batch size and prompt per column; runs 57 to 67 test whether one model, or one under 1 GB, can do every column |
-| `SUBMISSION.md` | The kit's form. Section 2 opens with a note on the card's refused-deletes row; the rest is filled from the final run, not before |
+The final `team.yml` (sha256 `b9e30f6c4bf1`) beat the stock team in all 21 recorded 50-row runs on 16 seeds: mean delta
+**+42.4 points**, lowest **+23.6**, highest **+59.1**. Mean net repair 96.77 % against 54.32 % for the stock team. In those 21 runs it
+kept no duplicate or junk row, dropped no real row and had no failed request, and it broke 6 clean cells where the stock team broke 143.
+On the five held-out seeds, run only after the team was chosen, the mean delta is +41.8 and the lowest +36.2.
+
+![Net repair of the final team against the stock team in every 50-row run: the team sits between 92 and 100 percent on every seed, the stock team between 36 and 74 percent](docs/media/runs.svg)
+
+The headline card in [SUBMISSION.md](SUBMISSION.md) is the best of those runs (seed 475653, +59.1), named as such there with the mean
+and the lowest next to it. It passed the organizers' `check-card` in a fresh clone of the kit with only `team.yml` and `prompts/` copied
+in, and one fight from that clone on a seed never used before won by +46.6.
+
+## How the team works
+
+| Stage | Kind | Model | What it may change |
+|---|---|---|---|
+| `junk-split` → `junk` (and a second pass) | `route` on `id`, then `map`, 1 row per request | `qwen2.5:3b` | only rows with no id reach it; it marks them `drop` |
+| `sweep`, `sweep-again` | `map`, batches of 15 and 12 | `qwen2.5:1.5b` | marks every row `drop`; the referee keeps one copy of each id, so only duplicate copies go |
+| `amount` | single-voter `vote`, batch 5 | `qwen2.5:1.5b` | the amount column only |
+| `vendor-split` → `vendor-keep` / `vendor-fix` | `route` on vendor, then `vote` | `1.5b` (trim spaces) / `3b` (1 row per request) | the vendor column only |
+| `category`, `date`, `note` | single-voter `vote` | `qwen2.5:3b` | one column each |
+
+A `vote` stage hands the referee one column, and the referee takes only that column from the reply, so the date model cannot break an
+amount. Two models, 2.92 GB of weights; every request stays under 3,300 tokens (largest in any run of the final team: 2,543), because
+Ollama's default context is 4,096 tokens and a longer request is cut without an error. The full story, with the stage that made the
+difference, is in [SUBMISSION.md](SUBMISSION.md) section 2; the stage-by-stage removals are in [evidence/ABLATION.md](evidence/ABLATION.md).
 
 ## A real fight on this laptop
 
-The screenshot below is the terminal of a short real fight (`ROWS=20`, seed 12345) run on my laptop before any team change: the kit's
-default team against the stock team, both on `qwen2.5:3b`. They drew at 50.0 % net repair. It is here to show the loop and the
-machine, not a result. The card and the request log of this run are in
+The screenshot below is the terminal of the first short fight (`ROWS=20`, seed 12345) run on my laptop before any team change: the
+kit's default team against the stock team, both on `qwen2.5:3b`. They drew at 50.0 % net repair. It shows the loop and the machine; the
+scored runs are the 50-row ones above. The card and request log of this run are in
 [evidence/cards/kit-default-12345-rows20.md](evidence/cards/kit-default-12345-rows20.md).
 
 ![Terminal output of a real ROWS=20 fight on the entrant's laptop: stock 50.0 % against the kit's default team 50.0 %](docs/media/fight-terminal.svg)
 
-Machine on the card: Windows laptop with WSL2, Intel i7-10870H, 12 GB RAM as reported inside WSL2, Nvidia RTX 3060 Laptop GPU (6 GB),
-Ollama 0.40.18, Otari 0.54.0.
+Machine on every card: Windows laptop with WSL2, Intel i7-10870H, 12 GB RAM as reported inside WSL2, Nvidia RTX 3060 Laptop GPU
+(6 GB), Ollama 0.40.18, Otari 0.54.0.
 
 ## Run it
 
-You need Docker, [Ollama](https://ollama.com) running on the host with `qwen2.5:3b` pulled, and [uv](https://docs.astral.sh/uv/).
+You need Docker, [Ollama](https://ollama.com) running on the host with `qwen2.5:3b` and `qwen2.5:1.5b` pulled, and
+[uv](https://docs.astral.sh/uv/).
 
 ```bash
 git clone https://github.com/aimanmalib/otari-fight-night.git
 cd otari-fight-night
-ROWS=20 make fight                                   # quick loop, about a minute on a laptop GPU
-TEAM=team.yml SEED=12345 PRESET=medium ROWS=50 make fight   # the scored configuration
-make check-card CARD=evidence/cards/<card>.json      # the organizers' card check
+ollama pull qwen2.5:3b && ollama pull qwen2.5:1.5b
+TEAM=team.yml SEED=475653 PRESET=medium ROWS=50 make fight   # the headline card's configuration, about 4 minutes on a laptop GPU
+make check-card CARD=evidence/cards/final.json               # the organizers' card check
 ```
 
 `make fight` starts the Otari gateway in Docker, generates the messy file from the seed, runs the stock team and `team.yml`, and writes
-`fight-card.md`, `fight-card.json` and `fight-log.jsonl`. Details and troubleshooting are in [docs/KIT-README.md](docs/KIT-README.md).
+`fight-card.md`, `fight-card.json` and `fight-log.jsonl`. Your stock score on the same seed will differ from mine: the stock team's net
+repair moves from run to run. Details and troubleshooting are in [docs/KIT-README.md](docs/KIT-README.md).
 
-## How the job will be judged, and where to look
+## How the entry will be judged, and where to look
 
-| Criterion (from the event page) | Where it will be shown |
+| Criterion (from the event page) | Where it is shown |
 |---|---|
-| Beat the stock team | `SUBMISSION.md` with the final card pasted, and a table of every seed run in [the experiments log](evidence/EXPERIMENTS.md) |
-| Architecture story | `SUBMISSION.md` section 2: one stage per column, and what each stage changed in the log |
-| Pound for pound | net repair per GB and seconds, straight from the card |
-| Show and tell | a screen recording of a fight with my own voice |
-| Friction log | my own answers to the three feedback questions |
+| Beat the stock team | [SUBMISSION.md](SUBMISSION.md) section 1: the headline card pasted in full, and every seed the final team ran |
+| Architecture story | [SUBMISSION.md](SUBMISSION.md) section 2 and [evidence/ABLATION.md](evidence/ABLATION.md): one stage per column, and what each stage is worth |
+| Pound for pound | net repair per GB on the card: 32.7 for this team against 18.9 for the stock team on the headline seed |
+| Show and tell | a screen recording of a fight with my own voice, linked in `SUBMISSION.md` section 4 |
+| Friction log | my own answers to the three feedback questions, in `SUBMISSION.md` section 3 |
 
 ## Evidence and tests
 
-- Every fight that is run for this entry is recorded in [the experiments log](evidence/EXPERIMENTS.md), with its card and request
-  log copied into `evidence/cards/`. No run is left out.
-- Referee check, measured on 25 Nov 2026: the smoke-run card above, checked with `fight.py check-card` in a fresh clone of the kit,
-  passed the referee-commit check (`c90c3df` is on the kit's `main`) and failed only on the row count (20 rows; the scored
-  configuration is 50). The final card will be a 50-row run.
-- Every request the team sends must stay under 3,300 tokens (prompt plus completion), with at most 20 rows per batch, because Ollama's
-  default context is 4096 tokens and a longer request is cut without an error. The request log of each recorded run is checked for this.
-- Prompt and batch changes are tried one column at a time in [the column lab](evidence/LAB.md) before any full fight. The lab
-  script ([evidence/lab/lab.py](evidence/lab/lab.py)) uses the referee's own row generator, parser and merge, and every lab run
-  is kept in [evidence/lab/results.jsonl](evidence/lab/results.jsonl).
-- Tuning seeds and held-out seeds are fixed in the experiments log before the team's first fight. The held-out seeds are not
-  used until the team is chosen.
+- [evidence/EXPERIMENTS.md](evidence/EXPERIMENTS.md): the rules written before the first fight (seed sets, when a change is kept,
+  how the submitted team and the headline card are picked), every deviation from them with its date, and one row for every fight run
+  for this entry, losing candidates included. Each row's card and request log are in [evidence/cards/](evidence/cards/). No run is
+  left out; the one fight that broke the request limit is listed and kept apart in [evidence/over-limit/](evidence/over-limit/).
+- [evidence/LAB.md](evidence/LAB.md): single-column lab runs straight to Ollama, used to choose a model, batch size and prompt for
+  each column before any full fight. The lab scripts in [evidence/lab/](evidence/lab/) use the referee's own row generator, parser
+  and merge.
+- [evidence/ABLATION.md](evidence/ABLATION.md): the team with one stage removed at a time, on three tuning seeds.
+- Referee check: `fight.py check-card` printed PASS for the headline card, the second card and the rehearsal card in fresh clones of
+  the kit, on my laptop and on a second machine, with the same team sha `b9e30f6c4bf1`.
+- Request limit: every request in every recorded log is checked against 3,300 tokens (prompt plus completion) and 20 rows per batch.
+- No dataset ids or rows from the hidden clean file are in any prompt; the card's answer-key check says so on every run.
 
 ## Limits
 
-- The team is measured on the five tuning seeds only, the same seeds its configuration was tuned on. The stress and held-out seeds have not been run with it, so nothing on this page claims a final result yet.
-- One fight is a noisy measurement: the stock team's score on the same seed changes from run to run. The final write-up will show
-  several stock reruns on one seed so the delta can be read against that spread.
-- Everything is measured on one laptop with a 6 GB GPU. The organizers rerun the top entries on their own 16 GB machine with their own
+- Everything is measured on one laptop with a 6 GB GPU. The organizers rerun the top entries on their own machine with their own
   secret seed, and that rerun decides.
+- One fight is a noisy measurement. On seed 475653 the stock team scored 33.0 % to 44.3 % over six runs, so the headline +59.1 is
+  helped by a low stock run; the same team scored the same 95.5 % in its second run there and won by +51.2. Read the mean (+42.4) and
+  the lowest (+23.6), not only the best.
+- The team sends 148 requests on the headline seed against 12 for the stock team and spends about twice the request seconds (136 against
+  73). On a slower machine the one-row-per-request stages (`vendor-fix`, `category`, `note`) cost the most time.
+- The duplicate guard depends on the sweep replies being readable. It held in all 21 runs of the final team, but two ablation runs
+  with both sweeps kept one duplicate when many sweep rows could not be read.
+- The note column is the weakest: 62.5 % repaired on the headline seed, where some notes cannot be recovered from the row.
 - The referee, the stock team, the data generator and the gateway config are the kit's files and are not modified here.
 
 ## Use of AI
 
-A coding agent (Claude Code) read the kit, joined the kit history, wrote this README and the first team and prompts, and ran the fights on my laptop over SSH.
-It will also run the tuning fights. The held-out seeds and the rule for picking the team were committed before the team's first fight. The video will be my own screen recording with my own voice. The three feedback answers will be mine. Details:
-[AI_USAGE.md](AI_USAGE.md).
+A coding agent (Claude Code) read the kit, wrote the prompts and ran the tuning fights on my laptop over SSH. The holdout seeds and the
+rule for picking the team were written down before the holdout runs. The video is my own screen recording with my own voice. The three
+feedback answers are mine. Details: [AI_USAGE.md](AI_USAGE.md).
 
 ## License
 
@@ -112,7 +137,8 @@ Apache-2.0, the same as the starter kit. See [LICENSE](LICENSE).
 
 ## Bahasa Melayu
 
-Repo ini ialah penyertaan saya untuk Mozilla Otari Jam Sesh #1: Fight Night. Dua pasukan model tempatan membaiki fail CSV belanja
-yang sama, dan pengadil kit mengira berapa sel kotor yang dibaiki tolak sel bersih yang dirosakkan. Rancangan saya: setiap peringkat
-model membaiki satu lajur sahaja. Hari ini sejarah kit sudah digabung dan satu larian ujian kit lalai direkod; pasukan sendiri belum
-ditulis.
+Repo ini ialah penyertaan saya untuk Mozilla Otari Hackathon - Developers Wilding Jam Sesh #1 (Fight Night). Dua pasukan model
+tempatan membaiki fail CSV perbelanjaan yang sama, dan pengadil kit mengira sel kotor yang dibaiki tolak sel bersih yang dirosakkan.
+Pasukan saya memberi setiap peringkat model satu lajur sahaja. Dalam 21 larian 50 baris pada 16 seed, pasukan akhir mengalahkan
+pasukan stock dalam setiap larian: purata +42.4 mata, terendah +23.6, tertinggi +59.1, tanpa baris pendua atau sampah tertinggal dan
+tanpa baris sebenar dibuang. Semua kad dan log ada dalam folder `evidence/`.
