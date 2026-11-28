@@ -122,6 +122,10 @@ repair moves from run to run. Details and troubleshooting are in [docs/KIT-READM
   73). On a slower machine the one-row-per-request stages (`vendor-fix`, `category`, `note`) cost the most time.
 - The duplicate guard depends on the sweep replies being readable. It held in all 21 runs of the final team, but two ablation runs
   with both sweeps kept one duplicate when many sweep rows could not be read.
+- A slow machine is not just slower. One run of the final team with Ollama on the CPU only (seed 886617) took 2,148 s instead of
+  about 140 s and had no failed request, but the first sweep could not read 24 of 60 rows and the team kept one duplicate. The stock
+  team lost 8 of its 13 requests to the kit's 120 s timeout in that run. Recorded as `cpu-only-886617` in
+  [evidence/EXPERIMENTS.md](evidence/EXPERIMENTS.md), outside the 21 runs above.
 - The note column is the weakest: 62.5 % repaired on the headline seed, where some notes cannot be recovered from the row.
 - The referee, the stock team, the data generator and the gateway config are the kit's files and are not modified here.
 

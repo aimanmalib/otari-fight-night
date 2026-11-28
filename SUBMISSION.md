@@ -162,7 +162,9 @@ Junk and duplicates go first, and code does the deciding. A `route` on `id` send
 stages, with batches of 15 and 12, mark every row `drop`, and the referee keeps exactly one copy of each id. That is why one card row
 looks alarming: "Real rows a model tried to delete (refused)" is higher for this team than for the stock team (81 against 33), on
 purpose. The referee refuses every delete after the first copy, so the duplicate copies go and every real row stays. The rows to read
-are "Duplicates kept" and "Real rows dropped": 0 and 0 in every recorded run of this team.
+are "Duplicates kept" and "Real rows dropped": 0 and 0 in each of the 21 GPU runs of this team. One extra run with Ollama on the
+CPU only kept one duplicate, because the first sweep could not read 24 of its 60 rows (`cpu-only-886617` in
+[evidence/EXPERIMENTS.md](evidence/EXPERIMENTS.md)).
 
 Then single-voter `vote` stages each own one column. The referee takes only that column from the reply, so a model cannot damage the
 other four. Vendor has two: a `route` sends names that are already one of the kit's vendors to a stage that may only trim spaces,

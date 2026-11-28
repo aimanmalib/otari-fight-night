@@ -151,6 +151,7 @@ delta over every seed the final team ran, and the full table of seeds is printed
 | 2026-11-28 13:39 | column-locks-v2-39782 | `team.yml` (`b9e30f6c4bf1`) | 39782 | 50 | 98.7 % / 54.4 % | +44.3 | 0 / 5 | 0 / 0 | 0 | 0 | 136.6 / 75.6 | 2.92 |
 | 2026-11-28 13:43 | column-locks-v2-547456 | `team.yml` (`b9e30f6c4bf1`) | 547456 | 50 | 98.9 % / 55.4 % | +43.5 | 0 / 8 | 0 / 0 | 0 | 0 | 140.7 / 81.3 | 2.92 |
 | 2026-11-28 13:56 | rehearsal | `team.yml` (`b9e30f6c4bf1`) | 483325 | 50 | 97.7 % / 51.1 % | +46.6 | 0 / 3 | 0 / 0 | 0 | 0 | 136.9 / 79.6 | 2.92 |
+| 2026-11-28 15:17 | cpu-only-886617 | `team.yml` (`b9e30f6c4bf1`) | 886617 | 50 | 95.4 % / 6.9 % | +88.5 | 0 / 15 | 1 / 0 | 0 | 0 | 2147.7 / 1417.8 | 2.92 |
 
 Notes on the runs:
 
@@ -329,3 +330,16 @@ Notes on the runs:
 
   On 475653 the final team ran twice, +59.1 against a stock run of 36.4 % and +51.2 against 44.3 %, with the same team net
   repair of 95.5 % both times.
+- J11, 2026-11-28: one run of the final `team.yml` with Ollama on the CPU only, as a stand-in for a machine slower than the
+  laptop's GPU (`cpu-only-886617`, seed 886617, 50 rows). The laptop's Ollama service was started with the GPU hidden for this run
+  and restored afterwards; `ollama ps` showed `100% CPU` after the fight and `100% GPU` after the restore. The card still names the
+  GPU because the kit reads the machine, not the Ollama runner. Not a candidate and not part of the 21 runs above: the machine
+  setup is different, and the stock team's number is not a fair comparison.
+  - The team took 2,147.7 s against 136 to 239 s on the GPU, and no request failed under the kit's 120 s request timeout. Net
+    repair 95.4 %, against 96.6 % and 97.7 % for the two GPU runs on the same seed; 0 broken clean cells.
+  - The stock team failed 8 of its 13 requests on the 120 s timeout (its batches of whole rows are slow on a CPU), so its 6.9 %
+    and the +88.5 delta say little about the team.
+  - **The team kept one duplicate.** The first `sweep` could not read 24 of its 60 rows (9 on the GPU run of this seed): the CPU
+    run of the same model gave different, shorter replies (518 completion tokens against 743). The second sweep then saw 54 rows
+    instead of 51 and still could not read 2. This is the failure the Limits in the README name: the duplicate guard holds only
+    while the sweep replies can be read. `team.yml` and `prompts/` are not changed for it (frozen since J8).
