@@ -1,4 +1,4 @@
-"""Draw docs/media/runs.svg: every 50-row run of the final team.yml, team against stock.
+"""Draw docs/media/runs.svg: every 50-row GPU run of the final team.yml, team against stock.
 
 Reads the Runs table of evidence/EXPERIMENTS.md, so the picture always matches the log.
 Usage (from the repo root): python3 docs/media/runs_chart.py [team-sha]
@@ -13,7 +13,10 @@ SETS = {  # from the Pre-registration table of EXPERIMENTS.md
     "tuning": {"886617", "961767", "10972", "331356", "475653"},
     "stress": {"16771", "1491", "4419", "8063", "18698"},
     "held-out": {"588998", "257837", "988644", "39782", "547456"},
+    "kit's seed": {"12345"},
 }
+# GPU runs only: the CPU-only run is a measurement of a slow machine, listed apart in README Limits.
+SKIP_PREFIX = "cpu-only"
 # Colours: surface and inks from pipeline.svg; the two series checked with the dataviz palette validator (dark mode).
 SURFACE, INK, MUTED, GRID = "#12261F", "#F4F1EA", "#8FA79C", "#2A4038"
 STOCK, TEAM = "#3F97D9", "#D4892A"
@@ -24,7 +27,8 @@ def runs():
     out = []
     for line in (ROOT / "evidence/EXPERIMENTS.md").read_text().splitlines():
         cells = [c.strip() for c in line.split("|")]
-        if len(cells) < 14 or not cells[1].startswith("20") or SHA not in cells[3] or cells[5] != "50":
+        if len(cells) < 14 or not cells[1].startswith("20") or SHA not in cells[3] or cells[5] != "50" \
+                or cells[2].startswith(SKIP_PREFIX):
             continue
         team, stock = (float(x.strip(" %")) for x in cells[6].split("/"))
         seed = cells[4]
@@ -50,7 +54,7 @@ def svg(rows):
          f'<rect width="{W}" height="{h}" rx="16" fill="{SURFACE}"/>',
          '<g font-family="Geist, Inter, system-ui, sans-serif">',
          f'<text x="40" y="52" font-size="22" font-weight="700" fill="{INK}">Every run of the final team.yml</text>',
-         f'<text x="40" y="78" font-size="14" fill="{MUTED}">Net repair, 50 rows, preset medium, one laptop. {summary}.</text>',
+         f'<text x="40" y="78" font-size="14" fill="{MUTED}">Net repair, 50 rows, preset medium, one laptop, Ollama on the GPU. {summary}.</text>',
          f'<circle cx="46" cy="106" r="6" fill="{SURFACE}" stroke="{STOCK}" stroke-width="2.5"/>'
          f'<text x="60" y="111" font-size="14" fill="{INK}">stock team (same file, same run)</text>',
          f'<rect x="300" y="100" width="12" height="12" rx="2" fill="{TEAM}"/>'

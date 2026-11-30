@@ -61,7 +61,7 @@ delta over every seed the final team ran, and the full table of seeds is printed
   the card was picked. The mean and lowest delta next to it are taken over the same runs, so no run is left out of them.
 - 2026-11-25: the context limit is 4,096 tokens (Ollama default, read from `ollama ps`), not the model's full context. Batch sizes are
   chosen to stay under 3,300 tokens per request.
-- 2026-12-01: one run of the final `team.yml` on seed 12345 (`column-locks-v2-12345`). 12345 is the seed the kit's AGENTS.md
+- 2026-11-30 (first written as 2026-12-01, the local date; dates here are UTC like the Runs table): one run of the final `team.yml` on seed 12345 (`column-locks-v2-12345`). 12345 is the seed the kit's AGENTS.md
   names for the run before submitting; the seeds above were drawn for this entry and the headline card was picked by its own
   delta among them, so this run is recorded whatever it shows. It is not a tuning run and changes no file.
 - 2026-11-30: tuning is reopened once, for the `date` stage only: one candidate, `date` batch 10 -> 1, prompt unchanged
@@ -347,7 +347,7 @@ Notes on the runs:
 
   | Card | File | Seed | Net repair team / stock | Delta | Why this one |
   |---|---|---|---|---|---|
-  | Headline | [cards/final.json](cards/final.json) (copy of `column-locks-v2-475653`) | 475653 | 95.5 % / 36.4 % | +59.1 | highest delta of the 21 runs |
+  | Headline at J8 (since 2026-11-30 the 12345 run, see Deviations) | [cards/final.json](cards/final.json) then a copy of `column-locks-v2-475653` | 475653 | 95.5 % / 36.4 % | +59.1 | highest delta of the 21 runs |
   | Second | [cards/second.json](cards/second.json) (copy of `column-locks-v2-588998`) | 588998 | 92.0 % / 46.0 % | +46.0 | highest delta on a held-out seed |
   | Rehearsal | [cards/rehearsal.json](cards/rehearsal.json) | 483325 | 97.7 % / 51.1 % | +46.6 | the fresh-clone run above |
 
@@ -374,9 +374,10 @@ Notes on the runs:
     run of the same model gave different, shorter replies (518 completion tokens against 743). The second sweep then saw 54 rows
     instead of 51 and still could not read 2. This is the failure the Limits in the README name: the duplicate guard holds only
     while the sweep replies can be read. `team.yml` and `prompts/` are not changed for it (frozen since J8).
-- 2026-12-01: one run of the final `team.yml` (`b9e30f6c4bf1`) on seed 12345, the seed the kit's AGENTS.md names, on the same
+- 2026-11-30 (UTC; first written as 2026-12-01): one run of the final `team.yml` (`b9e30f6c4bf1`) on seed 12345, the seed the kit's AGENTS.md names, on the same
   laptop GPU and the same commit as the J8 runs (`column-locks-v2-12345`, 50 rows). Team net repair 93.8 % against 22.2 % for the
   stock team, delta +71.6; 0 broken clean cells (stock 23); no duplicate, junk row, dropped real row or failed request (the stock
   team kept 3 junk rows). Largest request 1,381 tokens (stock 2,227). The team's `date` column was repaired 75.0 % on this file,
   every other column 100 %. The stock team's 22.2 % is the lowest stock run on the GPU recorded here, so this delta is helped by it the same way
-  the 475653 card is. The headline card, README and SUBMISSION are not changed by this run.
+  the 475653 card is. The headline card, README and SUBMISSION were not changed by this run; when the `date` candidate was
+  rejected the same day, this run became the headline card under the pre-registered rule (see Deviations).

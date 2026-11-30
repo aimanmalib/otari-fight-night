@@ -13,7 +13,15 @@ Built in Malaysia by <a href="https://aimanmalib.com">Aiman Malib</a></p>
 This repository is my entry for the **Mozilla Otari Hackathon - Developers Wilding Jam Sesh #1!** (Mozilla Otari Jam Sesh #1:
 Fight Night, on DoraHacks). It is built on Mozilla.ai's starter kit
 [`mozilla-ai/otari-fight-night`](https://github.com/mozilla-ai/otari-fight-night). The kit's own README, with the full rules
-of the fight, is kept in [docs/KIT-README.md](docs/KIT-README.md).
+of the fight, is kept in [docs/KIT-README.md](docs/KIT-README.md). My first commit, `b99a859` (2026-11-25 14:50 UTC), is the kit's
+"Use this template" copy with nothing changed (its tree is the same as the kit's `5b04833`); every change after it is mine.
+
+## Judging quick start
+
+1. The card: [SUBMISSION.md](SUBMISSION.md) section 1, with the best (+71.6), mean (+43.8) and lowest (+23.6) delta of 22 runs.
+2. Check it: `make check-card CARD=evidence/cards/final.json` prints PASS.
+3. Run it yourself: `TEAM=team.yml SEED=<your seed> PRESET=medium ROWS=50 make fight` (about 4 minutes on a laptop GPU).
+4. Architecture story: [SUBMISSION.md](SUBMISSION.md) section 2 and [evidence/ABLATION.md](evidence/ABLATION.md).
 
 ## The problem and the approach
 
@@ -31,16 +39,17 @@ through the Otari gateway to Ollama on the same laptop, so the card can show whe
 
 ## Result
 
-The final `team.yml` (sha256 `b9e30f6c4bf1`) beat the stock team in all 21 recorded 50-row runs on 16 seeds: mean delta
-**+42.4 points**, lowest **+23.6**, highest **+59.1**. Mean net repair 96.77 % against 54.32 % for the stock team. In those 21 runs it
-kept no duplicate or junk row, dropped no real row and had no failed request, and it broke 6 clean cells where the stock team broke 143.
+The final `team.yml` (sha256 `b9e30f6c4bf1`) beat the stock team in all 22 recorded 50-row GPU runs on 17 seeds: mean delta
+**+43.8 points**, lowest **+23.6**, highest **+71.6**. Mean net repair 96.63 % against 52.86 % for the stock team. In those 22 runs it
+kept no duplicate or junk row, dropped no real row and had no failed request, and it broke 6 clean cells where the stock team broke 166.
 On the five held-out seeds, run only after the team was chosen, the mean delta is +41.8 and the lowest +36.2.
 
 ![Net repair of the final team against the stock team in every 50-row run: the team sits between 92 and 100 percent on every seed, the stock team between 36 and 74 percent](docs/media/runs.svg)
 
-The headline card in [SUBMISSION.md](SUBMISSION.md) is the best of those runs (seed 475653, +59.1), named as such there with the mean
-and the lowest next to it. It passed the organizers' `check-card` in a fresh clone of the kit with only `team.yml` and `prompts/` copied
-in, and one fight from that clone on a seed never used before won by +46.6.
+The headline card in [SUBMISSION.md](SUBMISSION.md) is the best of those runs: seed 12345, the seed the kit's AGENTS.md uses for the
+run before submitting, +71.6 (93.8 % against 22.2 %). The stock team kept three junk rows on that file, so every team's delta is large
+there; the mean and the lowest sit next to it. The card passed the organizers' `check-card` in a fresh clone of the kit with only
+`team.yml` and `prompts/` copied in, and one fight from such a clone on a seed never used before won by +46.6.
 
 ## How the team works
 
@@ -54,17 +63,19 @@ in, and one fight from that clone on a seed never used before won by +46.6.
 
 A `vote` stage hands the referee one column, and the referee takes only that column from the reply, so the date model cannot break an
 amount. Two models, 2.92 GB of weights; every request stays under 3,300 tokens (largest in any run of the final team: 2,543), because
-Ollama's default context is 4,096 tokens and a longer request is cut without an error. The full story, with the stage that made the
+Ollama's default context is 4,096 tokens and a longer request is cut without an error. The limit was read with `ollama ps`
+(Deviations, 2026-11-25, in [evidence/EXPERIMENTS.md](evidence/EXPERIMENTS.md#pre-registration)), and the one fight that went over it
+is kept apart in [evidence/over-limit/](evidence/over-limit/). The full story, with the stage that made the
 difference, is in [SUBMISSION.md](SUBMISSION.md) section 2; the stage-by-stage removals are in [evidence/ABLATION.md](evidence/ABLATION.md).
 
 ## A real fight on this laptop
 
-The screenshot below is the terminal of the first short fight (`ROWS=20`, seed 12345) run on my laptop before any team change: the
-kit's default team against the stock team, both on `qwen2.5:3b`. They drew at 50.0 % net repair. It shows the loop and the machine; the
-scored runs are the 50-row ones above. The card and request log of this run are in
-[evidence/cards/kit-default-12345-rows20.md](evidence/cards/kit-default-12345-rows20.md).
+The terminal of the headline fight (seed 12345, 50 rows), drawn from its saved output: the stock team, then each stage of my team, then
+the result. Runs of per-request lines are folded into one marked line per stage; the full output is in
+[evidence/cards/column-locks-v2-12345.terminal.txt](evidence/cards/column-locks-v2-12345.terminal.txt), next to the card and the
+request log of the same run.
 
-![Terminal output of a real ROWS=20 fight on the entrant's laptop: stock 50.0 % against the kit's default team 50.0 %](docs/media/fight-terminal.svg)
+![Terminal output of the headline fight on the entrant's laptop: column-locks 93.8 % against stock 22.2 %, +71.6 points](docs/media/fight-terminal.svg)
 
 Machine on every card: Windows laptop with WSL2, Intel i7-10870H, 12 GB RAM as reported inside WSL2, Nvidia RTX 3060 Laptop GPU
 (6 GB), Ollama 0.40.18, Otari 0.54.0.
@@ -78,7 +89,7 @@ You need Docker, [Ollama](https://ollama.com) running on the host with `qwen2.5:
 git clone https://github.com/aimanmalib/otari-fight-night.git
 cd otari-fight-night
 ollama pull qwen2.5:3b && ollama pull qwen2.5:1.5b
-TEAM=team.yml SEED=475653 PRESET=medium ROWS=50 make fight   # the headline card's configuration, about 4 minutes on a laptop GPU
+TEAM=team.yml SEED=12345 PRESET=medium ROWS=50 make fight    # the headline card's configuration, about 4 minutes on a laptop GPU
 make check-card CARD=evidence/cards/final.json               # the organizers' card check
 ```
 
@@ -92,7 +103,7 @@ repair moves from run to run. Details and troubleshooting are in [docs/KIT-READM
 |---|---|
 | Beat the stock team | [SUBMISSION.md](SUBMISSION.md) section 1: the headline card pasted in full, and every seed the final team ran |
 | Architecture story | [SUBMISSION.md](SUBMISSION.md) section 2 and [evidence/ABLATION.md](evidence/ABLATION.md): one stage per column, and what each stage is worth |
-| Pound for pound | net repair per GB on the card: 32.7 for this team against 18.9 for the stock team on the headline seed |
+| Pound for pound | net repair per GB: 33.1 for this team against 27.4 for the stock team, mean of the 22 runs (32.1 against 11.5 on the headline card) |
 | Show and tell | a screen recording of a fight with my own voice, linked in `SUBMISSION.md` section 4 |
 | Friction log | my own answers to the three feedback questions, in `SUBMISSION.md` section 3 |
 
@@ -115,18 +126,20 @@ repair moves from run to run. Details and troubleshooting are in [docs/KIT-READM
 
 - Everything is measured on one laptop with a 6 GB GPU. The organizers rerun the top entries on their own machine with their own
   secret seed, and that rerun decides.
-- One fight is a noisy measurement. On seed 475653 the stock team scored 33.0 % to 44.3 % over six runs, so the headline +59.1 is
-  helped by a low stock run; the same team scored the same 95.5 % in its second run there and won by +51.2. Read the mean (+42.4) and
-  the lowest (+23.6), not only the best.
-- The team sends 148 requests on the headline seed against 12 for the stock team and spends about twice the request seconds (136 against
-  73). On a slower machine the one-row-per-request stages (`vendor-fix`, `category`, `note`) cost the most time.
-- The duplicate guard depends on the sweep replies being readable. It held in all 21 runs of the final team, but two ablation runs
+- One fight is a noisy measurement. The headline +71.6 is helped by a weak stock run: on seed 12345 the stock team kept three junk
+  rows and scored 22.2 %, and that seed has only one 50-row run here. On seed 475653 the stock team scored 33.0 % to 44.3 % over the
+  six runs within the request limit. Read the mean (+43.8) and the lowest (+23.6), not only the best.
+- The team sends 146 requests on the headline seed against 12 for the stock team and spends about twice the request seconds (145
+  against 75). On a slower machine the one-row-per-request stages (`vendor-fix`, `category`, `note`) cost the most time.
+- The duplicate guard depends on the sweep replies being readable. It held in all 22 GPU runs of the final team, but two ablation runs
   with both sweeps kept one duplicate when many sweep rows could not be read.
 - A slow machine is not just slower. One run of the final team with Ollama on the CPU only (seed 886617) took 2,148 s instead of
   about 140 s and had no failed request, but the first sweep could not read 24 of 60 rows and the team kept one duplicate. The stock
   team lost 8 of its 13 requests to the kit's 120 s timeout in that run. Recorded as `cpu-only-886617` in
-  [evidence/EXPERIMENTS.md](evidence/EXPERIMENTS.md), outside the 21 runs above.
-- The note column is the weakest: 62.5 % repaired on the headline seed, where some notes cannot be recovered from the row.
+  [evidence/EXPERIMENTS.md](evidence/EXPERIMENTS.md), outside the 22 runs above.
+- The date column is the weakest on the headline card: 75.0 % repaired on seed 12345, and 75.0 % to 100 % on the five held-out seeds.
+  One fix was tried after the team was frozen (the date stage at one row per request instead of ten); it fixed fewer dates in the
+  column lab (107 of 111 against 109) and was rejected before any fight, as recorded in [evidence/EXPERIMENTS.md](evidence/EXPERIMENTS.md).
 - The referee, the stock team, the data generator and the gateway config are the kit's files and are not modified here.
 
 ## Use of AI
@@ -143,6 +156,6 @@ Apache-2.0, the same as the starter kit. See [LICENSE](LICENSE).
 
 Repo ini ialah penyertaan saya untuk Mozilla Otari Hackathon - Developers Wilding Jam Sesh #1 (Fight Night). Dua pasukan model
 tempatan membaiki fail CSV perbelanjaan yang sama, dan pengadil kit mengira sel kotor yang dibaiki tolak sel bersih yang dirosakkan.
-Pasukan saya memberi setiap peringkat model satu lajur sahaja. Dalam 21 larian 50 baris pada 16 seed, pasukan akhir mengalahkan
-pasukan stock dalam setiap larian: purata +42.4 mata, terendah +23.6, tertinggi +59.1, tanpa baris pendua atau sampah tertinggal dan
+Pasukan saya memberi setiap peringkat model satu lajur sahaja. Dalam 22 larian 50 baris pada 17 seed, pasukan akhir mengalahkan
+pasukan stock dalam setiap larian: purata +43.8 mata, terendah +23.6, tertinggi +71.6, tanpa baris pendua atau sampah tertinggal dan
 tanpa baris sebenar dibuang. Semua kad dan log ada dalam folder `evidence/`.

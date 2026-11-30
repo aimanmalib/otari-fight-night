@@ -56,9 +56,9 @@
       <path d="M570 378 L636 378" marker-end="url(#a)"/>
     </g>
 
-    <!-- planned design -->
-    <text x="40" y="478" font-size="14" font-weight="700" fill="#E8A23A">Planned team design (being measured, not final):</text>
-    <text x="40" y="504" font-size="14" fill="#C9D3CC">junk rows routed one at a time → two duplicate sweeps with different batch sizes → one stage per column</text>
-    <text x="40" y="526" font-size="14" fill="#C9D3CC">(date, vendor, amount, category, note), each stage allowed to change only its own column.</text>
+    <!-- final design -->
+    <text x="40" y="478" font-size="14" font-weight="700" fill="#E8A23A">This entry's team, as submitted (team.yml, sha256 b9e30f6c4bf1; model, rows per request):</text>
+    <text x="40" y="504" font-size="14" fill="#C9D3CC">route on id → junk (3b, 1) twice → sweep (1.5b, 15) and sweep-again (1.5b, 12) mark every row drop; the referee keeps one copy per id</text>
+    <text x="40" y="526" font-size="14" fill="#C9D3CC">→ one single-voter vote stage per column: amount (1.5b, 5) · vendor keep (1.5b, 15) or fix (3b, 1) · category (3b, 1) · date (3b, 10) · note (3b, 1)</text>
   </g>
 </svg>

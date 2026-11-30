@@ -1,46 +1,53 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1255" height="868" viewBox="0 0 1255 868" role="img" aria-label="Terminal output of a real ROWS=20 fight on the entrant laptop">
-<rect width="1255" height="868" rx="12" fill="#12261F"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="1255" height="1018" viewBox="0 0 1255 1018" role="img" aria-label="Terminal output of the headline fight on the entrant laptop: column-locks net repair 93.8% vs stock 22.2%: +71.6 points.">
+<rect width="1255" height="1018" rx="12" fill="#12261F"/>
 <circle cx="22" cy="20" r="5.5" fill="#E8A23A"/><circle cx="40" cy="20" r="5.5" fill="#8FA79C"/><circle cx="58" cy="20" r="5.5" fill="#8FA79C" opacity=".5"/>
 <text x="1231" y="24" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="12" fill="#8FA79C">WSL2 · RTX 3060 Laptop 6 GB · Ollama 0.40.18 · Otari 0.54.0</text>
 <g font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="14" xml:space="preserve" style="white-space:pre">
-<text x="24" y="58" fill="#E8A23A" font-weight="700">$ ROWS=20 SEED=12345 make fight</text>
-<text x="24" y="78" fill="#8FA79C" font-weight="400">docker compose up -d</text>
-<text x="24" y="98" fill="#8FA79C" font-weight="400">[+] Running 1/1</text>
-<text x="24" y="118" fill="#8FA79C" font-weight="400"> ✔ Container otari-fight-night-otari-1  Running0.0s</text>
-<text x="24" y="138" fill="#8FA79C" font-weight="400">uv run fight.py wait-otari</text>
-<text x="24" y="158" fill="#F4F1EA" font-weight="400">Otari is up at http://localhost:8000</text>
-<text x="24" y="178" fill="#8FA79C" font-weight="400">uv run fight.py</text>
-<text x="24" y="198" fill="#F4F1EA" font-weight="400">Otari Fight Night: CSV cleanup</text>
-<text x="24" y="218" fill="#8FA79C" font-weight="400">  stock: teams/stock.yml (qwen2.5:3b)</text>
-<text x="24" y="238" fill="#F4F1EA" font-weight="400">  yours: team.yml (qwen2.5:3b)</text>
-<text x="24" y="258" fill="#F4F1EA" font-weight="400">  Ollama 0.40.18, models present</text>
-<text x="24" y="278" fill="#F4F1EA" font-weight="400">  Otari 0.54.0 at http://localhost:8000, roster ready</text>
-<text x="24" y="298" fill="#F4F1EA" font-weight="400">  preflight qwen2.5:3b: served by ollama in 7.4s</text>
-<text x="24" y="318" fill="#F4F1EA" font-weight="400">  saving this fight in runs/20261125T182121284160Z</text>
-<text x="24" y="338" fill="#F4F1EA" font-weight="400">  dataset: 20 clean rows -&gt; 22 messy rows, preset medium, seed 12345</text>
-<text x="24" y="358" fill="#F4F1EA" font-weight="400"></text>
-<text x="24" y="378" fill="#8FA79C" font-weight="400">  stock: clean qwen2.5:3b request 1, 10 rows, 6.6s  (total 7s)</text>
-<text x="24" y="398" fill="#8FA79C" font-weight="400">  stock: clean qwen2.5:3b request 2, 10 rows, 6.2s  (total 13s)</text>
-<text x="24" y="418" fill="#8FA79C" font-weight="400">  stock: clean qwen2.5:3b request 3, 2 rows, 1.5s  (total 14s)</text>
-<text x="24" y="438" fill="#8FA79C" font-weight="400">  stock: check qwen2.5:3b request 4, 10 rows, 5.8s  (total 20s)</text>
-<text x="24" y="458" fill="#8FA79C" font-weight="400">  stock: check qwen2.5:3b request 5, 10 rows, 6.7s  (total 27s)</text>
-<text x="24" y="478" fill="#8FA79C" font-weight="400">  stock: check qwen2.5:3b request 6, 2 rows, 1.7s  (total 28s)</text>
-<text x="24" y="498" fill="#8FA79C" font-weight="700">  stock (stock): net repair 50.0% (21/36 fixed, 3 broken) in 28s, 6 requests, 1.93 GB of models, dup kept 0, dropped 0, junk kept 0</text>
-<text x="24" y="518" fill="#F4F1EA" font-weight="400">  warm-up qwen2.5:3b: 0.2s</text>
-<text x="24" y="538" fill="#F4F1EA" font-weight="400"></text>
-<text x="24" y="558" fill="#F4F1EA" font-weight="400">  team: clean qwen2.5:3b request 1, 5 rows, 3.3s  (total 3s)</text>
-<text x="24" y="578" fill="#F4F1EA" font-weight="400">  team: clean qwen2.5:3b request 2, 5 rows, 3.1s  (total 6s)</text>
-<text x="24" y="598" fill="#F4F1EA" font-weight="400">  team: clean qwen2.5:3b request 3, 5 rows, 3.2s  (total 10s)</text>
-<text x="24" y="618" fill="#F4F1EA" font-weight="400">  team: clean qwen2.5:3b request 4, 5 rows, 3.5s  (total 13s)</text>
-<text x="24" y="638" fill="#F4F1EA" font-weight="400">  team: clean qwen2.5:3b request 5, 2 rows, 1.4s  (total 15s)</text>
-<text x="24" y="658" fill="#F4F1EA" font-weight="400">  team: check qwen2.5:3b request 6, 5 rows, 3.2s  (total 18s)</text>
-<text x="24" y="678" fill="#F4F1EA" font-weight="400">  team: check qwen2.5:3b request 7, 5 rows, 3.4s  (total 21s)</text>
-<text x="24" y="698" fill="#F4F1EA" font-weight="400">  team: check qwen2.5:3b request 8, 5 rows, 3.5s  (total 25s)</text>
-<text x="24" y="718" fill="#F4F1EA" font-weight="400">  team: check qwen2.5:3b request 9, 5 rows, 3.4s  (total 28s)</text>
-<text x="24" y="738" fill="#F4F1EA" font-weight="700">  team (small-batches): net repair 50.0% (22/36 fixed, 4 broken) in 28s, 9 requests, 1.93 GB of models, dup kept 0, dropped 0, junk kept 0</text>
-<text x="24" y="758" fill="#F4F1EA" font-weight="400"></text>
-<text x="24" y="778" fill="#E8A23A" font-weight="700">small-batches net repair 50.0% vs stock 50.0%: +0.0 points.</text>
-<text x="24" y="798" fill="#F4F1EA" font-weight="400">wrote fight-card.md, fight-card.json, fight-log.jsonl and data/{stock,team}.clean.csv</text>
-<text x="24" y="818" fill="#F4F1EA" font-weight="400">saved run: runs/20261125T182121284160Z  (compare two: uv run fight.py compare BEFORE AFTER)</text>
-<text x="24" y="838" fill="#F4F1EA" font-weight="400">dashboard: http://localhost:8000  (admin key: make keys)</text>
-</g></svg>
+<text x="24" y="58" fill="#E8A23A" font-weight="700">$ TEAM=team.yml SEED=12345 ROWS=50 make fight</text>
+<text x="24" y="78" fill="#8FA79C" font-weight="400">docker compose up -d</text>
+<text x="24" y="98" fill="#8FA79C" font-weight="400"> Container otari-fight-night-otari-1  Running</text>
+<text x="24" y="118" fill="#8FA79C" font-weight="400">uv run fight.py wait-otari</text>
+<text x="24" y="138" fill="#F4F1EA" font-weight="400">Otari is up at http://localhost:8000</text>
+<text x="24" y="158" fill="#8FA79C" font-weight="400">uv run fight.py</text>
+<text x="24" y="178" fill="#F4F1EA" font-weight="400">Otari Fight Night: CSV cleanup</text>
+<text x="24" y="198" fill="#8FA79C" font-weight="400">  stock: teams/stock.yml (qwen2.5:3b)</text>
+<text x="24" y="218" fill="#F4F1EA" font-weight="400">  yours: team.yml (qwen2.5:3b, qwen2.5:1.5b)</text>
+<text x="24" y="238" fill="#F4F1EA" font-weight="400">  Ollama 0.40.18, models present</text>
+<text x="24" y="258" fill="#F4F1EA" font-weight="400">  Otari 0.54.0 at http://localhost:8000, roster ready</text>
+<text x="24" y="278" fill="#F4F1EA" font-weight="400">  preflight qwen2.5:3b: served by ollama in 8.2s</text>
+<text x="24" y="298" fill="#F4F1EA" font-weight="400">  preflight qwen2.5:1.5b: served by ollama in 4.0s</text>
+<text x="24" y="318" fill="#F4F1EA" font-weight="400">  saving this fight in runs/20261130T182846276827Z</text>
+<text x="24" y="338" fill="#F4F1EA" font-weight="400">  dataset: 50 clean rows -&gt; 58 messy rows, preset medium, seed 12345</text>
+<text x="24" y="358" fill="#8FA79C" font-weight="400">  stock: clean qwen2.5:3b request 1, 10 rows, 7.4s  (total 7s)</text>
+<text x="24" y="378" fill="#8FA79C" font-weight="400" font-style="italic">  ⋮ 5 more clean requests (left out here)</text>
+<text x="24" y="398" fill="#8FA79C" font-weight="400">  stock: check qwen2.5:3b request 7, 10 rows, 7.5s  (total 44s)</text>
+<text x="24" y="418" fill="#8FA79C" font-weight="400" font-style="italic">  ⋮ 5 more check requests (left out here)</text>
+<text x="24" y="438" fill="#F4F1EA" font-weight="700">  stock (stock): net repair 22.2% (41/81 fixed, 23 broken) in 74s, 12 requests, 1.93 GB of models, dup kept 0, dropped 0, junk kept 3</text>
+<text x="24" y="458" fill="#F4F1EA" font-weight="400">  warm-up qwen2.5:3b: 0.2s</text>
+<text x="24" y="478" fill="#F4F1EA" font-weight="400">  warm-up qwen2.5:1.5b: 0.1s</text>
+<text x="24" y="498" fill="#F4F1EA" font-weight="400">  team: junk qwen2.5:3b request 1, 1 rows, 0.6s  (total 1s)</text>
+<text x="24" y="518" fill="#8FA79C" font-weight="400" font-style="italic">  ⋮ 2 more junk requests (left out here)</text>
+<text x="24" y="538" fill="#F4F1EA" font-weight="400">  team: sweep qwen2.5:1.5b request 4, 15 rows, 1.8s  (total 6s)</text>
+<text x="24" y="558" fill="#8FA79C" font-weight="400" font-style="italic">  ⋮ 3 more sweep requests (left out here)</text>
+<text x="24" y="578" fill="#F4F1EA" font-weight="400">  team: sweep-again qwen2.5:1.5b request 8, 12 rows, 1.4s  (total 13s)</text>
+<text x="24" y="598" fill="#8FA79C" font-weight="400" font-style="italic">  ⋮ 4 more sweep-again requests (left out here)</text>
+<text x="24" y="618" fill="#F4F1EA" font-weight="400">  team: amount qwen2.5:1.5b request 13, 5 rows, 1.0s  (total 18s)</text>
+<text x="24" y="638" fill="#8FA79C" font-weight="400" font-style="italic">  ⋮ 9 more amount requests (left out here)</text>
+<text x="24" y="658" fill="#F4F1EA" font-weight="400">  team: vendor-fix qwen2.5:3b request 23, 1 rows, 1.0s  (total 27s)</text>
+<text x="24" y="678" fill="#8FA79C" font-weight="400" font-style="italic">  ⋮ 15 more vendor-fix requests (left out here)</text>
+<text x="24" y="698" fill="#F4F1EA" font-weight="400">  team: vendor-keep qwen2.5:1.5b request 39, 15 rows, 2.3s  (total 42s)</text>
+<text x="24" y="718" fill="#8FA79C" font-weight="400" font-style="italic">  ⋮ 2 more vendor-keep requests (left out here)</text>
+<text x="24" y="738" fill="#F4F1EA" font-weight="400">  team: category qwen2.5:3b request 42, 1 rows, 0.9s  (total 46s)</text>
+<text x="24" y="758" fill="#8FA79C" font-weight="400" font-style="italic">  ⋮ 49 more category requests (left out here)</text>
+<text x="24" y="778" fill="#F4F1EA" font-weight="400">  team: date qwen2.5:3b request 92, 10 rows, 4.8s  (total 87s)</text>
+<text x="24" y="798" fill="#8FA79C" font-weight="400" font-style="italic">  ⋮ 4 more date requests (left out here)</text>
+<text x="24" y="818" fill="#F4F1EA" font-weight="400">  team: note qwen2.5:3b request 97, 1 rows, 1.0s  (total 107s)</text>
+<text x="24" y="838" fill="#8FA79C" font-weight="400" font-style="italic">  ⋮ 49 more note requests (left out here)</text>
+<text x="24" y="858" fill="#F4F1EA" font-weight="700">  team (column-locks): net repair 93.8% (76/81 fixed, 0 broken) in 145s, 146 requests, 2.92 GB of models, dup kept 0, dropped 0, junk kept 0</text>
+<text x="24" y="878" fill="#F4F1EA" font-weight="400"></text>
+<text x="24" y="898" fill="#E8A23A" font-weight="700">column-locks net repair 93.8% vs stock 22.2%: +71.6 points.</text>
+<text x="24" y="918" fill="#F4F1EA" font-weight="400">wrote fight-card.md, fight-card.json, fight-log.jsonl and data/{stock,team}.clean.csv</text>
+<text x="24" y="938" fill="#F4F1EA" font-weight="400">saved run: runs/20261130T182846276827Z  (compare two: uv run fight.py compare BEFORE AFTER)</text>
+<text x="24" y="958" fill="#F4F1EA" font-weight="400">dashboard: http://localhost:8000  (admin key: make keys)</text>
+</g><text x="24" y="1002" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="12" fill="#8FA79C">Full output: evidence/cards/column-locks-v2-12345.terminal.txt. Drawn by docs/media/terminal_svg.py.</text>
+</svg>

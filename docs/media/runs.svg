@@ -1,23 +1,23 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="766" viewBox="0 0 1200 766" role="img" aria-label="Net repair of the final team against the stock team in every 50-row run. 21 runs: mean delta +42.4, lowest +23.6, highest +59.1 points.">
-<rect width="1200" height="766" rx="16" fill="#12261F"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="792" viewBox="0 0 1200 792" role="img" aria-label="Net repair of the final team against the stock team in every 50-row run. 22 runs: mean delta +43.8, lowest +23.6, highest +71.6 points.">
+<rect width="1200" height="792" rx="16" fill="#12261F"/>
 <g font-family="Geist, Inter, system-ui, sans-serif">
 <text x="40" y="52" font-size="22" font-weight="700" fill="#F4F1EA">Every run of the final team.yml</text>
-<text x="40" y="78" font-size="14" fill="#8FA79C">Net repair, 50 rows, preset medium, one laptop. 21 runs: mean delta +42.4, lowest +23.6, highest +59.1 points.</text>
+<text x="40" y="78" font-size="14" fill="#8FA79C">Net repair, 50 rows, preset medium, one laptop, Ollama on the GPU. 22 runs: mean delta +43.8, lowest +23.6, highest +71.6 points.</text>
 <circle cx="46" cy="106" r="6" fill="#12261F" stroke="#3F97D9" stroke-width="2.5"/><text x="60" y="111" font-size="14" fill="#F4F1EA">stock team (same file, same run)</text>
 <rect x="300" y="100" width="12" height="12" rx="2" fill="#D4892A"/><text x="320" y="111" font-size="14" fill="#F4F1EA">column-locks (team.yml)</text>
 <text x="1070" y="134" font-size="13" fill="#8FA79C">delta</text>
-<line x1="250.0" y1="142" x2="250.0" y2="696" stroke="#2A4038"/>
-<text x="250.0" y="718" font-size="12" fill="#8FA79C" text-anchor="middle">0 %</text>
-<line x1="408.0" y1="142" x2="408.0" y2="696" stroke="#2A4038"/>
-<text x="408.0" y="718" font-size="12" fill="#8FA79C" text-anchor="middle">20 %</text>
-<line x1="566.0" y1="142" x2="566.0" y2="696" stroke="#2A4038"/>
-<text x="566.0" y="718" font-size="12" fill="#8FA79C" text-anchor="middle">40 %</text>
-<line x1="724.0" y1="142" x2="724.0" y2="696" stroke="#2A4038"/>
-<text x="724.0" y="718" font-size="12" fill="#8FA79C" text-anchor="middle">60 %</text>
-<line x1="882.0" y1="142" x2="882.0" y2="696" stroke="#2A4038"/>
-<text x="882.0" y="718" font-size="12" fill="#8FA79C" text-anchor="middle">80 %</text>
-<line x1="1040.0" y1="142" x2="1040.0" y2="696" stroke="#2A4038"/>
-<text x="1040.0" y="718" font-size="12" fill="#8FA79C" text-anchor="middle">100 %</text>
+<line x1="250.0" y1="142" x2="250.0" y2="722" stroke="#2A4038"/>
+<text x="250.0" y="744" font-size="12" fill="#8FA79C" text-anchor="middle">0 %</text>
+<line x1="408.0" y1="142" x2="408.0" y2="722" stroke="#2A4038"/>
+<text x="408.0" y="744" font-size="12" fill="#8FA79C" text-anchor="middle">20 %</text>
+<line x1="566.0" y1="142" x2="566.0" y2="722" stroke="#2A4038"/>
+<text x="566.0" y="744" font-size="12" fill="#8FA79C" text-anchor="middle">40 %</text>
+<line x1="724.0" y1="142" x2="724.0" y2="722" stroke="#2A4038"/>
+<text x="724.0" y="744" font-size="12" fill="#8FA79C" text-anchor="middle">60 %</text>
+<line x1="882.0" y1="142" x2="882.0" y2="722" stroke="#2A4038"/>
+<text x="882.0" y="744" font-size="12" fill="#8FA79C" text-anchor="middle">80 %</text>
+<line x1="1040.0" y1="142" x2="1040.0" y2="722" stroke="#2A4038"/>
+<text x="1040.0" y="744" font-size="12" fill="#8FA79C" text-anchor="middle">100 %</text>
 <text x="40" y="168.0" font-size="13" fill="#F4F1EA">886617</text>
 <text x="110" y="168.0" font-size="13" fill="#8FA79C">tuning</text>
 <line x1="694.8" y1="163.0" x2="1013.1" y2="163.0" stroke="#8FA79C" stroke-width="2" stroke-linecap="round"/>
@@ -47,7 +47,7 @@
 <line x1="537.6" y1="267.0" x2="1004.5" y2="267.0" stroke="#8FA79C" stroke-width="2" stroke-linecap="round"/>
 <circle cx="537.6" cy="267.0" r="6" fill="#12261F" stroke="#3F97D9" stroke-width="2.5"><title>475653: stock 36.4 %</title></circle>
 <rect x="998.5" y="261.0" width="12" height="12" rx="2" fill="#D4892A" stroke="#12261F" stroke-width="2"><title>475653: team 95.5 %</title></rect>
-<text x="1070" y="272.0" font-size="13" fill="#F4F1EA" font-weight="700">+59.1</text>
+<text x="1070" y="272.0" font-size="13" fill="#F4F1EA">+59.1</text>
 <text x="40" y="298.0" font-size="13" fill="#F4F1EA">886617</text>
 <text x="110" y="298.0" font-size="13" fill="#8FA79C">tuning, 2nd run</text>
 <line x1="676.6" y1="293.0" x2="1021.8" y2="293.0" stroke="#8FA79C" stroke-width="2" stroke-linecap="round"/>
@@ -138,11 +138,17 @@
 <circle cx="687.7" cy="657.0" r="6" fill="#12261F" stroke="#3F97D9" stroke-width="2.5"><title>547456: stock 55.4 %</title></circle>
 <rect x="1025.3" y="651.0" width="12" height="12" rx="2" fill="#D4892A" stroke="#12261F" stroke-width="2"><title>547456: team 98.9 %</title></rect>
 <text x="1070" y="662.0" font-size="13" fill="#F4F1EA">+43.5</text>
-<text x="40" y="688.0" font-size="13" fill="#F4F1EA">483325</text>
-<text x="110" y="688.0" font-size="13" fill="#8FA79C">new seed</text>
-<line x1="653.7" y1="683.0" x2="1021.8" y2="683.0" stroke="#8FA79C" stroke-width="2" stroke-linecap="round"/>
-<circle cx="653.7" cy="683.0" r="6" fill="#12261F" stroke="#3F97D9" stroke-width="2.5"><title>483325: stock 51.1 %</title></circle>
-<rect x="1015.8" y="677.0" width="12" height="12" rx="2" fill="#D4892A" stroke="#12261F" stroke-width="2"><title>483325: team 97.7 %</title></rect>
-<text x="1070" y="688.0" font-size="13" fill="#F4F1EA">+46.6</text>
-<text x="40" y="748" font-size="12" fill="#8FA79C">Source: Runs table of evidence/EXPERIMENTS.md (team sha256 b9e30f6c4bf1). Drawn by docs/media/runs_chart.py.</text>
+<text x="40" y="688.0" font-size="13" fill="#F4F1EA">12345</text>
+<text x="110" y="688.0" font-size="13" fill="#8FA79C">kit's seed</text>
+<line x1="425.4" y1="683.0" x2="991.0" y2="683.0" stroke="#8FA79C" stroke-width="2" stroke-linecap="round"/>
+<circle cx="425.4" cy="683.0" r="6" fill="#12261F" stroke="#3F97D9" stroke-width="2.5"><title>12345: stock 22.2 %</title></circle>
+<rect x="985.0" y="677.0" width="12" height="12" rx="2" fill="#D4892A" stroke="#12261F" stroke-width="2"><title>12345: team 93.8 %</title></rect>
+<text x="1070" y="688.0" font-size="13" fill="#F4F1EA" font-weight="700">+71.6</text>
+<text x="40" y="714.0" font-size="13" fill="#F4F1EA">483325</text>
+<text x="110" y="714.0" font-size="13" fill="#8FA79C">new seed</text>
+<line x1="653.7" y1="709.0" x2="1021.8" y2="709.0" stroke="#8FA79C" stroke-width="2" stroke-linecap="round"/>
+<circle cx="653.7" cy="709.0" r="6" fill="#12261F" stroke="#3F97D9" stroke-width="2.5"><title>483325: stock 51.1 %</title></circle>
+<rect x="1015.8" y="703.0" width="12" height="12" rx="2" fill="#D4892A" stroke="#12261F" stroke-width="2"><title>483325: team 97.7 %</title></rect>
+<text x="1070" y="714.0" font-size="13" fill="#F4F1EA">+46.6</text>
+<text x="40" y="774" font-size="12" fill="#8FA79C">Source: Runs table of evidence/EXPERIMENTS.md (team sha256 b9e30f6c4bf1). Drawn by docs/media/runs_chart.py.</text>
 </g></svg>
