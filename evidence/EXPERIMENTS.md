@@ -61,6 +61,9 @@ delta over every seed the final team ran, and the full table of seeds is printed
   the card was picked. The mean and lowest delta next to it are taken over the same runs, so no run is left out of them.
 - 2026-11-25: the context limit is 4,096 tokens (Ollama default, read from `ollama ps`), not the model's full context. Batch sizes are
   chosen to stay under 3,300 tokens per request.
+- 2026-12-01: one run of the final `team.yml` on seed 12345 (`column-locks-v2-12345`). 12345 is the seed the kit's AGENTS.md
+  names for the run before submitting; the seeds above were drawn for this entry and the headline card was picked by its own
+  delta among them, so this run is recorded whatever it shows. It is not a tuning run and changes no file.
 
 ## Runs
 
@@ -152,6 +155,7 @@ delta over every seed the final team ran, and the full table of seeds is printed
 | 2026-11-28 13:43 | column-locks-v2-547456 | `team.yml` (`b9e30f6c4bf1`) | 547456 | 50 | 98.9 % / 55.4 % | +43.5 | 0 / 8 | 0 / 0 | 0 | 0 | 140.7 / 81.3 | 2.92 |
 | 2026-11-28 13:56 | rehearsal | `team.yml` (`b9e30f6c4bf1`) | 483325 | 50 | 97.7 % / 51.1 % | +46.6 | 0 / 3 | 0 / 0 | 0 | 0 | 136.9 / 79.6 | 2.92 |
 | 2026-11-28 15:17 | cpu-only-886617 | `team.yml` (`b9e30f6c4bf1`) | 886617 | 50 | 95.4 % / 6.9 % | +88.5 | 0 / 15 | 1 / 0 | 0 | 0 | 2147.7 / 1417.8 | 2.92 |
+| 2026-11-30 18:32 | column-locks-v2-12345 | `team.yml` (`b9e30f6c4bf1`) | 12345 | 50 | 93.8 % / 22.2 % | +71.6 | 0 / 23 | 0 / 0 | 0 | 0 | 145.3 / 74.5 | 2.92 |
 
 Notes on the runs:
 
@@ -343,3 +347,9 @@ Notes on the runs:
     run of the same model gave different, shorter replies (518 completion tokens against 743). The second sweep then saw 54 rows
     instead of 51 and still could not read 2. This is the failure the Limits in the README name: the duplicate guard holds only
     while the sweep replies can be read. `team.yml` and `prompts/` are not changed for it (frozen since J8).
+- 2026-12-01: one run of the final `team.yml` (`b9e30f6c4bf1`) on seed 12345, the seed the kit's AGENTS.md names, on the same
+  laptop GPU and the same commit as the J8 runs (`column-locks-v2-12345`, 50 rows). Team net repair 93.8 % against 22.2 % for the
+  stock team, delta +71.6; 0 broken clean cells (stock 23); no duplicate, junk row, dropped real row or failed request (the stock
+  team kept 3 junk rows). Largest request 1,381 tokens (stock 2,227). The team's `date` column was repaired 75.0 % on this file,
+  every other column 100 %. The stock team's 22.2 % is the lowest stock run on the GPU recorded here, so this delta is helped by it the same way
+  the 475653 card is. The headline card, README and SUBMISSION are not changed by this run.
