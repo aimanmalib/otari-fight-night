@@ -84,6 +84,13 @@ delta over every seed the final team ran, and the full table of seeds is printed
   headline card. Cut-off: 2026-12-01 13:00 UTC. If any condition fails, or the runs are not finished by then, `team.yml` goes back
   to the exact bytes of the old file (sha `b9e30f6c4bf1`) in a new commit, the candidate's cards stay here marked rejected with
   the reason, and the headline card is the old file's highest-delta run.
+- 2026-11-30: the `date` batch 1 candidate is rejected at the lab step, before any fight of it. On the five tuning seeds batch 1
+  fixed 107 of 111 dirty dates and batch 10 fixed 109, both breaking none ([LAB.md](LAB.md), runs 68 and 69); the rule above
+  needed batch 1 to fix at least as many. No `column-locks-v4` file was written and no candidate fight was run, so the Runs table
+  has no new row. `team.yml` is unchanged (sha `b9e30f6c4bf1`, the same bytes as at the J8 card). Following the headline-card rule
+  in the pre-registration, [cards/final.json](cards/final.json) is now a copy of `column-locks-v2-12345` (+71.6, the highest delta
+  of the final file's GPU runs, with no duplicate, junk row, dropped row or failed request for the team and no failed stock request); the table of cards
+  below was written when the headline card was the 475653 run. The second card and the rehearsal card are unchanged.
 
 ## Runs
 

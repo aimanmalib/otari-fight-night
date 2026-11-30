@@ -222,6 +222,23 @@ uv run python evidence/lab/repeats_lab.py teams/no-vote-fallback.yml 886617,9617
 uv run python evidence/lab/team_lab.py teams/no-vote-fallback.yml 886617,961767,10972 fallback
 ```
 
+## Fifth round (2026-11-30): `date` at batch 1
+
+The held-out fights repaired the `date` column less often (75.0 to 100 %) than the tuning fights (95.7 to 100 %), and the lab had
+never tried batch 1 for it. One candidate, batch 1 with the same prompt, was pre-registered in [EXPERIMENTS.md](EXPERIMENTS.md)
+(Deviations, 2026-11-30) with this lab step first: batch 1 must fix at least as many dates as batch 10 and break none. Both batch
+sizes were run back to back on the five tuning seeds (runs 68 and 69):
+
+| Configuration | Fixed | Broken | Net | Seconds | Requests | Max tokens |
+|---|---|---|---|---|---|---|
+| `qwen2.5:3b` b1 | 107/111 | 0/139 | 107 | 156.6 | 250 | 514 |
+| `qwen2.5:3b` b10 | 109/111 | 0/139 | 109 | 120.2 | 25 | 1575 |
+
+Batch 1 fixed two dates fewer than batch 10, so the candidate stops here and never goes to a full fight; `team.yml` keeps
+`date` at batch 10. Batch 1 left four day-first dates such as `20/12/2026` unchanged or only changed the separator; batch 10 missed
+two dates by writing a wrong month or day (`23/4/2026` became `2026-03-04`). Runs 32 and 36 already showed that a smaller batch
+does not move this column in one direction.
+
 ## Every run
 
 | Run | Column | Label | Configuration | Prompt (sha) | Seeds | Fixed | Broken | Lost | Net | Seconds | Max tokens |
@@ -293,3 +310,5 @@ uv run python evidence/lab/team_lab.py teams/no-vote-fallback.yml 886617,961767,
 | 65 | amount | j4-coder-amount-b5 | `qwen2.5-coder:1.5b` b5 | `column-locks/amount.md` (edb6c2c0612f) | 5 | 86/90 | 0/160 | 0 | 86 | 47.2 | 850 |
 | 66 | vendor | j4-coder-vendor | `qwen2.5-coder:1.5b` b1 route + keep `qwen2.5-coder:1.5b` `vendor-keep2.md` b20 | `column-locks/vendor.md` (4277e78576c1) | 5 | 82/90 | 0/160 | 0 | 82 | 66.9 | 1808 |
 | 67 | note | j4-coder-note-b1 | `qwen2.5-coder:1.5b` b1 | `column-locks/note.md` (e1073a774b36) | 5 | 25/39 | 5/211 | 0 | 20 | 46.2 | 337 |
+| 68 | date | r2a-date-b1 | `qwen2.5:3b` b1 | `column-locks/date.md` (0f1030360a62) | 5 | 107/111 | 0/139 | 0 | 107 | 156.6 | 514 |
+| 69 | date | r2a-date-b10 | `qwen2.5:3b` b10 | `column-locks/date.md` (0f1030360a62) | 5 | 109/111 | 0/139 | 0 | 109 | 120.2 | 1575 |
