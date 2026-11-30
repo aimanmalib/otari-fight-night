@@ -64,6 +64,26 @@ delta over every seed the final team ran, and the full table of seeds is printed
 - 2026-12-01: one run of the final `team.yml` on seed 12345 (`column-locks-v2-12345`). 12345 is the seed the kit's AGENTS.md
   names for the run before submitting; the seeds above were drawn for this entry and the headline card was picked by its own
   delta among them, so this run is recorded whatever it shows. It is not a tuning run and changes no file.
+- 2026-11-30: tuning is reopened once, for the `date` stage only: one candidate, `date` batch 10 -> 1, prompt unchanged
+  (`teams/column-locks-v4.yml`; run as `team.yml`, labels `column-locks-v4-<seed>`). Reason, from this entry's own cards: on the
+  five held-out seeds the team's `date` column was repaired 75.0, 77.3, 87.0, 100 and 92.3 % (588998, 257837, 988644, 39782,
+  547456), against 95.7 to 100 % on the tuning seeds, and the column lab ([LAB.md](LAB.md)) tried batch 20, 10 and 5 but never
+  batch 1. Because the old held-out seeds have now been looked at, they are no longer held out: the tuning set for this change
+  is ten seeds, the five tuning seeds plus the five old held-out seeds. New held-out seeds 148717, 946618, 261301, 156124, 244962
+  and rehearsal seed 202544 were drawn with `r = random.Random(20261201)` and `r.randrange(1, 1_000_000)` repeated, skipping every
+  `dataset.seed` already in [cards/](cards/) and 12345 and 483325. Order: the column lab on the five tuning seeds first (batch 1
+  must fix at least as many dates as batch 10 and break none), then seed 12345, the five old held-out seeds and the five tuning
+  seeds (decision point), then, only if accepted so far, the five stress seeds, the five new held-out seeds and a fresh-clone
+  rehearsal on 202544. The candidate is accepted only if all of these hold:
+  (i) the mean net repair over the ten tuning-set seeds is at least 97.29 % (the old file's first run on each of those ten seeds
+  averages 96.29 %: 97.12 % tuning, 95.46 % held-out) and the mean number of broken clean cells does not rise by more than 0.5
+  (old file: 0.1);
+  (ii) on the five new held-out seeds no duplicate or junk row is kept, no real row is dropped and no request fails;
+  (iii) in every run of the new file no request fails and every request stays within 3,300 tokens.
+  A duplicate kept on any other run is recorded and named under Limits but is not a reason to reject; such a run cannot be the
+  headline card. Cut-off: 2026-12-01 13:00 UTC. If any condition fails, or the runs are not finished by then, `team.yml` goes back
+  to the exact bytes of the old file (sha `b9e30f6c4bf1`) in a new commit, the candidate's cards stay here marked rejected with
+  the reason, and the headline card is the old file's highest-delta run.
 
 ## Runs
 
