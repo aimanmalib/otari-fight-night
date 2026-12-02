@@ -378,6 +378,20 @@ form the generator can leave in the column and say none of them is kept; the `-w
 before the answer, so the copy has a place to go. The rules for taking either are in [EXPERIMENTS.md](EXPERIMENTS.md) (Deviations,
 2026-12-02).
 
+Results on the 22 seeds (runs 94 to 97), against the `qwen2.5:3b` stages of the ninth round:
+
+| Route and prompts | Fixed | Broken | Rows unread | Requests | Seconds | `qwen2.5:3b` stage |
+|---|---|---|---|---|---|---|
+| category, `-list` (run 94) | 485 of 540 | 0 | 1 | 175 | 154.2 | 538 of 540, 0 broken (run 87) |
+| note, `-list` (run 95) | 129 of 160 | 1 | 0 | 178 | 158.2 | 139 of 160, 1 broken (run 88) |
+| category, `-was` (run 96) | 528 of 540 | 1 | 4 | 175 | 207.8 | 538, 0 |
+| note, `-was` (run 97) | 134 of 160 | 1 | 0 | 178 | 236.1 | 139, 1 |
+
+Naming every form changed nothing (485 and 129 against 486 and 130 with the first prompts). Asking for the old value first helped a
+lot (528 categories, 134 notes) but neither reaches the `qwen2.5:3b` stage, so neither route goes on and the step has no candidate.
+Its addition, `vendor-fix` on `qwen2.5-coder:1.5b`, was stopped before its first run finished: it could only matter if
+`qwen2.5:3b` left the team, which needed both routes to pass.
+
 ## Twelfth round (2026-12-02): the routes on `qwen2.5:3b`
 
 The two routes cut the category and note stages from 50 requests each per fight to about eight, but on `qwen2.5:1.5b` they lost
@@ -481,3 +495,7 @@ saves request seconds. The rules were written before the runs ([EXPERIMENTS.md](
 | 91 | note | t10-note-route | route `teams/lab-note-route.yml` (c6a774264542), stages on `qwen2.5:1.5b` b20 | `column-locks/note-<note>.md` | 22 | 130/160 | 1/940 | 0 | 129 | 226.7 | 1594 |
 | 92 | date | t10-date-steps-1.5b | `qwen2.5:1.5b` b1 | `lab/date-steps.md` (48d1753bf9bf) | 22 | 442/453 | 0/647 | 0 | 442 | 527.6 | 796 |
 | 93 | vendor | t10-vendor-steps-1.5b | `qwen2.5:1.5b` b1 route + keep `qwen2.5:1.5b` `vendor-keep.md` b1 | `lab/vendor-steps.md` (6ede8c5f9c72) | 22 | 361/370 | 0/730 | 1 | 361 | 418.8 | 609 |
+| 94 | category | t11-category-route-list | route `teams/lab-category-route-list.yml` (420ba1a06843), stages on `qwen2.5:1.5b` b20 | `lab/category-<category>-list.md` | 22 | 485/540 | 0/560 | 1 | 485 | 154.2 | 1202 |
+| 95 | note | t11-note-route-list | route `teams/lab-note-route-list.yml` (35cca52252c8), stages on `qwen2.5:1.5b` b20 | `lab/note-<note>-list.md` | 22 | 129/160 | 1/940 | 0 | 128 | 158.2 | 1606 |
+| 96 | category | t11-category-route-was | route `teams/lab-category-route-was.yml` (01f5838f608a), stages on `qwen2.5:1.5b` b20 | `lab/category-<category>-was.md` | 22 | 528/540 | 1/560 | 4 | 527 | 207.8 | 1345 |
+| 97 | note | t11-note-route-was | route `teams/lab-note-route-was.yml` (c40e9eaedf5c), stages on `qwen2.5:1.5b` b20 | `lab/note-<note>-was.md` | 22 | 134/160 | 1/940 | 0 | 133 | 236.1 | 1770 |

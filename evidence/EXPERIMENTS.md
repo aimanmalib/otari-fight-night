@@ -385,6 +385,12 @@ delta over every seed the final team ran, and the full table of seeds is printed
   and no failed request on any of the five seeds; (iv) every request within 3,300 tokens. Cut-off: 2026-12-02 22:30 UTC. If
   accepted: three runs on 12345 and a fresh-clone rehearsal, headline card by the same rule. Otherwise `team.yml` stays as it is. A
   screen recording made before the decision drops the candidate.
+- 2026-12-02: the fixed-answer step against its rule ([LAB.md](LAB.md), eleventh round, runs 94 to 97). Categories: the `-list`
+  prompts fixed 485 of 540, the `-was` prompts 528 with 1 broken (538 and none broken needed). Notes: `-list` 129 of 160, `-was` 134,
+  each with 1 broken (139 needed). Neither column passes, so the step has no candidate: `team.yml` stays at `34bffa95d455`, no
+  `column-locks-v10` file or fight exists, and the draws 31 to 36 set aside for it stay unrun. The addition (`vendor-fix` on
+  `qwen2.5-coder:1.5b`) was stopped before its first run finished, because with both routes failing `qwen2.5:3b` stays in the team
+  and that result could not change anything. The routes-on-`qwen2.5:3b` step above builds on `34bffa95d455`.
 
 ## Runs
 
