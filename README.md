@@ -44,6 +44,11 @@ The final `team.yml` (sha256 `afb649d56e1e`) beat the stock team in all 9 record
 kept no duplicate or junk row, dropped no real row and had no failed request, and it broke 6 clean cells where the stock team broke 149.
 Three of the 9 runs are on seed 12345, where the stock team is weak; on the five held-out seeds alone the mean delta is +46.1.
 
+Some dirty cells cannot be repaired by any team: the generator blanks a few notes, and a note does not follow from any other
+column. Counted with the kit's own generator ([evidence/CEILING.md](evidence/CEILING.md)), the 9 runs had 761 dirty cells, 7 of
+them blanked notes. The team fixed 749 of the other 754 (99.3 %) and broke 6 clean cells. The best net repair any team could
+reach on those nine files averages 99.0 %.
+
 That file is one number away from the file the entry was tuned and tested with: the `date` stage sends one row per request instead
 of ten. The earlier file has 27 runs on 22 seeds of its own (mean delta +43.8, lowest +23.6, highest +71.6, the same zeros). The
 change was accepted on five seeds neither file had seen, under a rule written down first: mean net repair 97.16 % against 94.50 %
@@ -123,6 +128,8 @@ repair moves from run to run. Details and troubleshooting are in [docs/KIT-READM
   each column before any full fight. The lab scripts in [evidence/lab/](evidence/lab/) use the referee's own row generator, parser
   and merge.
 - [evidence/ABLATION.md](evidence/ABLATION.md): the team with one stage removed at a time, on three tuning seeds.
+- [evidence/CEILING.md](evidence/CEILING.md): the dirty cells no team can repair (blanked notes), counted per run with the
+  kit's own generator by [evidence/ceiling.py](evidence/ceiling.py), and where the final team still loses cells.
 - Referee check: `fight.py check-card` printed PASS for the headline card, the second card and the rehearsal card in a fresh clone
   of the kit on a second machine, and for the headline and rehearsal cards in a fresh clone on my laptop, where the team sha
   computed from the copied `team.yml` and `prompts/` was `afb649d56e1e`, the sha on the cards.
@@ -151,8 +158,9 @@ repair moves from run to run. Details and troubleshooting are in [docs/KIT-READM
   [evidence/EXPERIMENTS.md](evidence/EXPERIMENTS.md), outside the runs above; it was made with the earlier file.
 - The date change has a mixed record, and both halves are kept. On 2026-11-30 it was rejected in the column lab on the tuning seeds
   (107 of 111 dates fixed against 109). On 2026-12-02 it was compared again on held-out seeds and accepted. With it the date column
-  was repaired 95.5 % to 100 % in the 9 runs; with the earlier file 75.0 % to 100 % over 27. The weakest column of the final file is
-  `note` (70.0 % to 100 %).
+  was repaired 95.5 % to 100 % in the 9 runs; with the earlier file 75.0 % to 100 % over 27. The lowest column rate of the final
+  file is `note` (70.0 % to 100 %), but every note it missed was one the generator had blanked; the cells the team does lose are
+  in `amount`, `vendor-keep` and one date ([evidence/CEILING.md](evidence/CEILING.md)).
 - The referee, the stock team, the data generator and the gateway config are the kit's files and are not modified here.
 
 ## Use of AI

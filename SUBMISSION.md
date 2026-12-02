@@ -149,6 +149,12 @@ Mean net repair 97.63 % (lowest 92.9 %) against a stock mean of 40.46 % (18.5 % 
 cells and the stock team 149. The second card, [evidence/cards/second.json](evidence/cards/second.json), is the best held-out run
 of this file.
 
+Not every dirty cell can be repaired: the generator blanks a few notes, and a note does not follow from any other column.
+[evidence/ceiling.py](evidence/ceiling.py) rebuilds each of these files with the kit's generator, checks its sha against the card
+and counts them: 7 of the 761 dirty cells in these 9 runs. The team fixed 749 of the other 754 (99.3 %); the best net repair any
+team could reach on these files averages 99.0 %. The per-run table, and the stages where the team still loses cells, are in
+[evidence/CEILING.md](evidence/CEILING.md).
+
 The file before the change (`b9e30f6c4bf1`, kept as `teams/column-locks.yml`, `date` at ten rows per request), 27 runs on 22 seeds:
 
 | Seed | Set | Net repair team / stock | Delta | Broken team / stock | Card |
