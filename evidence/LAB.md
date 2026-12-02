@@ -398,6 +398,10 @@ The two routes cut the category and note stages from 50 requests each per fight 
 cells. This round runs them unchanged with every stage on `qwen2.5:3b`, which the team loads anyway, so a pass costs no weights and
 saves request seconds. The rules were written before the runs ([EXPERIMENTS.md](EXPERIMENTS.md), Deviations, 2026-12-02).
 
+Results on the 22 seeds (runs 98 and 99): the category route fixed 441 of 540 with 10 rows unread (538 needed), the note route 116 of
+160 with 3 broken and 6 rows unread (139 needed). `qwen2.5:3b` at 20 rows per request kept more old values than `qwen2.5:1.5b` did,
+and lost rows besides. Neither route goes on; the step has no candidate.
+
 ## Thirteenth round (2026-12-02): the `-was` fixed answers, one row per request
 
 On `qwen2.5:3b` the routes did worse than on `qwen2.5:1.5b` (twelfth round), so the copying comes from putting many rows in one
@@ -505,3 +509,5 @@ were written before the runs ([EXPERIMENTS.md](EXPERIMENTS.md), Deviations, 2026
 | 95 | note | t11-note-route-list | route `teams/lab-note-route-list.yml` (35cca52252c8), stages on `qwen2.5:1.5b` b20 | `lab/note-<note>-list.md` | 22 | 129/160 | 1/940 | 0 | 128 | 158.2 | 1606 |
 | 96 | category | t11-category-route-was | route `teams/lab-category-route-was.yml` (01f5838f608a), stages on `qwen2.5:1.5b` b20 | `lab/category-<category>-was.md` | 22 | 528/540 | 1/560 | 4 | 527 | 207.8 | 1345 |
 | 97 | note | t11-note-route-was | route `teams/lab-note-route-was.yml` (c40e9eaedf5c), stages on `qwen2.5:1.5b` b20 | `lab/note-<note>-was.md` | 22 | 134/160 | 1/940 | 0 | 133 | 236.1 | 1770 |
+| 98 | category | t12-category-route-3b | route `teams/lab-category-route-3b.yml` (49a9c1c08b07), stages on `qwen2.5:3b` b20 | `column-locks/category-<category>.md` | 22 | 441/540 | 0/560 | 10 | 441 | 269.9 | 1144 |
+| 99 | note | t12-note-route-3b | route `teams/lab-note-route-3b.yml` (584b31446304), stages on `qwen2.5:3b` b20 | `column-locks/note-<note>.md` | 22 | 116/160 | 3/940 | 6 | 113 | 245.5 | 1610 |

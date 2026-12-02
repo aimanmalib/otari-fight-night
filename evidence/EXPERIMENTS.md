@@ -411,6 +411,10 @@ delta over every seed the final team ran, and the full table of seeds is printed
   real row dropped and no failed request on any of the five seeds; (iv) every request within 3,300 tokens. Cut-off: 2026-12-02 22:30
   UTC. If accepted: three runs on 12345 and a fresh-clone rehearsal, headline card by the same rule. Otherwise `team.yml` stays as it
   is. A screen recording made before the decision drops the candidate.
+- 2026-12-02: the routes-on-`qwen2.5:3b` step against its rule ([LAB.md](LAB.md), twelfth round, runs 98 and 99): the category
+  route fixed 441 of 540 with 10 rows unread (538 needed), the note route 116 of 160 with 3 broken and 6 unread (139 needed). Neither
+  passes, so the step has no candidate: `team.yml` stays at `34bffa95d455`, no `column-locks-v11` file or fight exists, and the draws
+  37 to 42 set aside for it stay unrun. The one-row-per-request step above builds on `34bffa95d455`.
 
 ## Runs
 
