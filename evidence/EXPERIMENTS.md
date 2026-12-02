@@ -444,6 +444,9 @@ delta over every seed the final team ran, and the full table of seeds is printed
   and no failed request on any of the five seeds; (iv) every request within 3,300 tokens. Cut-off: 2026-12-02 22:30 UTC. If accepted:
   three runs on 12345 and a fresh-clone rehearsal, headline card by the same rule. Otherwise `team.yml` stays as it is. A screen
   recording made before the decision drops the candidate. The robustness runs registered above run on the file this step leaves.
+- 2026-12-02: addition to the one-model step, written before any of its lab results was read. Its comparison half (the final file
+  on draws 49 to 53) starts as soon as its lab finishes, whatever the lab shows, so the GPU does not wait for a decision; if the lab
+  leaves no candidate, those five runs are five more held-out runs of the final file, like the robustness runs above.
 
 ## Runs
 
