@@ -194,6 +194,29 @@ delta over every seed the final team ran, and the full table of seeds is printed
   is helped by it). [cards/second.json](cards/second.json) is a copy of `column-locks-v5-12276` (+58.9, the highest delta of the
   new file on a new held-out seed). [cards/rehearsal.json](cards/rehearsal.json) is the 919241 run. The previous headline, second
   and rehearsal cards are still here as `column-locks-v4-12345-r3`, `column-locks-v4-156124` and `rehearsal-202544`.
+- 2026-12-02: Dates and the duplicate sweeps, on the cells the final file still loses. Written before any lab result of this step
+  was read. The nine runs of the final file (`45997c765a7b`) lost three day-first dates written day-month-year (the date prompt
+  already says how to read them, so the model does not always follow it), and its fresh-clone rehearsal kept one duplicate row
+  because both sweeps left the same id unread (17 and 11 unread rows). Two changes, each measured alone in the lab before any
+  fight, on the 22 seeds already looked at ([LAB.md](LAB.md), eighth round): (a) the `date` stage gets either a format guard (every
+  answer starts with 2026- and is ten characters long; `prompts/lab/date-guard.md`) or the same guard with one day-first example
+  (`prompts/lab/date-guard-example.md`), chosen by most dates fixed, then fewest broken, then the one without an example value;
+  neither is taken if it fixes fewer dates than the current prompt or breaks more. (b) Both sweeps get
+  `prompts/column-locks/sweep-every-row.md`, the prompt that left the fewest rows unread in the third round (13 of 574 and 0 of
+  501, against 90 and 39) and was not kept on 2026-11-28 because the tuning rule then counted only mean net repair (+0.35 points
+  over ten runs); it is taken if it leaves fewer rows unread than the current sweep prompt and keeps no more duplicates. The
+  candidate is `teams/column-locks-v6.yml` (run as `team.yml`, labels `column-locks-v6-<seed>`) with whichever of (a) and (b)
+  passed; if neither passed there is no candidate. New held-out seeds 139109, 946521, 530926, 248155, 573080 and rehearsal seed
+  247739 are draws 7 to 12 of the same `random.Random(20261202)` generator; none had been run. Paired comparison, one run per
+  file per seed, the current file first (`column-locks-v5-<seed>`). The candidate is accepted only if all of these hold:
+  (i) its mean net repair over the five seeds is not lower than the current file's, and the cells it loses are not more;
+  (ii) if (b) is part of it, its sweeps leave fewer rows unread over the five seeds than the current file's;
+  (iii) it keeps no duplicate or junk row, drops no real row and has no failed request on any of the five seeds;
+  (iv) every request stays within 3,300 tokens;
+  (v) its mean team seconds are at most 15 % above the current file's.
+  Cut-off: 2026-12-02 14:30 UTC. If accepted: three runs on seed 12345 and a fresh-clone rehearsal on 247739, and the headline
+  card by the same rule as before. Otherwise `team.yml` stays at the bytes of the current file (`45997c765a7b`). A screen
+  recording of the current file made before the decision drops the candidate.
 
 ## Runs
 
