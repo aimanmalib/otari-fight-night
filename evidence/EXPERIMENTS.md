@@ -252,6 +252,18 @@ delta over every seed the final team ran, and the full table of seeds is printed
   Cut-off: 2026-12-02 18:00 UTC. If accepted: three runs on seed 12345 and a fresh-clone rehearsal, headline card by the same rule
   as before. Otherwise `team.yml` stays at the bytes of the current file (`34bffa95d455`). A screen recording of the current file
   made before the decision drops the candidate.
+- 2026-12-02: cards of the date guard and every-row sweep file after acceptance. Three runs on seed 12345 (`column-locks-v6-12345`,
+  `-r2`, `-r3`): team net repair 100.0 % in all three, stock 21.0, 19.8 and 18.5 %, deltas +79.0, +80.2 and +81.5; no broken clean
+  cell, duplicate, junk row, dropped real row or failed request, and both sweeps read every row in all three; largest request 1,349
+  tokens. Rehearsal: a fresh clone of the kit's `main` (`5b04833`) with only `team.yml` and `prompts/` copied in and the kit's own
+  `.env`; team sha computed there `34bffa95d455`; one fight on seed 247739 (draw 12 of `random.Random(20261202)`, never run before):
+  97.8 % against 44.9 %, delta +52.9, no broken clean cell, duplicate, junk row, dropped real row or failed request (the sweeps left
+  5 and 0 rows unread, against 17 and 11 in the previous file's rehearsal); `fight.py check-card` printed PASS in the same clone.
+  Cards under the rule above: [cards/final.json](cards/final.json) and the root `fight-card.json` are copies of
+  `column-locks-v6-12345-r3` (+81.5, the highest delta of the new file's runs; its stock run of 18.5 % is again the lowest of the GPU
+  runs). [cards/second.json](cards/second.json) is a copy of `column-locks-v6-530926` (+55.2, the best new held-out run of this
+  file). [cards/rehearsal.json](cards/rehearsal.json) is the 247739 run. The previous headline, second and rehearsal cards stay as
+  `column-locks-v5-12345-r3`, `column-locks-v5-12276` and `rehearsal-919241`.
 
 ## Runs
 
@@ -382,6 +394,10 @@ delta over every seed the final team ran, and the full table of seeds is printed
 | 2026-12-02 11:42 | column-locks-v6-530926 | `team.yml` (`34bffa95d455`) | 530926 | 50 | 97.9 % / 42.7 % | +55.2 | 1 / 19 | 0 / 0 | 0 | 0 | 167.1 / 79.6 | 2.92 |
 | 2026-12-02 11:47 | column-locks-v6-248155 | `team.yml` (`34bffa95d455`) | 248155 | 50 | 97.8 % / 59.3 % | +38.5 | 0 / 3 | 0 / 0 | 0 | 0 | 174.2 / 76.0 | 2.92 |
 | 2026-12-02 11:51 | column-locks-v6-573080 | `team.yml` (`34bffa95d455`) | 573080 | 50 | 98.8 % / 63.7 % | +35.1 | 0 / 2 | 0 / 0 | 0 | 0 | 162.9 / 96.6 | 2.92 |
+| 2026-12-02 11:56 | column-locks-v6-12345 | `team.yml` (`34bffa95d455`) | 12345 | 50 | 100.0 % / 21.0 % | +79.0 | 0 / 24 | 0 / 0 | 0 | 0 | 174.0 / 73.3 | 2.92 |
+| 2026-12-02 12:00 | column-locks-v6-12345-r2 | `team.yml` (`34bffa95d455`) | 12345 | 50 | 100.0 % / 19.8 % | +80.2 | 0 / 23 | 0 / 0 | 0 | 0 | 169.9 / 72.2 | 2.92 |
+| 2026-12-02 12:04 | column-locks-v6-12345-r3 | `team.yml` (`34bffa95d455`) | 12345 | 50 | 100.0 % / 18.5 % | +81.5 | 0 / 23 | 0 / 0 | 0 | 0 | 168.3 / 73.2 | 2.92 |
+| 2026-12-02 12:10 | rehearsal-247739 | `team.yml` (`34bffa95d455`) | 247739 | 50 | 97.8 % / 44.9 % | +52.9 | 0 / 7 | 0 / 0 | 0 | 0 | 170.2 / 90.9 | 2.92 |
 
 Notes on the runs:
 
