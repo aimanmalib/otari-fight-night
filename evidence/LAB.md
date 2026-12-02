@@ -239,6 +239,22 @@ Batch 1 fixed two dates fewer than batch 10, so the candidate stops here and nev
 two dates by writing a wrong month or day (`23/4/2026` became `2026-03-04`). Runs 32 and 36 already showed that a smaller batch
 does not move this column in one direction.
 
+## Sixth round (2026-12-02): `date` at batch 1 on the old held-out seeds
+
+The fifth round compared the two batch sizes on the tuning seeds, where batch 10 already repaired 95.7 to 100 % of dates. The
+weak `date` results were on the held-out seeds, so the same comparison was pre-registered again there
+([EXPERIMENTS.md](EXPERIMENTS.md), Deviations, 2026-12-02): batch 1 must fix at least as many dates as batch 10 and break none.
+Both were run back to back on the five old held-out seeds (588998, 257837, 988644, 39782, 547456; runs 70 and 71):
+
+| Configuration | Fixed | Broken | Net | Seconds | Requests | Max tokens |
+|---|---|---|---|---|---|---|
+| `qwen2.5:3b` b10 | 91/93 | 0/157 | 91 | 121.5 | 25 | 1410 |
+| `qwen2.5:3b` b1 | 91/93 | 0/157 | 91 | 143.2 | 250 | 516 |
+
+Batch 1 fixed as many dates as batch 10 and broke none, so the candidate passes the lab step and goes to the paired fights. The
+lab does not show the gap the fights showed on these seeds: here batch 10 also fixed 91 of 93. The lab sends each row once, after
+junk and duplicate removal, in file order; a fight's `date` stage sees the rows the earlier stages left.
+
 ## Every run
 
 | Run | Column | Label | Configuration | Prompt (sha) | Seeds | Fixed | Broken | Lost | Net | Seconds | Max tokens |
@@ -312,3 +328,5 @@ does not move this column in one direction.
 | 67 | note | j4-coder-note-b1 | `qwen2.5-coder:1.5b` b1 | `column-locks/note.md` (e1073a774b36) | 5 | 25/39 | 5/211 | 0 | 20 | 46.2 | 337 |
 | 68 | date | r2a-date-b1 | `qwen2.5:3b` b1 | `column-locks/date.md` (0f1030360a62) | 5 | 107/111 | 0/139 | 0 | 107 | 156.6 | 514 |
 | 69 | date | r2a-date-b10 | `qwen2.5:3b` b10 | `column-locks/date.md` (0f1030360a62) | 5 | 109/111 | 0/139 | 0 | 109 | 120.2 | 1575 |
+| 70 | date | t2-date-b10 | `qwen2.5:3b` b10 | `column-locks/date.md` (0f1030360a62) | 5 | 91/93 | 0/157 | 0 | 91 | 121.5 | 1410 |
+| 71 | date | t2-date-b1 | `qwen2.5:3b` b1 | `column-locks/date.md` (0f1030360a62) | 5 | 91/93 | 0/157 | 0 | 91 | 143.2 | 516 |
