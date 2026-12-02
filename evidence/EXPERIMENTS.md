@@ -480,6 +480,11 @@ delta over every seed the final team ran, and the full table of seeds is printed
   report their team on seeds 12345, 20261120, 20261128, 4242 and 777, so that numbers can be read side by side. The final file, as it
   stands after the step above, runs once on each of 20261120, 20261128, 4242 and 777 (12345 is already in the runs). They decide
   nothing and are reported whatever they show.
+- 2026-12-02: the robustness runs so far. The ten held-out runs on draws 43 to 47 and 49 to 53 and the five stress seeds are in the
+  Runs table (24 GPU runs of the final file in all). The CPU-only run did not take place at 16:11 UTC: the fight started four seconds
+  after Ollama was restarted on the CPU, the kit found Ollama not answering, and no request was sent; Ollama went back to the GPU
+  at once. It is rerun after the one-model second try, with the script waiting until Ollama answers and the models are loaded on the
+  CPU, on whichever file is final then.
 
 ## Runs
 
