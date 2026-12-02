@@ -485,6 +485,26 @@ delta over every seed the final team ran, and the full table of seeds is printed
   after Ollama was restarted on the CPU, the kit found Ollama not answering, and no request was sent; Ollama went back to the GPU
   at once. It is rerun after the one-model second try, with the script waiting until Ollama answers and the models are loaded on the
   CPU, on whichever file is final then.
+- 2026-12-02: the one-model second try against its rule (fifteenth round). One sweep on `qwen2.5:3b` at one row per request left
+  no row unread (0 of 1,259), kept no duplicate and lost no real id; `vendor-fix` on every row on `qwen2.5:3b` fixed 368 of 370 dirty
+  vendors with 1 clean vendor broken and 1 row unread (369 and none broken needed). The vendor part fails, so there is no candidate
+  and the draws 55 to 60 stay unrun; the robustness runs on the seeds other entrants used started at once, on `34bffa95d455`.
+- 2026-12-02: the one-model team as a whole, written before any fight of this step ran. The last two steps measured the four
+  `qwen2.5:1.5b` jobs on `qwen2.5:3b` one at a time against cell-by-cell gates and missed by one or two vendors out of 370 (368
+  against 369 with the vendor route; 368 with one broken without it), while `amount` gained one (283 against 282) and one sweep at one
+  row per request left no row unread (0 against 25 for the two sweeps on `qwen2.5:1.5b`). Summed, the lab puts a one-model team within
+  a cell or two of the final file in 1,100 rows, so this step tests it whole, in fights, with no lab gate. The candidate is the final
+  file with one sweep on `qwen2.5:3b` at one row per request in place of the two sweeps, and `amount` and `vendor-keep` on
+  `qwen2.5:3b`; every other stage unchanged, the vendor route kept (`teams/column-locks-v15.yml`, labels `column-locks-v15-<seed>`),
+  so the team loads `qwen2.5:3b` only (1.93 GB). New held-out seeds: draws 61 to 65 of `random.Random(20261202)` (230155, 995201,
+  82511, 104166, 897269), skipping any seed already run, and the rehearsal seed draw 66 (750898). Paired comparison, one run per
+  file per seed, the current file first. Accepted only if all hold: (i) mean net repair over the five seeds not lower than the
+  current file's, and cells lost not more; (ii) lighter or faster: fewer GB of model weights, or the same weights and mean team
+  seconds at least 10 % lower; (iii) no duplicate or junk row kept, no real row dropped and no failed request on any of the five
+  seeds; (iv) every request within 3,300 tokens; and, if accepted, its run with Ollama on the CPU only (seed 886617) must have no
+  failed request, or `team.yml` goes back to `34bffa95d455`. Cut-off: 2026-12-02 22:30 UTC. If accepted: three runs on 12345 and a
+  fresh-clone rehearsal, headline card by the same rule. Otherwise `team.yml` stays as it is. A screen recording made before the
+  decision drops the candidate.
 
 ## Runs
 

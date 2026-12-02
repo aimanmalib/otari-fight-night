@@ -1,0 +1,101 @@
+# Column locks v15: one model. column-locks-v6 with one sweep on qwen2.5:3b at one row per request in place of the two
+# sweeps, and amount and vendor-keep on qwen2.5:3b; every other stage unchanged (EXPERIMENTS.md, Deviations, 2026-12-02).
+name: column-locks-v15
+stages:
+  - name: junk-split            # code: only rows with an empty id reach `junk`
+    type: route
+    by: id
+    to:
+      "": junk
+  - name: junk
+    type: map
+    model: qwen2.5:3b
+    batch: 1
+    prompt: ../prompts/column-locks/junk.md
+  - name: junk-split-again      # insurance: anything still without an id gets a second pass
+    type: route
+    by: id
+    to:
+      "": junk-again
+  - name: junk-again
+    type: map
+    model: qwen2.5:3b
+    batch: 1
+    prompt: ../prompts/column-locks/junk.md
+  - name: sweep                 # every row marked drop, one row per request; the referee keeps one copy per id
+    type: map
+    model: qwen2.5:3b
+    batch: 1
+    prompt: ../prompts/column-locks/sweep-every-row.md
+  - name: amount
+    type: vote
+    models: [qwen2.5:3b]
+    column: amount
+    batch: 1
+    prompt: ../prompts/column-locks/amount.md
+  - name: vendor-split          # code: a vendor that is already one of the 31 names (spaces trimmed) only gets its spaces cut
+    type: route
+    by: vendor
+    to:
+      "Whole Harvest Market": vendor-keep
+      "Corner Grocer": vendor-keep
+      "Fresh Fields": vendor-keep
+      "Daily Pantry": vendor-keep
+      "Blue Fork Bistro": vendor-keep
+      "Taco Lane": vendor-keep
+      "Noodle House": vendor-keep
+      "Sunrise Diner": vendor-keep
+      "Metro Transit": vendor-keep
+      "City Cab Co": vendor-keep
+      "Rapid Rail": vendor-keep
+      "Blue Line Scooters": vendor-keep
+      "Northside Power": vendor-keep
+      "Clearwater Utility": vendor-keep
+      "Fiber Net": vendor-keep
+      "Metro Gas": vendor-keep
+      "Maple Court Apartments": vendor-keep
+      "Riverside Lofts": vendor-keep
+      "Oak Street Property": vendor-keep
+      "Starlight Cinema": vendor-keep
+      "Vinyl Vault": vendor-keep
+      "Game Den": vendor-keep
+      "Riverside Theater": vendor-keep
+      "Greenleaf Pharmacy": vendor-keep
+      "Summit Dental": vendor-keep
+      "Wellness Clinic": vendor-keep
+      "Clear Vision Optics": vendor-keep
+      "Paper Trail Supply": vendor-keep
+      "Desk Depot": vendor-keep
+      "Print Hub": vendor-keep
+      "Cable Depot": vendor-keep
+      "*": vendor-fix
+  - name: vendor-keep
+    type: vote
+    models: [qwen2.5:3b]
+    column: vendor
+    batch: 1
+    prompt: ../prompts/column-locks/vendor-keep.md
+  - name: vendor-fix            # one row per request: with more, the model copies a neighbour's vendor
+    type: vote
+    models: [qwen2.5:3b]
+    column: vendor
+    batch: 1
+    prompt: ../prompts/column-locks/vendor.md
+  - name: category              # one row per request, same reason
+    type: vote
+    models: [qwen2.5:3b]
+    column: category
+    batch: 1
+    prompt: ../prompts/column-locks/category.md
+  - name: date
+    type: vote
+    models: [qwen2.5:3b]
+    column: date
+    batch: 1
+    prompt: ../prompts/column-locks/date-guard.md
+  - name: note
+    type: vote
+    models: [qwen2.5:3b]
+    column: note
+    batch: 1
+    prompt: ../prompts/column-locks/note.md
