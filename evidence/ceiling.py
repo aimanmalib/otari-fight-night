@@ -32,7 +32,11 @@ SCORED = ["date", "vendor", "amount", "category", "note"]
 CARDS = ROOT / "evidence" / "cards"
 FINAL_RUNS = [
     "column-locks-v6-12345", "column-locks-v6-12345-r2", "column-locks-v6-12345-r3", "column-locks-v6-139109",
-    "column-locks-v6-946521", "column-locks-v6-530926", "column-locks-v6-248155", "column-locks-v6-573080", "rehearsal-247739",
+    "column-locks-v6-946521", "column-locks-v6-530926", "column-locks-v6-248155", "column-locks-v6-573080",
+    "column-locks-v6-705397", "column-locks-v6-673575", "column-locks-v6-597492", "column-locks-v6-888083",
+    "column-locks-v6-141893", "column-locks-v6-496649", "column-locks-v6-182484", "column-locks-v6-365634",
+    "column-locks-v6-210128", "column-locks-v6-292320", "column-locks-v6-16771", "column-locks-v6-1491", "column-locks-v6-4419",
+    "column-locks-v6-8063", "column-locks-v6-18698", "rehearsal-247739",
 ]
 
 

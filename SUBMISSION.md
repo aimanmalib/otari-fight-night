@@ -9,10 +9,10 @@ with its prompts in [prompts/column-locks/](prompts/column-locks/). Every number
 Seed 12345 is the seed the kit's AGENTS.md uses for the run before submitting. The stock team keeps three junk rows on that file,
 so every team's delta is large there. Read the mean and the lowest next to it.
 
-+81.5 is the highest delta of the 9 recorded 50-row runs of the final `team.yml` on 7 seeds, all with Ollama on the laptop GPU.
-Over all 9 the mean delta is **+55.3** and the lowest is **+34.0** (seed 946521, where the stock team itself reached 64.0 %). Three
-of the 9 runs are on seed 12345 (+79.0, +80.2, +81.5), which lifts that mean; on the five held-out seeds alone the mean delta is +40.8.
-The team dropped no real row, kept no duplicate or junk row and had no failed request in any of the 9. The card was picked by the rule written down before the first run of this file: its run with the highest
++81.5 is the highest delta of the 24 recorded 50-row runs of the final `team.yml` on 22 seeds, all with Ollama on the laptop GPU.
+Over all 24 the mean delta is **+49.8** and the lowest is **+25.5** (seed 4419, where the stock team itself reached 71.7 %). Three
+of the 24 runs are on seed 12345 (+79.0, +80.2, +81.5), which lifts that mean; on the fifteen held-out seeds alone the mean delta is +44.7.
+The team dropped no real row, kept no duplicate or junk row and had no failed request in any of them. Ten of the held-out seeds were drawn after the file was final, and on every one of them the team fixed every cell that could be fixed (909 of 909) and broke none. The card was picked by the rule written down before the first run of this file: its run with the highest
 delta ([evidence/EXPERIMENTS.md](evidence/EXPERIMENTS.md), Deviations, 2026-12-02).
 
 Card files: [fight-card.json](fight-card.json) and [fight-card.md](fight-card.md) at the repo root, as the organizers asked on Discord. The same run is kept as [evidence/cards/final.json](evidence/cards/final.json) with its [request log](evidence/cards/final.log.jsonl) and [terminal output](evidence/cards/column-locks-v6-12345-r3.terminal.txt). Check it with `make check-card CARD=fight-card.json`.
@@ -118,7 +118,7 @@ These shares measure cost, not quality: to see whether a stage earns its place, 
 
 The large delta comes from the stock team as much as from mine: on this file the stock team kept 3 junk rows and broke
 23 clean cells, and scored 18.5 %. Over the ten 50-row runs of seed 12345 recorded here (three with this file, three with each of the two files before it, one with the first tuned file) the stock team scored 18.5 % to 22.2 %; on seed 886617 it scored 51.7 % to 64.4 % over 21 runs. Read every delta against that spread. My team repaired all
-81 dirty cells of this file in each of the three runs of the final file.
+81 dirty cells of this file in each of the three runs of the final file on it.
 
 ### Every seed the final team ran
 
@@ -128,7 +128,7 @@ All 50 rows, preset `medium`, the same laptop, Ollama on the GPU. Broken = clean
 are in the Runs table of [evidence/EXPERIMENTS.md](evidence/EXPERIMENTS.md), with the card and request log of each run in
 [evidence/cards/](evidence/cards/).
 
-The final `team.yml` (`34bffa95d455`), 9 runs on 7 seeds:
+The final `team.yml` (`34bffa95d455`), 24 runs on 22 seeds:
 
 | Seed | Set | Net repair team / stock | Delta | Broken team / stock | Card |
 |---|---|---|---|---|---|
@@ -137,19 +137,34 @@ The final `team.yml` (`34bffa95d455`), 9 runs on 7 seeds:
 | 12345 | the kit's seed, third run | 100.0 % / 18.5 % | **+81.5** | 0 / 23 | `final` (copy of `column-locks-v6-12345-r3`) |
 | 139109 | held-out | 98.7 % / 57.7 % | +41.0 | 0 / 8 | `column-locks-v6-139109` |
 | 946521 | held-out | 98.0 % / 64.0 % | +34.0 | 0 / 3 | `column-locks-v6-946521` |
-| 530926 | held-out | 97.9 % / 42.7 % | +55.2 | 1 / 19 | `second` (copy of `column-locks-v6-530926`) |
+| 530926 | held-out | 97.9 % / 42.7 % | +55.2 | 1 / 19 | `column-locks-v6-530926` |
 | 248155 | held-out | 97.8 % / 59.3 % | +38.5 | 0 / 3 | `column-locks-v6-248155` |
 | 573080 | held-out | 98.8 % / 63.7 % | +35.1 | 0 / 2 | `column-locks-v6-573080` |
+| 705397 | held-out | 99.0 % / 50.0 % | +49.0 | 0 / 1 | `column-locks-v6-705397` |
+| 673575 | held-out | 97.6 % / 43.5 % | +54.1 | 0 / 12 | `column-locks-v6-673575` |
+| 597492 | held-out | 100.0 % / 51.0 % | +49.0 | 0 / 5 | `column-locks-v6-597492` |
+| 888083 | held-out | 98.9 % / 40.9 % | +58.0 | 0 / 13 | `column-locks-v6-888083` |
+| 141893 | held-out | 98.9 % / 37.2 % | +61.7 | 0 / 8 | `second` (copy of `column-locks-v6-141893`) |
+| 496649 | held-out | 98.0 % / 57.4 % | +40.6 | 0 / 4 | `column-locks-v6-496649` |
+| 182484 | held-out | 96.6 % / 50.6 % | +46.0 | 0 / 0 | `column-locks-v6-182484` |
+| 365634 | held-out | 97.8 % / 59.3 % | +38.5 | 0 / 3 | `column-locks-v6-365634` |
+| 210128 | held-out | 100.0 % / 69.0 % | +31.0 | 0 / 1 | `column-locks-v6-210128` |
+| 292320 | held-out | 96.8 % / 58.1 % | +38.7 | 0 / 5 | `column-locks-v6-292320` |
+| 16771 | stress seed | 98.9 % / 40.4 % | +58.5 | 0 / 21 | `column-locks-v6-16771` |
+| 1491 | stress seed | 98.9 % / 55.9 % | +43.0 | 0 / 1 | `column-locks-v6-1491` |
+| 4419 | stress seed | 97.2 % / 71.7 % | +25.5 | 0 / 2 | `column-locks-v6-4419` |
+| 8063 | stress seed | 98.3 % / 37.2 % | +61.1 | 0 / 17 | `column-locks-v6-8063` |
+| 18698 | stress seed | 94.4 % / 51.1 % | +43.3 | 1 / 11 | `column-locks-v6-18698` |
 | 247739 | new seed, fresh clone of the kit | 97.8 % / 44.9 % | +52.9 | 0 / 7 | `rehearsal` (copy of `rehearsal-247739`) |
 
-Mean net repair 98.78 % (lowest 97.8 %) against a stock mean of 43.51 % (18.5 % to 64.0 %). Across the 9 runs the team broke
-1 clean cell and the stock team 112. The second card, [evidence/cards/second.json](evidence/cards/second.json), is the best held-out run
+Mean net repair 98.35 % (lowest 94.4 %) against a stock mean of 48.54 % (18.5 % to 71.7 %). Across the 24 runs the team broke
+2 clean cells and the stock team 216. The second card, [evidence/cards/second.json](evidence/cards/second.json), is the best held-out run
 of this file.
 
 Not every dirty cell can be repaired: the generator blanks a few notes, and a note does not follow from any other column.
 [evidence/ceiling.py](evidence/ceiling.py) rebuilds each of these files with the kit's generator, checks its sha against the card
-and counts them: 7 of the 777 dirty cells in these 9 runs. The team fixed 768 of the other 770 (99.7 %) and broke
-1 clean cell; the best net repair any team could reach on these files averages 99.1 %. The per-run table, and the
+and counts them: 32 of the 2200 dirty cells in these 24 runs. The team fixed 2165 of the other 2168 (99.9 %) and broke
+2 clean cells; the best net repair any team could reach on these files averages 98.6 %. The per-run table, and the
 cells the team still loses, are in [evidence/CEILING.md](evidence/CEILING.md).
 
 The previous file (`45997c765a7b`, kept as `teams/column-locks-v5.yml`: the date prompt without the guard and the first sweep prompt), 14 runs on 12 seeds:
@@ -183,8 +198,8 @@ The earlier files, one row each (every run is in the Runs table of [evidence/EXP
 
 ## 2. Team
 
-I split the job by column because a 3B model that rewrites whole rows also breaks cells nobody asked it to touch. In the 64 runs
-of the four files the stock team broke 715 clean cells and my team broke 22. Each column has its own single-voter `vote` stage, and the referee takes only
+I split the job by column because a 3B model that rewrites whole rows also breaks cells nobody asked it to touch. In the 79 runs
+of the four files the stock team broke 819 clean cells and my team broke 23. Each column has its own single-voter `vote` stage, and the referee takes only
 that column from the reply. Junk and duplicates are decided by code: a `route` on `id` finds the rows with no id, and two sweep
 stages mark every row `drop`, so the referee keeps one copy of each id. The stage that made the difference is `category`. Without it
 net repair fell from 97.03 % to 68.80 % on three seeds ([evidence/ABLATION.md](evidence/ABLATION.md)).
@@ -195,10 +210,10 @@ Junk and duplicates go first, and code does the deciding. A `route` on `id` send
 stages, with batches of 15 and 12, mark every row `drop`, and the referee keeps exactly one copy of each id. That is why one card row
 looks alarming: "Real rows a model tried to delete (refused)" is higher for this team than for the stock team (95 against 42 on the headline card), on
 purpose. The referee refuses every delete after the first copy, so the duplicate copies go and every real row stays. The rows to read
-are "Duplicates kept" and "Real rows dropped": 0 real rows dropped in all 64 GPU runs of the four files. Duplicate rows were kept
+are "Duplicates kept" and "Real rows dropped": 0 real rows dropped in all 79 GPU runs of the four files. Duplicate rows were kept
 in two runs of the previous file (one in its rehearsal, two on seed 139109), when both sweeps left the same ids unread; that is why
 the final file's sweeps ask for one object for every row, which cut the unread rows from 39 to 10 in the paired runs, and the
-final file kept none in its 9 runs. One extra run with Ollama on the
+final file kept none in its 24 runs. One extra run with Ollama on the
 CPU only kept one duplicate, because the first sweep could not read 24 of its 60 rows (`cpu-only-886617` in
 [evidence/EXPERIMENTS.md](evidence/EXPERIMENTS.md)).
 
@@ -220,6 +235,32 @@ and the second junk pass changed nothing on those seeds, but removing them gains
 the tuning rule written before the first fight does not accept, and two sweeps are the duplicate guard. Two ablation runs that kept
 both sweeps still kept one duplicate when the sweep replies could not be read; a third prompt that made them more readable was
 measured and rejected under the same rule (+0.35 points over ten runs).
+
+### Pound for pound: what I tried, and why the team loads two models
+
+The team loads `qwen2.5:3b` and `qwen2.5:1.5b` (2.92 GB) and spends about twice the stock team's request seconds, because six
+column stages send one row per request. On the night before submitting I tried to make it lighter or faster in seven steps, each
+with its rule written down before its lab runs, all on the same 22 seeds ([evidence/LAB.md](evidence/LAB.md), ninth to fourteenth
+rounds, runs 82 to 102; [evidence/EXPERIMENTS.md](evidence/EXPERIMENTS.md), Deviations, 2026-12-02). A change could go in only if
+it fixed at least as many cells as the stage it replaced and broke no more.
+
+| Step | What it tried | Best result | The final file |
+|---|---|---|---|
+| Smaller model | every `qwen2.5:3b` stage on `qwen2.5:1.5b`, same prompts | dates 318 of 453, categories 505 of 540, notes 117 of 160, vendors 352 of 370 | 453, 538, 139, 369 |
+| Prompts for the small model | its misses were the shape of the answer, not the reading (`20260606`, `01/08/2026` read day first, `SUMMIT DENTAL` kept) | dates 442, vendors 361 | 453, 369 |
+| Category route | a `route` on the vendor to eight stages whose prompt states the category, 20 rows per request (8 requests a fight instead of 50) | 486 | 538 |
+| Note route | the same for notes: each value the generator can leave goes to the stage that writes its one right note | 130 | 139 |
+| Fixed answers, harder to copy | every synonym named; the old value asked for first under "was" | 528 categories, 134 notes | 538, 139 |
+| Routes on `qwen2.5:3b` | the same routes at 20 rows per request on the bigger model | 441 categories, 116 notes | 538, 139 |
+| One row per request | the "was" prompts on `qwen2.5:1.5b`, one row at a time | 490 categories, 132 notes | 538, 139 |
+| One model | the four `qwen2.5:1.5b` stages on `qwen2.5:3b` (1.93 GB, the stock team's weights) | `vendor-keep` 368; the sweeps left 97 rows unread | 369; 25 unread |
+
+`qwen2.5-coder:1.5b` fixed every date (453 of 453), but it could only replace `qwen2.5:3b` if every other stage could, and none
+could. The routes lost cells the same way on both models: given a row whose category or note already looked like a fair answer
+(`supermarket` for a grocery, `leisure` for a cinema), the model kept it instead of writing the answer its prompt stated. The
+one-model team is the one that would score best per GB, and the sweeps are why it is not the submitted team: on `qwen2.5:3b` they
+left almost four times as many rows unread, and an unread row is how a duplicate copy slips through. So `qwen2.5:1.5b` stays for the
+sweeps, `amount` and `vendor-keep`, and `qwen2.5:3b` for the columns no smaller model could match.
 
 ## 3. Feedback (the friction log)
 

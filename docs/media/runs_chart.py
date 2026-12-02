@@ -9,9 +9,12 @@ import sys
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 SHA = sys.argv[1] if len(sys.argv) > 1 else "34bffa95d455"
-SETS = {  # from the Deviations of 2026-12-02 in EXPERIMENTS.md (seeds of the final file's runs: date guard and every-row sweeps)
+SETS = {  # from the Deviations of 2026-12-02 in EXPERIMENTS.md (seeds of the final file's runs)
     "kit's seed": {"12345"},
-    "held-out": {"139109", "946521", "530926", "248155", "573080"},
+    # the five seeds of its own comparison, then ten drawn after it was final (draws 43 to 47 and 49 to 53)
+    "held-out": {"139109", "946521", "530926", "248155", "573080", "705397", "673575", "597492", "888083", "141893",
+                 "496649", "182484", "365634", "210128", "292320"},
+    "stress": {"16771", "1491", "4419", "8063", "18698"},  # worst cases of the generator (Pre-registration table)
     "fresh kit clone": {"247739"},
 }
 # GPU runs only: the CPU-only run is a measurement of a slow machine, listed apart in README Limits.

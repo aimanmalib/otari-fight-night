@@ -39,16 +39,17 @@ through the Otari gateway to Ollama on the same laptop, so the card can show whe
 
 ## Result
 
-The final `team.yml` (sha256 `34bffa95d455`) beat the stock team in all 9 recorded 50-row GPU runs on 7 seeds: mean delta
-**+55.3 points**, lowest **+34.0** (seed 946521, where the stock team itself reached 64.0 %), highest **+81.5**. Mean net repair
-98.78 % against 43.51 % for the stock team. In those 9 runs it dropped no real row, kept no duplicate or junk row and had no failed
-request, and it broke 1 clean cell where the stock team broke 112. Three of the 9 runs are on seed 12345, where the stock team is
-weak; on the five held-out seeds alone the mean delta is +40.8.
+The final `team.yml` (sha256 `34bffa95d455`) beat the stock team in all 24 recorded 50-row GPU runs on 22 seeds: mean delta
+**+49.8 points**, lowest **+25.5** (stress seed 4419, where the stock team itself reached 71.7 %), highest **+81.5**. Mean net
+repair 98.35 % against 48.54 % for the stock team. In those 24 runs it dropped no real row, kept no duplicate or junk row and had no
+failed request, and it broke 2 clean cells where the stock team broke 216. Three of the 24 runs are on seed 12345, where the stock
+team is weak; on the fifteen held-out seeds alone the mean delta is +44.7. Ten of those seeds were drawn after the file was final,
+and on every one the team fixed every cell that could be fixed (909 of 909) and broke none.
 
 Some dirty cells cannot be repaired by any team: the generator blanks a few notes, and a note does not follow from any other
-column. Counted with the kit's own generator ([evidence/CEILING.md](evidence/CEILING.md)), the 9 runs had 777 dirty cells, 7 of
-them blanked notes. The team fixed 768 of the other 770 (99.7 %) and broke 1 clean cell. The best net repair any team could
-reach on those nine files averages 99.1 %; the team's mean is 98.78 %.
+column. Counted with the kit's own generator ([evidence/CEILING.md](evidence/CEILING.md)), the 24 runs had 2,200 dirty cells, 32 of
+them blanked notes. The team fixed 2,165 of the other 2,168 (99.9 %) and broke 2 clean cells. The best net repair any team could
+reach on those files averages 98.6 %; the team's mean is 98.35 %, and on 21 of the 24 files it reached that best.
 
 The final file is the fourth accepted version, and each step was measured on seeds neither file had seen, under a rule written
 down first ([evidence/EXPERIMENTS.md](evidence/EXPERIMENTS.md), Deviations, 2026-12-02). The last step changed three prompt lines:
@@ -57,7 +58,7 @@ reached 98.24 % against 97.96 % for the previous file, lost 3 cells against 4, l
 duplicate where the previous file kept two. The steps before it moved `amount` and `vendor-keep` (95.74 % to 97.38 %) and then
 `date` (94.50 % to 97.16 %) to one row per request. The first tuned file has 27 runs on 22 seeds (mean delta +43.8).
 
-![Net repair of the final team against the stock team in every 50-row run: the team sits between 97 and 100 percent on every seed, the stock team between 18 and 64 percent](docs/media/runs.svg)
+![Net repair of the final team against the stock team in every 50-row run: the team sits between 94 and 100 percent on every seed, the stock team between 18 and 72 percent](docs/media/runs.svg)
 
 The headline card in [SUBMISSION.md](SUBMISSION.md), also at the repo root as `fight-card.json` and `fight-card.md`, is the best of
 those runs: seed 12345, the seed the kit's AGENTS.md uses for the run before submitting, +81.5 (100.0 % against 18.5 %). The stock team
@@ -117,7 +118,7 @@ repair moves from run to run. Details and troubleshooting are in [docs/KIT-READM
 |---|---|
 | Beat the stock team | [SUBMISSION.md](SUBMISSION.md) section 1: the headline card pasted in full, and every seed the final team ran |
 | Architecture story | [SUBMISSION.md](SUBMISSION.md) section 2 and [evidence/ABLATION.md](evidence/ABLATION.md): one stage per column, and what each stage is worth |
-| Pound for pound | net repair per GB: 33.8 for this team against 22.6 for the stock team, mean of the 9 runs (34.2 against 9.6 on the headline card); two models, 2.92 GB, and about 2.1 times the stock team's request seconds |
+| Pound for pound | net repair per GB: 33.7 for this team against 25.1 for the stock team, mean of the 24 runs (34.2 against 9.6 on the headline card); two models, 2.92 GB, and about 2.2 times the stock team's request seconds. [SUBMISSION.md](SUBMISSION.md) section 2 has the measured attempts to make it lighter or faster, and why it still loads two models |
 | Show and tell | a screen recording of a fight with my own voice, linked in `SUBMISSION.md` section 4 |
 | Friction log | my own answers to the three feedback questions, in `SUBMISSION.md` section 3 |
 
@@ -144,10 +145,12 @@ repair moves from run to run. Details and troubleshooting are in [docs/KIT-READM
 - Everything is measured on one laptop with a 6 GB GPU. The organizers rerun the top entries on their own machine with their own
   secret seed, and that rerun decides.
 - One fight is a noisy measurement. The headline +81.5 is helped by a weak stock run: on seed 12345 the stock team kept three junk
-  rows and scored 18.5 % to 22.2 % over the ten runs recorded here, and three of the final file's 9 runs are on that seed. Read the
-  mean on the five held-out seeds (+40.8) and the lowest (+34.0), not only the best.
-- The final file has few runs: 9, against 14 for each of the two files before it and 27 for the first tuned file. The stress seeds
-  (many duplicates, many junk rows) and the ablations were run with the first tuned file and not repeated with the final one.
+  rows and scored 18.5 % to 22.2 % over the ten runs recorded here, and three of the final file's 24 runs are on that seed. Read the
+  mean on the fifteen held-out seeds (+44.7) and the lowest (+25.5, on a stress seed where the stock team reached 71.7 %), not only
+  the best.
+- The final file has 24 GPU runs on 22 seeds, among them the five stress seeds of the pre-registration (many junk rows, many
+  duplicates, swapped rows, many problems): on those it kept no duplicate or junk row, and its lowest net repair was 94.4 %. The
+  ablations were run with the first tuned file and not repeated with the final one.
 - The team sends 262 requests on the headline seed against 12 for the stock team and spends about 2.3 times the request seconds
   (168 against 73). One row per request is the reason: it is what stops the models copying values between rows, and each step
   towards it cost time (`date`: 6 to 13 seconds more in its paired runs; `amount` and `vendor-keep`: 14.3 % more on average in
@@ -155,16 +158,17 @@ repair moves from run to run. Details and troubleshooting are in [docs/KIT-READM
   cost the most time.
 - The duplicate guard depends on the sweep replies being readable. The previous file kept duplicate rows in two of its 14 runs when
   both sweeps left the same ids unread; the final file's sweeps ask for one object for every row, left 10 rows unread against 39 on
-  the same five seeds and kept no duplicate in its 9 runs, but a run with many unreadable replies could still keep one.
+  the same five seeds and kept no duplicate in its 24 runs, but a run with many unreadable replies could still keep one.
 - A slow machine is not just slower. One run of the final team with Ollama on the CPU only (seed 886617) took 2,148 s instead of
   about 140 s and had no failed request, but the first sweep could not read 24 of 60 rows and the team kept one duplicate. The stock
   team lost 8 of its 13 requests to the kit's 120 s timeout in that run. Recorded as `cpu-only-886617` in
   [evidence/EXPERIMENTS.md](evidence/EXPERIMENTS.md), outside the runs above; it was made with the first tuned file.
 - The date change has a mixed record, and both halves are kept. On 2026-11-30 it was rejected in the column lab on the tuning seeds
   (107 of 111 dates fixed against 109). On 2026-12-02 it was compared again on held-out seeds and accepted. With it the date column
-  was repaired 95.2 % to 100 % in the final file's 9 runs; at ten rows per request 75.0 % to 100 % over 27. The lowest column rate of
-  the final file is `note` (80.0 % to 100 %), but every note it missed was one the generator had blanked; the cells the team does
-  lose are one date, one amount left with its currency sign on a swapped row and one category ([evidence/CEILING.md](evidence/CEILING.md)).
+  was repaired 95.2 % to 100 % in the final file's 24 runs; at ten rows per request 75.0 % to 100 % over 27. The lowest column rate
+  of the final file is `note` (66.7 % to 100 %), but every note it missed was one the generator had blanked; the cells the team does
+  lose are two amounts left with their currency sign on swapped rows, two diners' categories written as `entertainment` and one
+  date ([evidence/CEILING.md](evidence/CEILING.md)).
 - The referee, the stock team, the data generator and the gateway config are the kit's files and are not modified here.
 
 ## Use of AI

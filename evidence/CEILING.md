@@ -26,24 +26,40 @@ uv run python evidence/ceiling.py
 | `column-locks-v6-530926` | 530926 | 96 | 1 | 99.0 % | 97.9 % | 95 of 95 | 1 | 42.7 % |
 | `column-locks-v6-248155` | 248155 | 91 | 0 | 100.0 % | 97.8 % | 89 of 91 | 0 | 59.3 % |
 | `column-locks-v6-573080` | 573080 | 80 | 1 | 98.8 % | 98.8 % | 79 of 79 | 0 | 63.7 % |
+| `column-locks-v6-705397` | 705397 | 98 | 1 | 99.0 % | 99.0 % | 97 of 97 | 0 | 50.0 % |
+| `column-locks-v6-673575` | 673575 | 85 | 2 | 97.6 % | 97.6 % | 83 of 83 | 0 | 43.5 % |
+| `column-locks-v6-597492` | 597492 | 100 | 0 | 100.0 % | 100.0 % | 100 of 100 | 0 | 51.0 % |
+| `column-locks-v6-888083` | 888083 | 88 | 1 | 98.9 % | 98.9 % | 87 of 87 | 0 | 40.9 % |
+| `column-locks-v6-141893` | 141893 | 94 | 1 | 98.9 % | 98.9 % | 93 of 93 | 0 | 37.2 % |
+| `column-locks-v6-496649` | 496649 | 101 | 2 | 98.0 % | 98.0 % | 99 of 99 | 0 | 57.4 % |
+| `column-locks-v6-182484` | 182484 | 87 | 3 | 96.6 % | 96.6 % | 84 of 84 | 0 | 50.6 % |
+| `column-locks-v6-365634` | 365634 | 91 | 2 | 97.8 % | 97.8 % | 89 of 89 | 0 | 59.3 % |
+| `column-locks-v6-210128` | 210128 | 87 | 0 | 100.0 % | 100.0 % | 87 of 87 | 0 | 69.0 % |
+| `column-locks-v6-292320` | 292320 | 93 | 3 | 96.8 % | 96.8 % | 90 of 90 | 0 | 58.1 % |
+| `column-locks-v6-16771` | 16771 | 89 | 1 | 98.9 % | 98.9 % | 88 of 88 | 0 | 40.4 % |
+| `column-locks-v6-1491` | 1491 | 93 | 1 | 98.9 % | 98.9 % | 92 of 92 | 0 | 55.9 % |
+| `column-locks-v6-4419` | 4419 | 106 | 3 | 97.2 % | 97.2 % | 103 of 103 | 0 | 71.7 % |
+| `column-locks-v6-8063` | 8063 | 121 | 2 | 98.3 % | 98.3 % | 119 of 119 | 0 | 37.2 % |
+| `column-locks-v6-18698` | 18698 | 90 | 3 | 96.7 % | 94.4 % | 86 of 87 | 1 | 51.1 % |
 | `rehearsal-247739` | 247739 | 89 | 2 | 97.8 % | 97.8 % | 87 of 87 | 0 | 44.9 % |
 
-Over the 9 runs: 777 dirty cells, 7 of them blanked notes. The team fixed 768 of the 770 cells that can be fixed (99.7 %) and
-broke 1 clean cell. The best net repair any team could reach on these nine files averages 99.1 %; the team's mean is 98.78 %. The
-stock team fixed 455 and broke 112 on the same files. On four of the seven seeds (12345, 946521, 573080 and the rehearsal seed
-247739) the team reached the best possible net repair.
+Over the 24 runs: 2,200 dirty cells, 32 of them blanked notes. The team fixed 2,165 of the 2,168 cells that can be fixed (99.9 %)
+and broke 2 clean cells. The best net repair any team could reach on these files averages 98.6 %; the team's mean is 98.35 %. The
+stock team fixed 1,292 and broke 216 on the same files. On 21 of the 24 files the team reached the best possible net repair,
+including all ten held-out seeds drawn after the file was final (909 of 909 recoverable cells, none broken) and four of the five
+stress seeds.
 
-The `note` column of the final team reads 80.0 % to 100 % on the cards. Every note it missed in these runs was a blanked one: on
-the notes that can be known it is 100 %.
+The `note` column of the final team never misses a note that can be known: every note it missed in these runs was a blanked one.
 
 ## Where the team still loses cells
 
-From the cleaned files of the nine runs, three cells in all:
+From the cleaned files of the 24 runs, five cells in all, of three kinds:
 
-- `date` (`qwen2.5:3b`, one row per request, format guard): `12 Sep 2026` read as December 9 (248155).
-- `amount` (`qwen2.5:1.5b`, one row per request): on a swapped row the amount came from the category column as `$ 89.17` and kept
-  its currency sign (248155).
-- `category` (`qwen2.5:3b`, one row per request): a clean `dining` changed to `entertainment` for Noodle House (530926).
+- `amount` (`qwen2.5:1.5b`, one row per request), on a row where the generator swapped the amount and the category: the amount was
+  taken from the category column but kept its currency sign (`$ 89.17` on 248155, `$1523.07` on 18698). Twice.
+- `category` (`qwen2.5:3b`, one row per request): a clean `dining` changed to `entertainment` for a diner (Noodle House on 530926,
+  Sunrise Diner on 18698). Twice, the only clean cells the team broke.
+- `date` (`qwen2.5:3b`, one row per request, format guard): `12 Sep 2026` read as December 9 (248155). Once.
 
 The three runs on seed 12345 and the rehearsal lost nothing that could be recovered.
 
