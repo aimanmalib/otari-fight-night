@@ -418,6 +418,13 @@ not all of it (tenth round); and fixed-answer routes, which cut 50 requests per 
 keeping a plausible old value, on either model and at either batch size (ninth, eleventh to thirteenth rounds). The two-model file
 stays: every smaller or faster configuration measured lost cells it keeps.
 
+## Fourteenth round (2026-12-02): one model
+
+Net repair per GB divides by every model the team loads. The final file loads `qwen2.5:1.5b` for four stages besides `qwen2.5:3b`,
+so it carries 2.92 GB where the stock team carries 1.93. This round measures those four stages on `qwen2.5:3b`, with the same prompts
+and batch sizes: `vendor-keep` behind the vendor route, and the two sweeps (`amount` on both models is already in the seventh round,
+runs 73 and 74). The rules were written before the runs ([EXPERIMENTS.md](EXPERIMENTS.md), Deviations, 2026-12-02).
+
 ## Every run
 
 | Run | Column | Label | Configuration | Prompt (sha) | Seeds | Fixed | Broken | Lost | Net | Seconds | Max tokens |

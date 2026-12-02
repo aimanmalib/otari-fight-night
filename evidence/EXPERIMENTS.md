@@ -424,6 +424,26 @@ delta over every seed the final team ran, and the full table of seeds is printed
   stress seeds of the table above (16771, 1491, 4419, 8063, 18698) and one fight with Ollama on the CPU only
   (`cpu-only-column-locks-v6-886617`), the nearest this laptop gets to a machine without a GPU. The headline, second and rehearsal
   cards follow the rules above over every run of the final file.
+- 2026-12-02: one model, written before any lab result of this step was read. The card prints net repair per GB of model weights,
+  and the final file loads two models: `qwen2.5:3b` and `qwen2.5:1.5b`, 2.92 GB, so its 98.78 % mean is 33.8 per GB. The stock
+  team, and the public entries of other teams checked tonight, load `qwen2.5:3b` alone (1.93 GB). The six steps above tried smaller
+  models; this one removes a model instead. The four stages on `qwen2.5:1.5b` (`sweep`, `sweep-again`, `amount`, `vendor-keep`) move
+  to `qwen2.5:3b` with the same prompts and batch sizes, so the team loads the stock team's model only. Lab evidence, all on seeds
+  already looked at: `amount` one row per request was measured on both models in the seventh round (run 73, `qwen2.5:3b`: 283 of
+  284 fixed, none broken; run 74, `qwen2.5:1.5b`: 282, none broken; 16 seeds); `vendor-keep` on `qwen2.5:3b` behind the vendor
+  route with `vendor-fix` as it is, on the 22 seeds, against run 89 (369 of 370 dirty vendors fixed, none broken, with `vendor-keep`
+  on `qwen2.5:1.5b`); the two sweeps on `qwen2.5:3b` at 15 and 12 rows with `sweep-every-row.md`, in `lab/sweep_lab.py` on the 22
+  seeds, against the eighth round's `qwen2.5:1.5b` run (25 rows unread over the two sweeps, no duplicate kept, no real id lost).
+  `amount` and `vendor-keep` pass if they fix at least as many cells and break no more; the sweeps pass if they leave no more rows
+  unread over the two sweeps, keep no duplicate and lose no real id. Only if all four pass is there a candidate (moving some would not
+  change the weights). The candidate is `teams/column-locks-v13.yml` (labels `column-locks-v13-<seed>`). New held-out seeds: draws 49
+  to 53 of `random.Random(20261202)` (496649, 182484, 365634, 210128, 292320), skipping any seed already run, and the rehearsal seed
+  draw 54 (824199). Paired comparison, one run per file per seed, the current file first. Accepted only if all hold: (i) mean net
+  repair over the five seeds not lower than the current file's, and cells lost not more; (ii) lighter or faster: fewer GB of model
+  weights, or the same weights and mean team seconds at least 10 % lower; (iii) no duplicate or junk row kept, no real row dropped
+  and no failed request on any of the five seeds; (iv) every request within 3,300 tokens. Cut-off: 2026-12-02 22:30 UTC. If accepted:
+  three runs on 12345 and a fresh-clone rehearsal, headline card by the same rule. Otherwise `team.yml` stays as it is. A screen
+  recording made before the decision drops the candidate. The robustness runs registered above run on the file this step leaves.
 
 ## Runs
 
