@@ -36,7 +36,7 @@ stages:
     type: vote
     models: [qwen2.5:1.5b]
     column: amount
-    batch: 5
+    batch: 1
     prompt: prompts/column-locks/amount.md
   - name: vendor-split          # code: a vendor that is already one of the 31 names (spaces trimmed) only gets its spaces cut
     type: route
@@ -78,7 +78,7 @@ stages:
     type: vote
     models: [qwen2.5:1.5b]
     column: vendor
-    batch: 15
+    batch: 1
     prompt: prompts/column-locks/vendor-keep.md
   - name: vendor-fix            # one row per request: with more, the model copies a neighbour's vendor
     type: vote
