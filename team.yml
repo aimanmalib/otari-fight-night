@@ -26,12 +26,12 @@ stages:
     type: map
     model: qwen2.5:1.5b
     batch: 15
-    prompt: prompts/column-locks/sweep.md
+    prompt: prompts/column-locks/sweep-every-row.md
   - name: sweep-again           # different batch size, so a pair lost in one pass is caught in the other
     type: map
     model: qwen2.5:1.5b
     batch: 12
-    prompt: prompts/column-locks/sweep.md
+    prompt: prompts/column-locks/sweep-every-row.md
   - name: amount
     type: vote
     models: [qwen2.5:1.5b]
@@ -97,7 +97,7 @@ stages:
     models: [qwen2.5:3b]
     column: date
     batch: 1
-    prompt: prompts/column-locks/date.md
+    prompt: prompts/column-locks/date-guard.md
   - name: note
     type: vote
     models: [qwen2.5:3b]
