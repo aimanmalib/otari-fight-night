@@ -18,7 +18,7 @@ of the fight, is kept in [docs/KIT-README.md](docs/KIT-README.md). My first comm
 
 ## Judging quick start
 
-1. The card: [SUBMISSION.md](SUBMISSION.md) section 1, with the best (+81.5), mean (+55.3) and lowest (+34.0) delta of the final file's 9 runs.
+1. The card: [SUBMISSION.md](SUBMISSION.md) section 1, with the best (+81.5), mean (+47.7) and lowest (+25.5) delta of the final file's 33 runs.
 2. Check it: `make check-card CARD=fight-card.json` prints PASS.
 3. Run it yourself: `TEAM=team.yml SEED=<your seed> PRESET=medium ROWS=50 make fight` (about 4 minutes on a laptop GPU).
 4. Architecture story: [SUBMISSION.md](SUBMISSION.md) section 2 and [evidence/ABLATION.md](evidence/ABLATION.md).
@@ -186,6 +186,8 @@ Apache-2.0, the same as the starter kit. See [LICENSE](LICENSE).
 
 Repo ini ialah penyertaan saya untuk Mozilla Otari Hackathon - Developers Wilding Jam Sesh #1 (Fight Night). Dua pasukan model
 tempatan membaiki fail CSV perbelanjaan yang sama, dan pengadil kit mengira sel kotor yang dibaiki tolak sel bersih yang dirosakkan.
-Pasukan saya memberi setiap peringkat model satu lajur sahaja, satu baris setiap permintaan. Dalam 9 larian 50 baris pada 7 seed,
-pasukan akhir mengalahkan pasukan stock dalam setiap larian: purata +55.3 mata, terendah +34.0, tertinggi +81.5, tanpa baris sebenar
-dibuang dan tanpa pendua; ia membaiki 768 daripada 770 sel yang boleh dibaiki. Tiga fail sebelumnya ada 14, 14 dan 27 larian lagi. Semua kad dan log ada dalam folder `evidence/`.
+Pasukan saya memberi setiap peringkat model satu lajur sahaja, satu baris setiap permintaan. Dalam 33 larian 50 baris pada 31 seed,
+pasukan akhir mengalahkan pasukan stock dalam setiap larian: purata +47.7 mata, terendah +25.5, tertinggi +81.5, tanpa baris sebenar
+dibuang dan tanpa pendua; ia membaiki 2,978 daripada 2,985 sel yang boleh dibaiki. Pada empat seed yang dilaporkan penyertaan awam
+lain, ia mencapai 98.9 %, 98.1 %, 100 % dan 100 %. Sepuluh cara untuk menjadikannya lebih ringan atau laju diukur dan direkod;
+tiada yang kehilangan sel lebih sedikit, jadi pasukan kekal dua model. Tiga fail sebelumnya ada 14, 14 dan 27 larian lagi. Semua kad dan log ada dalam folder `evidence/`.
