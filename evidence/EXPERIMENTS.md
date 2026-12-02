@@ -233,6 +233,25 @@ delta over every seed the final team ran, and the full table of seeds is printed
   stage took 168.5 s on average against 173.6 s (2.9 % less). It was not better everywhere: on 248155 it lost two cells where the
   current file lost one. `team.yml` now has the date guard and the every-row sweeps (card sha `34bffa95d455`); the previous file
   stays as `teams/column-locks-v5.yml` with all its cards.
+- 2026-12-02: Pound for pound, written before any lab result of this step was read. The judging page counts net repair per GB of
+  model weights and the seconds taken ("small and fast beats big and slow"). The final file runs two models (`qwen2.5:3b` and
+  `qwen2.5:1.5b`, 2.92 GB) and spends about twice the stock team's request seconds. Lab step on the 22 seeds already looked at
+  ([LAB.md](LAB.md), ninth round), one row per request and the final file's prompts: every stage that runs on `qwen2.5:3b`
+  (`date`, `category`, `note`, `vendor-fix`) is measured on `qwen2.5:1.5b`, `date` also on `qwen2.5-coder:1.5b`, and `category`,
+  `note` and `vendor-fix` also on `qwen2.5:3b` in the same run of the lab as the baseline (`date` on `qwen2.5:3b` is run 80). A stage
+  moves to a smaller model only if there it fixes at least as many cells as on `qwen2.5:3b` and breaks no more. If every
+  `qwen2.5:3b` stage moves, the two junk stages move too (they only mark rows that have no id) and `qwen2.5:3b` leaves the team; if
+  `date` moves only to `qwen2.5-coder:1.5b`, it does so only when that also takes `qwen2.5:3b` out of the team. The candidate is
+  `teams/column-locks-v7.yml` (labels `column-locks-v7-<seed>`); if no stage moves, there is no candidate. New held-out seeds are
+  draws 13 to 17 of the same `random.Random(20261202)` generator and the rehearsal seed draw 18, skipping any seed already run.
+  Paired comparison, one run per file per seed, the current file first. The candidate is accepted only if all of these hold:
+  (i) its mean net repair over the five seeds is not lower than the current file's, and the cells it loses are not more;
+  (ii) it is lighter or faster: fewer GB of model weights, or the same weights and mean team seconds at least 10 % lower;
+  (iii) it keeps no duplicate or junk row, drops no real row and has no failed request on any of the five seeds;
+  (iv) every request stays within 3,300 tokens.
+  Cut-off: 2026-12-02 18:00 UTC. If accepted: three runs on seed 12345 and a fresh-clone rehearsal, headline card by the same rule
+  as before. Otherwise `team.yml` stays at the bytes of the current file (`34bffa95d455`). A screen recording of the current file
+  made before the decision drops the candidate.
 
 ## Runs
 
