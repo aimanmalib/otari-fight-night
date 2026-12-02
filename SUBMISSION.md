@@ -15,10 +15,7 @@ team kept no duplicate or junk row, dropped no real row and had no failed reques
 written down before the held-out runs: the run of the final file with the highest delta ([evidence/EXPERIMENTS.md](evidence/EXPERIMENTS.md),
 Pre-registration and Deviations). The 12345 run was made on 2026-11-30, after the team was frozen, and changed no file.
 
-Card files: [evidence/cards/final.json](evidence/cards/final.json) · [final.md](evidence/cards/final.md) ·
-[request log](evidence/cards/final.log.jsonl) · [terminal output](evidence/cards/column-locks-v2-12345.terminal.txt). Check it
-with `make check-card CARD=evidence/cards/final.json`: it printed PASS in a fresh clone of the kit with only `team.yml` and
-`prompts/` copied in, on my laptop and on a second machine.
+Card files: [fight-card.json](fight-card.json) and [fight-card.md](fight-card.md) at the repo root, as the organizers asked on Discord. The same run is kept as [evidence/cards/final.json](evidence/cards/final.json) with its [request log](evidence/cards/final.log.jsonl) and [terminal output](evidence/cards/column-locks-v2-12345.terminal.txt). Check it with `make check-card CARD=fight-card.json`.
 
 ````markdown
 # Fight card: Otari Fight Night

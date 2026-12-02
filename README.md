@@ -19,7 +19,7 @@ of the fight, is kept in [docs/KIT-README.md](docs/KIT-README.md). My first comm
 ## Judging quick start
 
 1. The card: [SUBMISSION.md](SUBMISSION.md) section 1, with the best (+71.6), mean (+43.8) and lowest (+23.6) delta of 22 runs.
-2. Check it: `make check-card CARD=evidence/cards/final.json` prints PASS.
+2. Check it: `make check-card CARD=fight-card.json` prints PASS.
 3. Run it yourself: `TEAM=team.yml SEED=<your seed> PRESET=medium ROWS=50 make fight` (about 4 minutes on a laptop GPU).
 4. Architecture story: [SUBMISSION.md](SUBMISSION.md) section 2 and [evidence/ABLATION.md](evidence/ABLATION.md).
 
@@ -90,7 +90,7 @@ git clone https://github.com/aimanmalib/otari-fight-night.git
 cd otari-fight-night
 ollama pull qwen2.5:3b && ollama pull qwen2.5:1.5b
 TEAM=team.yml SEED=12345 PRESET=medium ROWS=50 make fight    # the headline card's configuration, about 4 minutes on a laptop GPU
-make check-card CARD=evidence/cards/final.json               # the organizers' card check
+make check-card CARD=fight-card.json                         # the organizers' card check
 ```
 
 `make fight` starts the Otari gateway in Docker, generates the messy file from the seed, runs the stock team and `team.yml`, and writes
