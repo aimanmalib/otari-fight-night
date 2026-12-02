@@ -224,6 +224,15 @@ delta over every seed the final team ran, and the full table of seeds is printed
   125 and 101 rows unread in the two sweeps, the every-row prompt 20 and 5; neither kept a duplicate, so (b) is
   taken. The candidate `teams/column-locks-v6.yml` is the current file with those three prompt lines changed; models and batch
   sizes are unchanged. The paired fights start with the current file on the five new held-out seeds.
+- 2026-12-02: the date guard and every-row sweep candidate is accepted. Paired fights on the five T6 held-out seeds, one run per
+  file per seed (139109, 946521, 530926, 248155, 573080): the current file's net repair was 96.2, 98.0, 97.9, 98.9 and 98.8 % (mean
+  97.96 %), the new file's 98.7, 98.0, 97.9, 97.8 and 98.8 % (mean 98.24 %). Cells lost: 2, 0, 1, 1 and 0 (4) for the current file,
+  0, 0, 1, 2 and 0 (3) for the new one. Rows the two sweeps left unread: 39 for the current file against 10. On 139109 the current
+  file kept two duplicate rows (its sweeps left 11 and 8 rows unread) and the new file none; the new file kept no duplicate or junk
+  row, dropped no real row and had no failed request on any of the five seeds, and its largest request was 1,350 tokens. Its team
+  stage took 168.5 s on average against 173.6 s (2.9 % less). It was not better everywhere: on 248155 it lost two cells where the
+  current file lost one. `team.yml` now has the date guard and the every-row sweeps (card sha `34bffa95d455`); the previous file
+  stays as `teams/column-locks-v5.yml` with all its cards.
 
 ## Runs
 
@@ -349,6 +358,11 @@ delta over every seed the final team ran, and the full table of seeds is printed
 | 2026-12-02 11:20 | column-locks-v5-530926 | `team.yml` (`45997c765a7b`) | 530926 | 50 | 97.9 % / 42.7 % | +55.2 | 1 / 21 | 0 / 0 | 0 | 0 | 182.3 / 76.8 | 2.92 |
 | 2026-12-02 11:24 | column-locks-v5-248155 | `team.yml` (`45997c765a7b`) | 248155 | 50 | 98.9 % / 49.5 % | +49.4 | 0 / 10 | 0 / 0 | 0 | 0 | 170.5 / 78.6 | 2.92 |
 | 2026-12-02 11:28 | column-locks-v5-573080 | `team.yml` (`45997c765a7b`) | 573080 | 50 | 98.8 % / 57.5 % | +41.3 | 0 / 4 | 0 / 0 | 0 | 0 | 164.4 / 94.8 | 2.92 |
+| 2026-12-02 11:34 | column-locks-v6-139109 | `team.yml` (`34bffa95d455`) | 139109 | 50 | 98.7 % / 57.7 % | +41.0 | 0 / 8 | 0 / 0 | 0 | 0 | 167.7 / 82.9 | 2.92 |
+| 2026-12-02 11:38 | column-locks-v6-946521 | `team.yml` (`34bffa95d455`) | 946521 | 50 | 98.0 % / 64.0 % | +34.0 | 0 / 3 | 0 / 0 | 0 | 0 | 170.5 / 75.4 | 2.92 |
+| 2026-12-02 11:42 | column-locks-v6-530926 | `team.yml` (`34bffa95d455`) | 530926 | 50 | 97.9 % / 42.7 % | +55.2 | 1 / 19 | 0 / 0 | 0 | 0 | 167.1 / 79.6 | 2.92 |
+| 2026-12-02 11:47 | column-locks-v6-248155 | `team.yml` (`34bffa95d455`) | 248155 | 50 | 97.8 % / 59.3 % | +38.5 | 0 / 3 | 0 / 0 | 0 | 0 | 174.2 / 76.0 | 2.92 |
+| 2026-12-02 11:51 | column-locks-v6-573080 | `team.yml` (`34bffa95d455`) | 573080 | 50 | 98.8 % / 63.7 % | +35.1 | 0 / 2 | 0 / 0 | 0 | 0 | 162.9 / 96.6 | 2.92 |
 
 Notes on the runs:
 
