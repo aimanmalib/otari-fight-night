@@ -8,12 +8,11 @@ import statistics
 import sys
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
-SHA = sys.argv[1] if len(sys.argv) > 1 else "b9e30f6c4bf1"
-SETS = {  # from the Pre-registration table of EXPERIMENTS.md
-    "tuning": {"886617", "961767", "10972", "331356", "475653"},
-    "stress": {"16771", "1491", "4419", "8063", "18698"},
-    "held-out": {"588998", "257837", "988644", "39782", "547456"},
+SHA = sys.argv[1] if len(sys.argv) > 1 else "afb649d56e1e"
+SETS = {  # from the Deviations of 2026-11-30 and 2026-12-02 in EXPERIMENTS.md (seeds of the final file's runs)
     "kit's seed": {"12345"},
+    "held-out": {"148717", "946618", "261301", "156124", "244962"},
+    "fresh kit clone": {"202544"},
 }
 # GPU runs only: the CPU-only run is a measurement of a slow machine, listed apart in README Limits.
 SKIP_PREFIX = "cpu-only"
@@ -33,8 +32,9 @@ def runs():
         team, stock = (float(x.strip(" %")) for x in cells[6].split("/"))
         seed = cells[4]
         kind = next((k for k, v in SETS.items() if seed in v), "new seed")
-        if cells[2].endswith("-r2"):
-            kind += ", 2nd run"
+        for tag, nth in (("-r2", "2nd"), ("-r3", "3rd")):
+            if cells[2].endswith(tag):
+                kind += f", {nth} run"
         out.append((seed, kind, team, stock))
     order = list(SETS) + ["new seed"]
     return sorted(out, key=lambda r: (order.index(r[1].split(",")[0]), r[1]))

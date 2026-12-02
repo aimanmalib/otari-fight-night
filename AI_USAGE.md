@@ -17,7 +17,7 @@ was chosen. Every later change to those rules is listed there under Deviations w
 | Column lab runs on the laptop (`evidence/lab/lab.py`, results in `evidence/LAB.md`) | coding agent, over SSH to my laptop | same |
 | `README.md`, `AI_USAGE.md`, `evidence/*.md`, `SUBMISSION.md` sections 1 and 2 (the card, the seed table and the team story) | coding agent | `AGENTS.md`: the agent may draft `SUBMISSION.md` |
 | Diagrams in `docs/media/` | coding agent, drawn as plain SVG by hand-written code, no image generator; the runs chart is drawn by `docs/media/runs_chart.py` from the Runs table | same |
-| Terminal picture in `docs/media/` | drawn by `docs/media/terminal_svg.py` from the saved terminal output of the headline fight on my laptop (`evidence/cards/column-locks-v2-12345.terminal.txt`); runs of per-request lines are folded into one marked line | same |
+| Terminal picture in `docs/media/` | drawn by `docs/media/terminal_svg.py` from the saved terminal output of the headline fight on my laptop (`evidence/cards/column-locks-v4-12345-r3.terminal.txt`); runs of per-request lines are folded into one marked line | same |
 
 ## What the agent does not do
 
