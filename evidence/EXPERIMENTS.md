@@ -452,6 +452,11 @@ delta over every seed the final team ran, and the full table of seeds is printed
   sweeps send 12 to 15 rows per request, and on `qwen2.5:3b` such a request takes longer than on `qwen2.5:1.5b`. So if the candidate
   is accepted, its robustness run with Ollama on the CPU only (seed 886617, registered above) must have no failed request; if it has
   one, `team.yml` goes back to `34bffa95d455`, because a timeout on the rerun machine would cost more than the weights save.
+- 2026-12-02: the one-model step against its rule ([LAB.md](LAB.md), fourteenth round). `vendor-keep` on `qwen2.5:3b` fixed 368 of 370
+  dirty vendors against 369 (run 102 against run 89), and the two sweeps on `qwen2.5:3b` left 97 rows unread against 25 (no duplicate
+  kept, no real id lost, largest request 3,132 tokens). Neither passes, so there is no candidate: `team.yml` stays at `34bffa95d455`
+  with both models, and no `column-locks-v13` file or fight exists. Under the addition above, the five runs of the final file on draws
+  49 to 53, already started when the lab finished, are five more held-out runs of the final file; the rehearsal draw 54 stays unrun.
 
 ## Runs
 

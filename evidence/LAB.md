@@ -425,6 +425,18 @@ so it carries 2.92 GB where the stock team carries 1.93. This round measures tho
 and batch sizes: `vendor-keep` behind the vendor route, and the two sweeps (`amount` on both models is already in the seventh round,
 runs 73 and 74). The rules were written before the runs ([EXPERIMENTS.md](EXPERIMENTS.md), Deviations, 2026-12-02).
 
+Results on the 22 seeds:
+
+| Stage on `qwen2.5:3b` | Result | On `qwen2.5:1.5b`, in the final file |
+|---|---|---|
+| `vendor-keep` behind the vendor route, `vendor-fix` as it is (run 102) | 368 of 370 dirty vendors fixed, none broken | 369, none broken (run 89) |
+| `sweep` and `sweep-again`, 15 and 12 rows, `sweep-every-row.md` ([lab/sweep-results.jsonl](lab/sweep-results.jsonl)) | 66 of 1,259 and 31 of 1,104 rows unread, no duplicate kept, no real id lost, 899.4 s, largest request 3,132 tokens | 20 and 5 unread, none kept or lost, 276.7 s (eighth round) |
+| `amount`, one row per request (seventh round, 16 seeds) | 283 of 284, none broken (run 73) | 282, none broken (run 74) |
+
+`vendor-keep` on `qwen2.5:3b` was one cell short, and the sweeps on `qwen2.5:3b` left almost four times as many rows unread (97
+against 25): an unread row is where a duplicate copy can slip through, which is what kept duplicates in the earlier files. Their
+largest request also came within 170 tokens of the 3,300 limit. The step has no candidate, and the team keeps both models.
+
 ## Every run
 
 | Run | Column | Label | Configuration | Prompt (sha) | Seeds | Fixed | Broken | Lost | Net | Seconds | Max tokens |
@@ -530,3 +542,4 @@ runs 73 and 74). The rules were written before the runs ([EXPERIMENTS.md](EXPERI
 | 99 | note | t12-note-route-3b | route `teams/lab-note-route-3b.yml` (584b31446304), stages on `qwen2.5:3b` b20 | `column-locks/note-<note>.md` | 22 | 116/160 | 3/940 | 6 | 113 | 245.5 | 1610 |
 | 100 | category | t13-category-route-was-b1 | route `teams/lab-category-route-was-b1.yml` (d5e67cad7c35), stages on `qwen2.5:1.5b` b1 | `lab/category-<category>-was.md` | 22 | 490/540 | 0/560 | 0 | 490 | 469.7 | 487 |
 | 101 | note | t13-note-route-was-b1 | route `teams/lab-note-route-was-b1.yml` (5641c8c9ba04), stages on `qwen2.5:1.5b` b1 | `lab/note-<note>-was.md` | 22 | 132/160 | 0/940 | 0 | 132 | 515.1 | 441 |
+| 102 | vendor | t15-vendor-keep-3b | `qwen2.5:3b` b1 route + keep `qwen2.5:3b` `vendor-keep.md` b1 | `column-locks/vendor.md` (4277e78576c1) | 22 | 368/370 | 0/730 | 0 | 368 | 740.5 | 478 |
