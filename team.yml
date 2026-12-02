@@ -22,19 +22,14 @@ stages:
     model: qwen2.5:3b
     batch: 1
     prompt: prompts/column-locks/junk.md
-  - name: sweep                 # every row marked drop; the referee keeps one copy per id
+  - name: sweep                 # every row marked drop, one row per request; the referee keeps one copy per id
     type: map
-    model: qwen2.5:1.5b
-    batch: 15
-    prompt: prompts/column-locks/sweep-every-row.md
-  - name: sweep-again           # different batch size, so a pair lost in one pass is caught in the other
-    type: map
-    model: qwen2.5:1.5b
-    batch: 12
+    model: qwen2.5:3b
+    batch: 1
     prompt: prompts/column-locks/sweep-every-row.md
   - name: amount
     type: vote
-    models: [qwen2.5:1.5b]
+    models: [qwen2.5:3b]
     column: amount
     batch: 1
     prompt: prompts/column-locks/amount.md
@@ -76,7 +71,7 @@ stages:
       "*": vendor-fix
   - name: vendor-keep
     type: vote
-    models: [qwen2.5:1.5b]
+    models: [qwen2.5:3b]
     column: vendor
     batch: 1
     prompt: prompts/column-locks/vendor-keep.md
