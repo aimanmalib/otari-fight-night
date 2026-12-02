@@ -39,7 +39,7 @@ for seed in seeds:
         else:
             tot["clean"] += 1; tot["broken"] += after != gv
 rec = dict(label=label, fragment=frag.name, fragment_sha=hashlib.sha256(frag.read_bytes()).hexdigest()[:12], team_sha=team.sha256,
-           col=col, clean=clean, seeds=seeds, net=tot["fixed"] - tot["broken"], maxtot=MAXTOK[0],
+           col=col, set_right=clean, seeds=seeds, net=tot["fixed"] - tot["broken"], maxtot=MAXTOK[0],
            **{k: (round(v, 1) if isinstance(v, float) else v) for k, v in tot.items()})
 print(json.dumps(rec))
 if os.environ.get("LAB_OUT"):
