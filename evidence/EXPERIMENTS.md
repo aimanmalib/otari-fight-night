@@ -111,6 +111,16 @@ delta over every seed the final team ran, and the full table of seeds is printed
   failed stock request. If any condition fails, or the runs are not finished by the cut-off, `team.yml` goes back to the exact
   bytes of the old file (sha `b9e30f6c4bf1`) in a new commit, the candidate's cards stay here marked rejected with the reason,
   and the headline card does not change.
+- 2026-12-02: the `date` batch 1 candidate is accepted. Lab step: batch 1 and batch 10 both fixed 91 of 93 dirty dates on the
+  five old held-out seeds and broke none ([LAB.md](LAB.md), runs 70 and 71). Paired fights on the five new held-out seeds, one
+  run per file per seed (148717, 946618, 261301, 156124, 244962): the old file's net repair was 95.8, 95.3, 94.1, 96.8 and
+  90.5 % (mean 94.50 %), the new file's 96.8, 97.6, 100.0, 96.8 and 94.6 % (mean 97.16 %), a difference of +2.66 points against
+  the 1.0 the rule asked for. Broken clean cells: 0, 0, 0, 2, 1 for both files (mean 0.6 each). The new file kept no duplicate
+  or junk row, dropped no real row and had no failed request on any of the five seeds; its largest request was 1,380 tokens.
+  The new file was not better on every measure: its delta against the stock team was lower on two of the five seeds (156124:
+  +55.3 against +57.4; 244962: +46.0 against +47.3) because the stock team scored higher in those runs, and its team stage took
+  142.9 to 150.1 s against 129.9 to 143.9 s. `team.yml` now has `date` at batch 1 (card sha `afb649d56e1e`); the old file stays
+  as `teams/column-locks.yml` with all its cards.
 
 ## Runs
 
@@ -208,6 +218,11 @@ delta over every seed the final team ran, and the full table of seeds is printed
 | 2026-12-02 04:04 | column-locks-v2-261301 | `team.yml` (`b9e30f6c4bf1`) | 261301 | 50 | 94.1 % / 62.4 % | +31.7 | 0 / 2 | 0 / 0 | 0 | 0 | 136.5 / 75.2 | 2.92 |
 | 2026-12-02 04:07 | column-locks-v2-156124 | `team.yml` (`b9e30f6c4bf1`) | 156124 | 50 | 96.8 % / 39.4 % | +57.4 | 2 / 16 | 0 / 0 | 0 | 0 | 143.9 / 84.4 | 2.92 |
 | 2026-12-02 04:11 | column-locks-v2-244962 | `team.yml` (`b9e30f6c4bf1`) | 244962 | 50 | 90.5 % / 43.2 % | +47.3 | 1 / 13 | 0 / 0 | 0 | 0 | 135.6 / 77.3 | 2.92 |
+| 2026-12-02 04:16 | column-locks-v4-148717 | `team.yml` (`afb649d56e1e`) | 148717 | 50 | 96.8 % / 54.7 % | +42.1 | 0 / 11 | 0 / 0 | 0 | 0 | 148.8 / 83.2 | 2.92 |
+| 2026-12-02 04:20 | column-locks-v4-946618 | `team.yml` (`afb649d56e1e`) | 946618 | 50 | 97.6 % / 48.2 % | +49.4 | 0 / 17 | 0 / 0 | 0 | 0 | 142.9 / 76.5 | 2.92 |
+| 2026-12-02 04:24 | column-locks-v4-261301 | `team.yml` (`afb649d56e1e`) | 261301 | 50 | 100.0 % / 62.4 % | +37.6 | 0 / 4 | 0 / 0 | 0 | 0 | 148.8 / 77.4 | 2.92 |
+| 2026-12-02 04:28 | column-locks-v4-156124 | `team.yml` (`afb649d56e1e`) | 156124 | 50 | 96.8 % / 41.5 % | +55.3 | 2 / 14 | 0 / 0 | 0 | 0 | 150.1 / 85.3 | 2.92 |
+| 2026-12-02 04:32 | column-locks-v4-244962 | `team.yml` (`afb649d56e1e`) | 244962 | 50 | 94.6 % / 48.6 % | +46.0 | 1 / 14 | 0 / 0 | 0 | 0 | 144.0 / 86.6 | 2.92 |
 
 Notes on the runs:
 
