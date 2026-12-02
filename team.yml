@@ -96,7 +96,7 @@ stages:
     type: vote
     models: [qwen2.5:3b]
     column: date
-    batch: 10
+    batch: 1
     prompt: prompts/column-locks/date.md
   - name: note
     type: vote
