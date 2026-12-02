@@ -360,6 +360,12 @@ delta over every seed the final team ran, and the full table of seeds is printed
   `prompts/lab/vendor-steps.md`, behind the vendor route with `vendor-keep` on `qwen2.5:1.5b` as in the team, one row per request.
   If the better of the two (more fixed, then fewer broken, then faster) fixes at least 369 dirty vendors and breaks none, `vendor-fix`
   counts as passed and, when the rule above takes `qwen2.5:3b` out, moves to `qwen2.5-coder:1.5b` with that prompt.
+- 2026-12-02: the small-model step against its rule ([LAB.md](LAB.md), tenth round, runs 91 to 93). The note route fixed 130 of
+  160 notes (139 on `qwen2.5:3b`, run 88); `date-steps.md` on `qwen2.5:1.5b` fixed 442 of 453 dates (453 needed); `date-format.md` has
+  no result, because Ollama answered one request near the end of its run with HTTP 500 (a cancelled task in its log) and the lab
+  script stopped, and a run with no result does not meet the rule; `vendor-steps.md` on `qwen2.5:1.5b` fixed 361 of 370 vendors (369
+  on `qwen2.5:3b`). Nothing passes, so the step has no candidate: `team.yml` stays at `34bffa95d455`, no `column-locks-v9` file or
+  fight exists, and the draws 25 to 30 set aside for it stay unrun. The fixed-answer step above builds on `34bffa95d455`.
 
 ## Runs
 

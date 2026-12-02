@@ -356,6 +356,19 @@ like the category's (`teams/lab-note-route.yml`): every value the generator can 
 states its one right note. The rules for taking any of them were written before their runs ([EXPERIMENTS.md](EXPERIMENTS.md),
 Deviations, 2026-12-02).
 
+Results on the 22 seeds (runs 91 to 93), against the `qwen2.5:3b` baselines of the ninth round:
+
+| Change | Result | `qwen2.5:3b` | Taken |
+|---|---|---|---|
+| note route (run 91) | 130 of 160 fixed, 1 broken; 178 requests, 226.7 s | 139 of 160, 1 broken (run 88); 1,100 requests, 663.0 s | no |
+| `lab/date-steps.md` on `qwen2.5:1.5b` (run 92) | 442 of 453 fixed, 0 broken | 453, 0 (run 80) | no |
+| `lab/date-format.md` on `qwen2.5:1.5b` | no result: near the end of the run Ollama answered one request with HTTP 500 (its log shows the task cancelled) and the lab script stopped | 453, 0 | no |
+| `lab/vendor-steps.md` on `qwen2.5:1.5b` (run 93) | 361 of 370 fixed, 0 broken, 1 row unread | 369, 0 (run 89) | no |
+
+The date prompt written for the small model took it from 318 to 442 of 453 dates, and the vendor prompt from 352 to 361 of 370, but
+neither reaches `qwen2.5:3b`. The note route lost notes the way the category route lost categories. Nothing passes, so the step has
+no candidate.
+
 ## Eleventh round (2026-12-02): fixed answers the small model cannot copy over
 
 The category route and the note route lost cells the same way. In most replies `qwen2.5:1.5b` wrote the answer its prompt states for
@@ -459,3 +472,6 @@ before the answer, so the copy has a place to go. The rules for taking either ar
 | 88 | note | t8-note-3b-base | `qwen2.5:3b` b1 | `column-locks/note.md` (e1073a774b36) | 22 | 139/160 | 1/940 | 0 | 138 | 663.0 | 390 |
 | 89 | vendor | t8-vendor-fix-3b-base | `qwen2.5:3b` b1 route + keep `qwen2.5:1.5b` `vendor-keep.md` b1 | `column-locks/vendor.md` (4277e78576c1) | 22 | 369/370 | 0/730 | 1 | 369 | 543.7 | 547 |
 | 90 | category | t9-category-route | route `teams/lab-category-route.yml` (60077fbb5840), stages on `qwen2.5:1.5b` b20 | `column-locks/category-<category>.md` | 22 | 486/540 | 0/560 | 2 | 486 | 151.6 | 1146 |
+| 91 | note | t10-note-route | route `teams/lab-note-route.yml` (c6a774264542), stages on `qwen2.5:1.5b` b20 | `column-locks/note-<note>.md` | 22 | 130/160 | 1/940 | 0 | 129 | 226.7 | 1594 |
+| 92 | date | t10-date-steps-1.5b | `qwen2.5:1.5b` b1 | `lab/date-steps.md` (48d1753bf9bf) | 22 | 442/453 | 0/647 | 0 | 442 | 527.6 | 796 |
+| 93 | vendor | t10-vendor-steps-1.5b | `qwen2.5:1.5b` b1 route + keep `qwen2.5:1.5b` `vendor-keep.md` b1 | `lab/vendor-steps.md` (6ede8c5f9c72) | 22 | 361/370 | 0/730 | 1 | 361 | 418.8 | 609 |
