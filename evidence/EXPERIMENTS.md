@@ -281,6 +281,34 @@ delta over every seed the final team ran, and the full table of seeds is printed
   or junk row kept, no real row dropped and no failed request on any of the five seeds; (iv) every request within 3,300 tokens.
   Cut-off: 2026-12-02 22:00 UTC. If accepted: three runs on 12345 and a fresh-clone rehearsal, headline card by the same rule.
   Otherwise `team.yml` stays as it is. A screen recording made before the decision drops the candidate.
+- 2026-12-02: prompts made for the small model, written before any lab result of this step was read. The Pound for pound lab
+  ([LAB.md](LAB.md), ninth round) runs the final file's prompts on `qwen2.5:1.5b`. A diagnosis run of `date-guard.md` on that model
+  on six of the seen seeds (LAB.md, tenth round; not a decision run) shows how its dates go wrong: it reads the month and the day
+  right but writes them with no dashes (`20260606`) or with dots, leaves `20261103` as it is, and reads `01/08/2026` day first.
+  Two date prompts written for that model are measured on `qwen2.5:1.5b`, one row per request, on the 22 seeds already looked at:
+  `prompts/lab/date-steps.md` (the month and the day first, then the date built from them) and `prompts/lab/date-format.md` (one
+  worked example per form). The one that fixes more dates (then breaks fewer, then is faster) goes on only if it fixes all 453
+  dirty dates and breaks none, as `date-guard.md` does on `qwen2.5:3b` (run 80). The note column gets what the category route
+  gives the category: a clean note is empty or one of seven values, and the generator only adds spaces, tabs and curly quotes to
+  it or blanks it, so a `route` on the note sends each of the 41 values it can leave there (stripped, as the route strips) to a
+  stage on `qwen2.5:1.5b` whose prompt states that note (`prompts/column-locks/note-<note>.md`, up to 20 rows per request), an
+  empty note to a stage that writes `""`, and any other value to the current `note` stage on `qwen2.5:1.5b`
+  (`teams/lab-note-route.yml`; checked against the generator on 2,000 seeds, every non-empty value lands on its right note). The
+  route goes on only if, in the route lab on the 22 seeds, it fixes at least as many dirty notes as the current `note` stage on
+  `qwen2.5:3b` (the Pound for pound baseline) and breaks no more. The candidate is the file that stands after the category route
+  step, with what passes. If after that the only `qwen2.5:3b` stages left are `vendor-fix`, the category route's fallback and the
+  two junk stages, and `vendor-fix` passed the Pound for pound lab on `qwen2.5:1.5b`, those four move to `qwen2.5:1.5b` as well
+  and `qwen2.5:3b` leaves the team (the fallback and the junk stages see a few rows per fight at most; rule (iii) tests them). If
+  neither date prompt passes and `date-guard.md` on `qwen2.5-coder:1.5b` passed the Pound for pound lab, `date` moves to that
+  model only when this takes `qwen2.5:3b` out of the team. If nothing passes, there is no candidate. The candidate is
+  `teams/column-locks-v9.yml` (labels `column-locks-v9-<seed>`). New held-out seeds: the next five draws of
+  `random.Random(20261202)` after the category route step's, skipping any seed already run, and the rehearsal seed the draw after
+  them. Paired comparison, one run per file per seed, the current file first. Accepted only if all hold: (i) mean net repair over
+  the five seeds not lower than the current file's, and cells lost not more; (ii) lighter or faster: fewer GB of model weights, or
+  the same weights and mean team seconds at least 10 % lower; (iii) no duplicate or junk row kept, no real row dropped and no
+  failed request on any of the five seeds; (iv) every request within 3,300 tokens. Cut-off: 2026-12-02 22:30 UTC. If accepted:
+  three runs on 12345 and a fresh-clone rehearsal, headline card by the same rule. Otherwise `team.yml` stays as it is. A screen
+  recording made before the decision drops the candidate.
 
 ## Runs
 

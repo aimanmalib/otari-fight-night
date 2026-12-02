@@ -311,6 +311,21 @@ guard without an example value is taken. The every-row sweep left far fewer rows
 was not slower. Neither lab can show a kept duplicate directly (none of the 44 sweep runs kept one); the unread rows are the risk
 measure, as in the third round. Both go to the paired fights as `teams/column-locks-v6.yml`.
 
+## Tenth round (2026-12-02): prompts made for the small model
+
+The Pound for pound step asks whether the `qwen2.5:3b` stages can run on `qwen2.5:1.5b`. Before its own lab finished, one
+diagnosis run (not a decision run, and not one of the numbered runs below) put `date-guard.md` on `qwen2.5:1.5b`, one row per
+request, on six of the seen seeds (886617, 961767, 10972, 331356, 475653, 588998) and printed every date it got wrong: 86 of 127
+dirty dates fixed, none of the 173 clean ones broken. The misses are of two kinds. Most are the right month and day written in
+the wrong shape: `June 6, 2026` came back as `20260606`, `26 Mar 2026` as `2026.03.26`, and `20261103` was left as it was. The
+rest are slash dates read day first although the first number is 12 or less: `01/08/2026` came back as `2026-08-01`.
+
+So two date prompts were written for that model, one for each way of telling it: `lab/date-steps.md` asks for the month and the
+day first and builds the date from them; `lab/date-format.md` gives one worked example per form. The note column gets a route
+like the category's (`teams/lab-note-route.yml`): every value the generator can leave in a note goes to a stage whose prompt
+states its one right note. The rules for taking any of them were written before their runs ([EXPERIMENTS.md](EXPERIMENTS.md),
+Deviations, 2026-12-02).
+
 ## Every run
 
 | Run | Column | Label | Configuration | Prompt (sha) | Seeds | Fixed | Broken | Lost | Net | Seconds | Max tokens |
