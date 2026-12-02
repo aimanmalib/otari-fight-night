@@ -135,6 +135,37 @@ delta over every seed the final team ran, and the full table of seeds is printed
   file on a new held-out seed). [cards/rehearsal.json](cards/rehearsal.json) is the 202544 run. The earlier headline, second and
   rehearsal cards are still here as `column-locks-v2-12345`, `column-locks-v2-588998` and `rehearsal-483325`.
 
+- 2026-12-02: Amount and vendor-keep, measured on the cells the final file still loses. [CEILING.md](CEILING.md) counts, for
+  each run of the final file (`afb649d56e1e`), the dirty cells no team can repair (blanked notes) and lists the cells the team
+  lost in its eight laptop runs: 3 amounts left wrong and 1 clean amount changed by the `amount` stage (`qwen2.5:1.5b`, five rows
+  per request; two of the wrong answers were example values from the prompt), 1 clean vendor replaced by a neighbouring row's
+  vendor in `vendor-keep` (`qwen2.5:1.5b`, fifteen rows per request, which also cost that row's category), and 1 date. Candidate,
+  one file (`teams/column-locks-v5.yml`, run as `team.yml`, labels `column-locks-v5-<seed>`): `amount` batch 5 -> 1 and
+  `vendor-keep` batch 15 -> 1. Prompts and models unchanged (`qwen2.5:3b` and `qwen2.5:1.5b`, 2.92 GB). Lab step, on the sixteen
+  seeds already looked at (the five tuning seeds, the five old held-out seeds, the five held-out seeds of 2026-11-30 and 12345;
+  [LAB.md](LAB.md), seventh round, runs 72 to 78): `amount` at batch 1 fixed 282 of 284 dirty amounts and broke none of 516 clean
+  ones, against 276 and 2 at batch 5 (`qwen2.5:3b` at batch 1 fixed 283 and broke none but took 46 % longer, so the smaller model
+  stays); `vendor-keep` at batch 1 (with the `vendor-fix` stage as in the team) fixed 262 of 263 dirty vendors, broke none of 537
+  clean ones and left no row unanswered, against 261, 2 and 9 at batch 15. Batch 5 for `vendor-keep` broke none but fixed 259.
+  Rule for the `vendor-keep` batch size, set before its lab results were read: fewest broken cells, then most fixed, then fastest;
+  the current size stays if nothing beats it. For `amount` the two one-row configurations were one cell apart, so the faster one on
+  the same model was taken, as the tuning rule above does for results within 0.5 points. New held-out seeds 175734, 639674, 325751, 12276, 765637 and rehearsal seed 919241 were drawn with
+  `r = random.Random(20261202)` and `r.randrange(1, 1_000_000)` repeated, skipping every `dataset.seed` already in
+  [cards/](cards/) and 12345, 483325 and 202544. Paired comparison on those five seeds, one run per file per seed, the current file
+  first (`column-locks-v4-<seed>`, recorded in Runs whatever the outcome). Rules, written before the first run on any of these
+  seeds. The candidate is accepted only if all of these hold:
+  (i) its mean net repair over the five seeds is not lower than the current file's, and the cells it loses there (recoverable
+  dirty cells left wrong plus clean cells broken, from the cards and [ceiling.py](ceiling.py)) total fewer than the current file's;
+  (ii) it keeps no duplicate or junk row, drops no real row and has no failed request on any of the five seeds;
+  (iii) every request stays within 3,300 tokens;
+  (iv) its mean team seconds are at most 30 % above the current file's on the same seeds.
+  Cut-off: 2026-12-02 12:00 UTC. If accepted: three runs of the new file on seed 12345 and a fresh-clone rehearsal on 919241, and
+  the headline card is chosen by the rule above (the new file's highest-delta run with no duplicate, junk row, dropped row or
+  failed request and no failed stock request). If any condition fails, or the runs are not finished by the cut-off, `team.yml`
+  stays at the bytes of the current file (sha `afb649d56e1e`), the candidate's cards stay here marked rejected with the reason,
+  and the headline card does not change. If a screen recording of the current file is made before the decision, the candidate is
+  dropped the same way, so the video and the submitted team stay the same file.
+
 ## Runs
 
 | UTC | Label | Team file (sha256) | Seed | Rows | Net repair team / stock | Delta | Broken team / stock | Dup / junk kept | Dropped | Failed | Seconds team / stock | GB |

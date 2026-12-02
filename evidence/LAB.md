@@ -255,6 +255,34 @@ Batch 1 fixed as many dates as batch 10 and broke none, so the candidate passes 
 lab does not show the gap the fights showed on these seeds: here batch 10 also fixed 91 of 93. The lab sends each row once, after
 junk and duplicate removal, in file order; a fight's `date` stage sees the rows the earlier stages left.
 
+## Seventh round (2026-12-02): `amount` and `vendor-keep`, on the cells the final file still loses
+
+[CEILING.md](CEILING.md) lists every cell the final file (`afb649d56e1e`) lost in its eight laptop runs. Most were in two stages
+that send several rows per request to `qwen2.5:1.5b`: `amount` (five rows; two wrong answers were example values copied from the
+prompt, as finding 5 above describes) and `vendor-keep` (fifteen rows; one clean vendor became the neighbouring row's). Finding 1
+already showed that one row per request stops copying between rows for the lookup columns. This round measures the same for
+these two stages, prompts unchanged, on the sixteen seeds already looked at: the five tuning seeds, the five old held-out seeds,
+the five held-out seeds of 2026-11-30 and 12345 (800 rows). The vendor runs use the team's route and `vendor-fix` stage
+(`qwen2.5:3b`, one row per request) and vary only the keep stage. The new held-out seeds of the pre-registered comparison
+([EXPERIMENTS.md](EXPERIMENTS.md), Deviations, 2026-12-02) were not used.
+
+| Run | Configuration | Fixed | Broken | Rows not answered | Net | Seconds | Requests | Max tokens |
+|---|---|---|---|---|---|---|---|---|
+| 72 | `amount`, `qwen2.5:1.5b` b5 (the final file) | 276/284 | 2/516 | 0 | 274 | 142.4 | 160 | 823 |
+| 73 | `amount`, `qwen2.5:3b` b1 | 283/284 | 0/516 | 0 | 283 | 304.8 | 800 | 510 |
+| 74 | `amount`, `qwen2.5:1.5b` b1 | 282/284 | 0/516 | 0 | 282 | 209.1 | 800 | 539 |
+| 75 | `amount`, `qwen2.5:3b` b5 | 257/284 | 20/516 | 0 | 237 | 223.2 | 160 | 828 |
+| 76 | `vendor-keep` b15 (the final file) | 261/263 | 2/537 | 9 | 259 | 278.0 | 276 | 1395 |
+| 77 | `vendor-keep` b1 | 262/263 | 0/537 | 0 | 262 | 445.6 | 800 | 549 |
+| 78 | `vendor-keep` b5 | 259/263 | 0/537 | 0 | 259 | 291.1 | 351 | 592 |
+
+Both stages lose their errors at one row per request. `amount` at batch 1 fixed 282 of 284 and broke nothing, against 276 and 2
+at batch 5; `qwen2.5:3b` at batch 1 fixed one amount more but took 46 % longer, and `qwen2.5:3b` at batch 5 broke 20 clean
+amounts, so the batch size, not the model, is what matters here. `vendor-keep` at batch 1 broke nothing, left no row unanswered
+and fixed 262 of 263, against 2 broken, 9 rows unanswered and 261 fixed at batch 15; batch 5 broke nothing but fixed 259. The
+cost is time: about 4 seconds per fight for `amount` and 10 for `vendor-keep`. The candidate (`amount` and `vendor-keep` both at
+batch 1, `teams/column-locks-v5.yml`) goes to the paired fights on the new held-out seeds.
+
 ## Every run
 
 | Run | Column | Label | Configuration | Prompt (sha) | Seeds | Fixed | Broken | Lost | Net | Seconds | Max tokens |
@@ -330,3 +358,10 @@ junk and duplicate removal, in file order; a fight's `date` stage sees the rows 
 | 69 | date | r2a-date-b10 | `qwen2.5:3b` b10 | `column-locks/date.md` (0f1030360a62) | 5 | 109/111 | 0/139 | 0 | 109 | 120.2 | 1575 |
 | 70 | date | t2-date-b10 | `qwen2.5:3b` b10 | `column-locks/date.md` (0f1030360a62) | 5 | 91/93 | 0/157 | 0 | 91 | 121.5 | 1410 |
 | 71 | date | t2-date-b1 | `qwen2.5:3b` b1 | `column-locks/date.md` (0f1030360a62) | 5 | 91/93 | 0/157 | 0 | 91 | 143.2 | 516 |
+| 72 | amount | t5-amount-1.5b-b5-base | `qwen2.5:1.5b` b5 | `column-locks/amount.md` (edb6c2c0612f) | 16 | 276/284 | 2/516 | 0 | 274 | 142.4 | 823 |
+| 73 | amount | t5-amount-3b-b1 | `qwen2.5:3b` b1 | `column-locks/amount.md` (edb6c2c0612f) | 16 | 283/284 | 0/516 | 0 | 283 | 304.8 | 510 |
+| 74 | amount | t5-amount-1.5b-b1 | `qwen2.5:1.5b` b1 | `column-locks/amount.md` (edb6c2c0612f) | 16 | 282/284 | 0/516 | 0 | 282 | 209.1 | 539 |
+| 75 | amount | t5-amount-3b-b5 | `qwen2.5:3b` b5 | `column-locks/amount.md` (edb6c2c0612f) | 16 | 257/284 | 20/516 | 0 | 237 | 223.2 | 828 |
+| 76 | vendor | t5-vendor-keep-b15-base | `qwen2.5:3b` b1 route + keep `qwen2.5:1.5b` `vendor-keep.md` b15 | `column-locks/vendor.md` (4277e78576c1) | 16 | 261/263 | 2/537 | 9 | 259 | 278.0 | 1395 |
+| 77 | vendor | t5-vendor-keep-b1 | `qwen2.5:3b` b1 route + keep `qwen2.5:1.5b` `vendor-keep.md` b1 | `column-locks/vendor.md` (4277e78576c1) | 16 | 262/263 | 0/537 | 0 | 262 | 445.6 | 549 |
+| 78 | vendor | t5-vendor-keep-b5 | `qwen2.5:3b` b1 route + keep `qwen2.5:1.5b` `vendor-keep.md` b5 | `column-locks/vendor.md` (4277e78576c1) | 16 | 259/263 | 0/537 | 0 | 259 | 291.1 | 592 |
