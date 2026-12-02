@@ -391,6 +391,26 @@ delta over every seed the final team ran, and the full table of seeds is printed
   `column-locks-v10` file or fight exists, and the draws 31 to 36 set aside for it stay unrun. The addition (`vendor-fix` on
   `qwen2.5-coder:1.5b`) was stopped before its first run finished, because with both routes failing `qwen2.5:3b` stays in the team
   and that result could not change anything. The routes-on-`qwen2.5:3b` step above builds on `34bffa95d455`.
+- 2026-12-02: the `-was` fixed answers one row per request, written before any lab result of this step was read. The routes on
+  `qwen2.5:3b` at 20 rows per request were worse than on `qwen2.5:1.5b` (twelfth round), so the copying comes from many rows in one
+  request, not from the small model: one row per request is how the current stages reach 538 categories and 139 notes on
+  `qwen2.5:3b`. This step runs the category route and the note route with the `-was` prompts (`prompts/lab/category-<category>-was.md`,
+  `note-<note>-was.md`, `note-empty-was.md`) on `qwen2.5:1.5b`, one row per request (`teams/lab-category-route-was-b1.yml`,
+  `teams/lab-note-route-was-b1.yml`). That is as many requests as now, each to a model about 1.8 times faster per request in the
+  ninth round. Lab on the 22 seeds already looked at with `lab/route_lab.py` (categories with the vendor set right first): the
+  category route goes on only if it fixes at least 538 dirty categories and breaks none (run 87); the note route only if it fixes at
+  least 139 notes and breaks at most 1 (run 88). The candidate is the file that stands after the routes-on-`qwen2.5:3b` step, with
+  the routes that pass in place of the `category` and `note` stages, the passing prompts copied to `prompts/column-locks/`, and the
+  old stage, unchanged, as the route's fallback for any other value (no row of the generator reaches it: every category route value
+  is one of the 31 vendors once `vendor-fix` has run, and every note value is in the table). If neither passes, there is no
+  candidate. Candidate `teams/column-locks-v12.yml` (labels `column-locks-v12-<seed>`). New held-out seeds: the next five draws of
+  `random.Random(20261202)` after the routes-on-`qwen2.5:3b` step's (draws 43 to 47), skipping any seed already run, and the
+  rehearsal seed the draw after them. Paired comparison, one run per file per seed, the current file first. Accepted only if all
+  hold: (i) mean net repair over the five seeds not lower than the current file's, and cells lost not more; (ii) lighter or faster:
+  fewer GB of model weights, or the same weights and mean team seconds at least 10 % lower; (iii) no duplicate or junk row kept, no
+  real row dropped and no failed request on any of the five seeds; (iv) every request within 3,300 tokens. Cut-off: 2026-12-02 22:30
+  UTC. If accepted: three runs on 12345 and a fresh-clone rehearsal, headline card by the same rule. Otherwise `team.yml` stays as it
+  is. A screen recording made before the decision drops the candidate.
 
 ## Runs
 

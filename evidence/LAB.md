@@ -398,6 +398,12 @@ The two routes cut the category and note stages from 50 requests each per fight 
 cells. This round runs them unchanged with every stage on `qwen2.5:3b`, which the team loads anyway, so a pass costs no weights and
 saves request seconds. The rules were written before the runs ([EXPERIMENTS.md](EXPERIMENTS.md), Deviations, 2026-12-02).
 
+## Thirteenth round (2026-12-02): the `-was` fixed answers, one row per request
+
+On `qwen2.5:3b` the routes did worse than on `qwen2.5:1.5b` (twelfth round), so the copying comes from putting many rows in one
+request. This round keeps the `-was` prompts and `qwen2.5:1.5b` and sends one row per request, as the current stages do. The rules
+were written before the runs ([EXPERIMENTS.md](EXPERIMENTS.md), Deviations, 2026-12-02).
+
 ## Every run
 
 | Run | Column | Label | Configuration | Prompt (sha) | Seeds | Fixed | Broken | Lost | Net | Seconds | Max tokens |
