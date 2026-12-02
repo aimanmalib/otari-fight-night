@@ -378,6 +378,12 @@ form the generator can leave in the column and say none of them is kept; the `-w
 before the answer, so the copy has a place to go. The rules for taking either are in [EXPERIMENTS.md](EXPERIMENTS.md) (Deviations,
 2026-12-02).
 
+## Twelfth round (2026-12-02): the routes on `qwen2.5:3b`
+
+The two routes cut the category and note stages from 50 requests each per fight to about eight, but on `qwen2.5:1.5b` they lost
+cells. This round runs them unchanged with every stage on `qwen2.5:3b`, which the team loads anyway, so a pass costs no weights and
+saves request seconds. The rules were written before the runs ([EXPERIMENTS.md](EXPERIMENTS.md), Deviations, 2026-12-02).
+
 ## Every run
 
 | Run | Column | Label | Configuration | Prompt (sha) | Seeds | Fixed | Broken | Lost | Net | Seconds | Max tokens |

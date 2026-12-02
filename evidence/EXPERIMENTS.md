@@ -366,6 +366,25 @@ delta over every seed the final team ran, and the full table of seeds is printed
   script stopped, and a run with no result does not meet the rule; `vendor-steps.md` on `qwen2.5:1.5b` fixed 361 of 370 vendors (369
   on `qwen2.5:3b`). Nothing passes, so the step has no candidate: `team.yml` stays at `34bffa95d455`, no `column-locks-v9` file or
   fight exists, and the draws 25 to 30 set aside for it stay unrun. The fixed-answer step above builds on `34bffa95d455`.
+- 2026-12-02: the routes on the model the team already loads, written before any lab result of this step was read. The judging
+  page counts seconds as well as GB. The category and note stages send one row per request to `qwen2.5:3b`, 50 requests each per
+  fight and about 69 of the final file's 168 request seconds on the headline card. The category route and the note route need only
+  about eight requests each, but on `qwen2.5:1.5b` they lost cells (runs 90 and 91; the `-list` category prompts too, eleventh
+  round). This step runs the same two routes, the same fixed-answer prompts (`prompts/column-locks/category-<category>.md`,
+  `note-<note>.md`, `note-empty.md`) and the same 20 rows per request with every stage on `qwen2.5:3b`, which the team loads anyway,
+  so the weights do not change (`teams/lab-category-route-3b.yml`, `teams/lab-note-route-3b.yml`). Lab on the 22 seeds already looked
+  at with `lab/route_lab.py` (categories with the vendor set right first): the category route goes on only if it fixes at least 538
+  dirty categories and breaks none (run 87); the note route only if it fixes at least 139 notes and breaks at most 1 (run 88). The
+  candidate is the file that stands after the fixed-answer step, with the routes that pass in place of the `category` and `note`
+  stages (the old stage stays as the route's fallback for any other value). If neither passes, there is no candidate. Candidate
+  `teams/column-locks-v11.yml` (labels `column-locks-v11-<seed>`). New held-out seeds: the next five draws of
+  `random.Random(20261202)` after the fixed-answer step's (draws 37 to 41), skipping any seed already run, and the rehearsal seed the
+  draw after them. Paired comparison, one run per file per seed, the current file first. Accepted only if all hold: (i) mean net
+  repair over the five seeds not lower than the current file's, and cells lost not more; (ii) lighter or faster: fewer GB of model
+  weights, or the same weights and mean team seconds at least 10 % lower; (iii) no duplicate or junk row kept, no real row dropped
+  and no failed request on any of the five seeds; (iv) every request within 3,300 tokens. Cut-off: 2026-12-02 22:30 UTC. If
+  accepted: three runs on 12345 and a fresh-clone rehearsal, headline card by the same rule. Otherwise `team.yml` stays as it is. A
+  screen recording made before the decision drops the candidate.
 
 ## Runs
 
