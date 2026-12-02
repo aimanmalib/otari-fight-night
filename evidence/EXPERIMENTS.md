@@ -447,6 +447,11 @@ delta over every seed the final team ran, and the full table of seeds is printed
 - 2026-12-02: addition to the one-model step, written before any of its lab results was read. Its comparison half (the final file
   on draws 49 to 53) starts as soon as its lab finishes, whatever the lab shows, so the GPU does not wait for a decision; if the lab
   leaves no candidate, those five runs are five more held-out runs of the final file, like the robustness runs above.
+- 2026-12-02: a second addition to the one-model step, written before any of its lab results was read. The rerun that decides is
+  on the organizers' 16 GB machine, which may be slower than this laptop's GPU, and the kit cuts a request at 120 seconds. The
+  sweeps send 12 to 15 rows per request, and on `qwen2.5:3b` such a request takes longer than on `qwen2.5:1.5b`. So if the candidate
+  is accepted, its robustness run with Ollama on the CPU only (seed 886617, registered above) must have no failed request; if it has
+  one, `team.yml` goes back to `34bffa95d455`, because a timeout on the rerun machine would cost more than the weights save.
 
 ## Runs
 
