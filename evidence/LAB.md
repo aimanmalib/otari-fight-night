@@ -283,6 +283,34 @@ and fixed 262 of 263, against 2 broken, 9 rows unanswered and 261 fixed at batch
 cost is time: about 4 seconds per fight for `amount` and 10 for `vendor-keep`. The candidate (`amount` and `vendor-keep` both at
 batch 1, `teams/column-locks-v5.yml`) goes to the paired fights on the new held-out seeds.
 
+## Eighth round (2026-12-02): the date guard and the every-row sweep, on the cells the final file still loses
+
+The final file (`45997c765a7b`) lost three day-first dates written day-month-year in its nine runs (the date prompt already
+says how to read them; the model does not always follow it), and its fresh-clone rehearsal kept one duplicate row because both
+sweeps left the same id unread. Both changes were measured on their own here, on the 22 seeds already looked at (the 16 of the
+seventh round, the five held-out seeds of the T5 comparison and its rehearsal seed 919241), before any fight; the rules for
+taking them were written first ([EXPERIMENTS.md](EXPERIMENTS.md), Deviations, 2026-12-02).
+
+Dates, `qwen2.5:3b` at one row per request (1,100 rows, 453 dirty dates, 647 clean):
+
+| Run | Prompt | Fixed | Broken | Net | Seconds | Max tokens |
+|---|---|---|---|---|---|---|
+| 79 | `column-locks/date.md` (the final file) | 446/453 | 0/647 | 446 | 649.4 | 517 |
+| 80 | `lab/date-guard.md`: every answer starts with 2026- and is ten characters long | 453/453 | 0/647 | 453 | 650.7 | 548 |
+| 81 | `lab/date-guard-example.md`: the same guard and one day-first example | 451/453 | 0/647 | 451 | 645.5 | 581 |
+
+Duplicate sweeps, `qwen2.5:1.5b`, batches of 15 and 12, one run per seed ([lab/sweep_lab.py](lab/sweep_lab.py)):
+
+| Sweep prompt | Rows unread, first sweep | Rows unread, second sweep | Duplicates kept | Real ids lost | Seconds |
+|---|---|---|---|---|---|
+| `sweep.md` (the final file) | 125 / 1259 | 101 / 1105 | 0 | 0 | 298.1 |
+| `sweep-every-row.md` | 20 / 1259 | 5 / 1102 | 0 | 0 | 276.7 |
+
+The guard alone fixed every dirty date on these seeds and broke none; with the example added, two dates stayed wrong, so the
+guard without an example value is taken. The every-row sweep left far fewer rows unread in both sweeps, kept no duplicate and
+was not slower. Neither lab can show a kept duplicate directly (none of the 44 sweep runs kept one); the unread rows are the risk
+measure, as in the third round. Both go to the paired fights as `teams/column-locks-v6.yml`.
+
 ## Every run
 
 | Run | Column | Label | Configuration | Prompt (sha) | Seeds | Fixed | Broken | Lost | Net | Seconds | Max tokens |
@@ -365,3 +393,6 @@ batch 1, `teams/column-locks-v5.yml`) goes to the paired fights on the new held-
 | 76 | vendor | t5-vendor-keep-b15-base | `qwen2.5:3b` b1 route + keep `qwen2.5:1.5b` `vendor-keep.md` b15 | `column-locks/vendor.md` (4277e78576c1) | 16 | 261/263 | 2/537 | 9 | 259 | 278.0 | 1395 |
 | 77 | vendor | t5-vendor-keep-b1 | `qwen2.5:3b` b1 route + keep `qwen2.5:1.5b` `vendor-keep.md` b1 | `column-locks/vendor.md` (4277e78576c1) | 16 | 262/263 | 0/537 | 0 | 262 | 445.6 | 549 |
 | 78 | vendor | t5-vendor-keep-b5 | `qwen2.5:3b` b1 route + keep `qwen2.5:1.5b` `vendor-keep.md` b5 | `column-locks/vendor.md` (4277e78576c1) | 16 | 259/263 | 0/537 | 0 | 259 | 291.1 | 592 |
+| 79 | date | t6-date-base | `qwen2.5:3b` b1 | `column-locks/date.md` (0f1030360a62) | 22 | 446/453 | 0/647 | 0 | 446 | 649.4 | 517 |
+| 80 | date | t6-date-guard | `qwen2.5:3b` b1 | `lab/date-guard.md` (b43d5fa8f1a9) | 22 | 453/453 | 0/647 | 0 | 453 | 650.7 | 548 |
+| 81 | date | t6-date-guard-example | `qwen2.5:3b` b1 | `lab/date-guard-example.md` (8bcd76553b5e) | 22 | 451/453 | 0/647 | 0 | 451 | 645.5 | 581 |

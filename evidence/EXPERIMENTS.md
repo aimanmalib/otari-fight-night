@@ -217,6 +217,13 @@ delta over every seed the final team ran, and the full table of seeds is printed
   Cut-off: 2026-12-02 14:30 UTC. If accepted: three runs on seed 12345 and a fresh-clone rehearsal on 247739, and the headline
   card by the same rule as before. Otherwise `team.yml` stays at the bytes of the current file (`45997c765a7b`). A screen
   recording of the current file made before the decision drops the candidate.
+- 2026-12-02: lab step of the date guard and the every-row sweep ([LAB.md](LAB.md), eighth round, runs 79 to 81 and the last two
+  lines of `lab/sweep-results.jsonl`). Dates: the current prompt fixed 446 of 453 dirty dates on the 22 seeds, the guard 453,
+  the guard with the example 451, all with no clean date broken, so (a) takes the guard without an example value
+  (`prompts/column-locks/date-guard.md`, a copy of `prompts/lab/date-guard.md`). Sweeps: the current prompt left
+  125 and 101 rows unread in the two sweeps, the every-row prompt 20 and 5; neither kept a duplicate, so (b) is
+  taken. The candidate `teams/column-locks-v6.yml` is the current file with those three prompt lines changed; models and batch
+  sizes are unchanged. The paired fights start with the current file on the five new held-out seeds.
 
 ## Runs
 
