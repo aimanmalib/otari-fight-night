@@ -356,6 +356,15 @@ like the category's (`teams/lab-note-route.yml`): every value the generator can 
 states its one right note. The rules for taking any of them were written before their runs ([EXPERIMENTS.md](EXPERIMENTS.md),
 Deviations, 2026-12-02).
 
+## Eleventh round (2026-12-02): fixed answers the small model cannot copy over
+
+The category route and the note route lost cells the same way. In most replies `qwen2.5:1.5b` wrote the answer its prompt states for
+every row, but for some rows it copied the value already in the column when that looked like a fair answer (`supermarket` for a
+grocery, `leisure` for a cinema). Two prompt sets for the same stages, both written before their runs: the `-list` prompts name every
+form the generator can leave in the column and say none of them is kept; the `-was` prompts also ask for the old value under "was"
+before the answer, so the copy has a place to go. The rules for taking either are in [EXPERIMENTS.md](EXPERIMENTS.md) (Deviations,
+2026-12-02).
+
 ## Every run
 
 | Run | Column | Label | Configuration | Prompt (sha) | Seeds | Fixed | Broken | Lost | Net | Seconds | Max tokens |

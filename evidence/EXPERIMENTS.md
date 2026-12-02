@@ -328,6 +328,31 @@ delta over every seed the final team ran, and the full table of seeds is printed
 - 2026-12-02: the category route lab against its rule (run 90): 486 of 540 dirty categories fixed and none broken, against 538 for
   the current stage on `qwen2.5:3b` (run 87). No candidate: `team.yml` stays at `34bffa95d455`, no `column-locks-v8` file or fight
   exists, and the draws 19 to 24 set aside for it stay unrun. The small-model step above therefore builds on `34bffa95d455`.
+- 2026-12-02: fixed answers the small model cannot copy over, written before any lab result of this step was read. Both routes
+  lost cells the same way: the category route fixed 486 of 540 (run 90) and the note route 130 of 160 (tenth round), and a logged
+  diagnosis of the category route on two seeds (not a decision run) shows `qwen2.5:1.5b` writing the stated category for most rows
+  but copying the value already in the column for some (`supermarket`, `food shopping`, `leisure`, `Office`, a blank, an amount the
+  swap moved there). Two prompt sets for the same routes, the same stages and the same 20 rows per request: the `-list` prompts
+  (`prompts/lab/category-<category>-list.md`, `prompts/lab/note-<note>-list.md`, `prompts/lab/note-empty-list.md`) name every form
+  the generator can leave in the column (from `fightnight/corrupt.py`: the four synonyms of the category, another word, a number or
+  amount, a blank, spaces or a tab; for a note: curly quotes, a tab, spaces) and say each becomes the stated answer and nothing is
+  kept; the `-was` prompts say the same and also ask for the old value under "was" before the answer. Lab on the 22 seeds already
+  looked at, with `lab/route_lab.py` and the fragments `teams/lab-category-route-list.yml`, `-was.yml`, `teams/lab-note-route-list.yml`
+  and `-was.yml` (categories with the vendor set right first). For each column the set that fixes more (then breaks fewer, then is
+  faster) goes on only if it reaches the `qwen2.5:3b` baseline: at least 538 dirty categories fixed and none broken (run 87); at least
+  139 notes fixed and at most 1 broken (run 88). The candidate is the file that stands after the small-model step, with the routes
+  that pass and the passing prompts copied to `prompts/column-locks/`. If after that `qwen2.5:3b` is left only on stages that have
+  passed a lab on a smaller model in this or the earlier steps (with the two junk stages and the category route's fallback, which
+  see a few rows per fight at most), all of them move: `date` to `qwen2.5:1.5b` if one of the small-model step's date prompts passed,
+  otherwise to `qwen2.5-coder:1.5b` (run 86), and `qwen2.5:3b` leaves the team. If neither column passes, there is no candidate. The
+  candidate is `teams/column-locks-v10.yml` (labels `column-locks-v10-<seed>`). New held-out seeds: the next five draws of
+  `random.Random(20261202)` after the small-model step's (draws 31 to 35), skipping any seed already run, and the rehearsal seed the
+  draw after them. Paired comparison, one run per file per seed, the current file first. Accepted only if all hold: (i) mean net
+  repair over the five seeds not lower than the current file's, and cells lost not more; (ii) lighter or faster: fewer GB of model
+  weights, or the same weights and mean team seconds at least 10 % lower; (iii) no duplicate or junk row kept, no real row dropped
+  and no failed request on any of the five seeds; (iv) every request within 3,300 tokens. Cut-off: 2026-12-02 22:30 UTC. If
+  accepted: three runs on 12345 and a fresh-clone rehearsal, headline card by the same rule. Otherwise `team.yml` stays as it is. A
+  screen recording made before the decision drops the candidate.
 
 ## Runs
 

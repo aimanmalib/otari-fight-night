@@ -1,0 +1,93 @@
+# Lab fragment (eleventh round): the category route with the `-list` prompts, run alone by evidence/lab/route_lab.py.
+name: lab-category-route-list
+stages:
+  - name: category-split
+    type: route
+    by: vendor
+    to:
+      "Whole Harvest Market": category-groceries
+      "Corner Grocer": category-groceries
+      "Fresh Fields": category-groceries
+      "Daily Pantry": category-groceries
+      "Blue Fork Bistro": category-dining
+      "Taco Lane": category-dining
+      "Noodle House": category-dining
+      "Sunrise Diner": category-dining
+      "Metro Transit": category-transport
+      "City Cab Co": category-transport
+      "Rapid Rail": category-transport
+      "Blue Line Scooters": category-transport
+      "Northside Power": category-utilities
+      "Clearwater Utility": category-utilities
+      "Fiber Net": category-utilities
+      "Metro Gas": category-utilities
+      "Maple Court Apartments": category-rent
+      "Riverside Lofts": category-rent
+      "Oak Street Property": category-rent
+      "Starlight Cinema": category-entertainment
+      "Vinyl Vault": category-entertainment
+      "Game Den": category-entertainment
+      "Riverside Theater": category-entertainment
+      "Greenleaf Pharmacy": category-health
+      "Summit Dental": category-health
+      "Wellness Clinic": category-health
+      "Clear Vision Optics": category-health
+      "Paper Trail Supply": category-office
+      "Desk Depot": category-office
+      "Print Hub": category-office
+      "Cable Depot": category-office
+      "*": category
+  - name: category-groceries
+    type: vote
+    models: [qwen2.5:1.5b]
+    column: category
+    batch: 20
+    prompt: ../prompts/lab/category-groceries-list.md
+  - name: category-dining
+    type: vote
+    models: [qwen2.5:1.5b]
+    column: category
+    batch: 20
+    prompt: ../prompts/lab/category-dining-list.md
+  - name: category-transport
+    type: vote
+    models: [qwen2.5:1.5b]
+    column: category
+    batch: 20
+    prompt: ../prompts/lab/category-transport-list.md
+  - name: category-utilities
+    type: vote
+    models: [qwen2.5:1.5b]
+    column: category
+    batch: 20
+    prompt: ../prompts/lab/category-utilities-list.md
+  - name: category-rent
+    type: vote
+    models: [qwen2.5:1.5b]
+    column: category
+    batch: 20
+    prompt: ../prompts/lab/category-rent-list.md
+  - name: category-entertainment
+    type: vote
+    models: [qwen2.5:1.5b]
+    column: category
+    batch: 20
+    prompt: ../prompts/lab/category-entertainment-list.md
+  - name: category-health
+    type: vote
+    models: [qwen2.5:1.5b]
+    column: category
+    batch: 20
+    prompt: ../prompts/lab/category-health-list.md
+  - name: category-office
+    type: vote
+    models: [qwen2.5:1.5b]
+    column: category
+    batch: 20
+    prompt: ../prompts/lab/category-office-list.md
+  - name: category
+    type: vote
+    models: [qwen2.5:3b]
+    column: category
+    batch: 1
+    prompt: ../prompts/column-locks/category.md

@@ -1,0 +1,106 @@
+# Lab fragment (eleventh round): the note route with the `-was` prompts, run alone by evidence/lab/route_lab.py.
+# Every value the generator can leave in a note (fightnight/corrupt.py: spaces, tabs, curly quotes), stripped as the route strips
+# it, goes to the stage that writes its one right note; an empty note goes to a stage that writes ""; anything else to `note`.
+name: lab-note-route-was
+stages:
+  - name: note-split
+    type: route
+    by: note
+    to:
+      "": note-empty
+      "monthly": note-monthly
+      "“monthly”": note-monthly
+      "“\tmonthly”": note-monthly
+      "“  monthly”": note-monthly
+      "“monthly   ”": note-monthly
+      "reimbursable": note-reimbursable
+      "“reimbursable”": note-reimbursable
+      "“\treimbursable”": note-reimbursable
+      "“  reimbursable”": note-reimbursable
+      "“reimbursable   ”": note-reimbursable
+      "shared with roommate": note-shared-with-roommate
+      "shared  with  roommate": note-shared-with-roommate
+      "“shared with roommate”": note-shared-with-roommate
+      "“\tshared with roommate”": note-shared-with-roommate
+      "“  shared with roommate”": note-shared-with-roommate
+      "“shared  with  roommate”": note-shared-with-roommate
+      "“shared with roommate   ”": note-shared-with-roommate
+      "receipt attached": note-receipt-attached
+      "receipt  attached": note-receipt-attached
+      "“receipt attached”": note-receipt-attached
+      "“\treceipt attached”": note-receipt-attached
+      "“receipt  attached”": note-receipt-attached
+      "“  receipt attached”": note-receipt-attached
+      "“receipt attached   ”": note-receipt-attached
+      "paid by card": note-paid-by-card
+      "paid  by  card": note-paid-by-card
+      "“paid by card”": note-paid-by-card
+      "“\tpaid by card”": note-paid-by-card
+      "“  paid by card”": note-paid-by-card
+      "“paid  by  card”": note-paid-by-card
+      "“paid by card   ”": note-paid-by-card
+      "auto-pay": note-auto-pay
+      "“auto-pay”": note-auto-pay
+      "“\tauto-pay”": note-auto-pay
+      "“  auto-pay”": note-auto-pay
+      "“auto-pay   ”": note-auto-pay
+      "gift": note-gift
+      "“gift”": note-gift
+      "“\tgift”": note-gift
+      "“  gift”": note-gift
+      "“gift   ”": note-gift
+      "*": note
+  - name: note-empty
+    type: vote
+    models: [qwen2.5:1.5b]
+    column: note
+    batch: 20
+    prompt: ../prompts/lab/note-empty-was.md
+  - name: note-monthly
+    type: vote
+    models: [qwen2.5:1.5b]
+    column: note
+    batch: 20
+    prompt: ../prompts/lab/note-monthly-was.md
+  - name: note-reimbursable
+    type: vote
+    models: [qwen2.5:1.5b]
+    column: note
+    batch: 20
+    prompt: ../prompts/lab/note-reimbursable-was.md
+  - name: note-shared-with-roommate
+    type: vote
+    models: [qwen2.5:1.5b]
+    column: note
+    batch: 20
+    prompt: ../prompts/lab/note-shared-with-roommate-was.md
+  - name: note-receipt-attached
+    type: vote
+    models: [qwen2.5:1.5b]
+    column: note
+    batch: 20
+    prompt: ../prompts/lab/note-receipt-attached-was.md
+  - name: note-paid-by-card
+    type: vote
+    models: [qwen2.5:1.5b]
+    column: note
+    batch: 20
+    prompt: ../prompts/lab/note-paid-by-card-was.md
+  - name: note-auto-pay
+    type: vote
+    models: [qwen2.5:1.5b]
+    column: note
+    batch: 20
+    prompt: ../prompts/lab/note-auto-pay-was.md
+  - name: note-gift
+    type: vote
+    models: [qwen2.5:1.5b]
+    column: note
+    batch: 20
+    prompt: ../prompts/lab/note-gift-was.md
+  - name: note
+    type: vote
+    models: [qwen2.5:1.5b]
+    column: note
+    batch: 1
+    prompt: ../prompts/column-locks/note.md
