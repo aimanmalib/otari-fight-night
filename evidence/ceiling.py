@@ -36,7 +36,9 @@ FINAL_RUNS = [
     "column-locks-v6-705397", "column-locks-v6-673575", "column-locks-v6-597492", "column-locks-v6-888083",
     "column-locks-v6-141893", "column-locks-v6-496649", "column-locks-v6-182484", "column-locks-v6-365634",
     "column-locks-v6-210128", "column-locks-v6-292320", "column-locks-v6-16771", "column-locks-v6-1491", "column-locks-v6-4419",
-    "column-locks-v6-8063", "column-locks-v6-18698", "rehearsal-247739",
+    "column-locks-v6-8063", "column-locks-v6-18698", "rehearsal-247739", "column-locks-v6-20261120", "column-locks-v6-20261128",
+    "column-locks-v6-4242", "column-locks-v6-777", "column-locks-v6-230155", "column-locks-v6-995201", "column-locks-v6-82511",
+    "column-locks-v6-104166", "column-locks-v6-897269",
 ]
 
 

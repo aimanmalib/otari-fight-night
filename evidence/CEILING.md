@@ -42,19 +42,30 @@ uv run python evidence/ceiling.py
 | `column-locks-v6-8063` | 8063 | 121 | 2 | 98.3 % | 98.3 % | 119 of 119 | 0 | 37.2 % |
 | `column-locks-v6-18698` | 18698 | 90 | 3 | 96.7 % | 94.4 % | 86 of 87 | 1 | 51.1 % |
 | `rehearsal-247739` | 247739 | 89 | 2 | 97.8 % | 97.8 % | 87 of 87 | 0 | 44.9 % |
+| `column-locks-v6-20261120` | 20261120 | 88 | 1 | 98.9 % | 98.9 % | 87 of 87 | 0 | 48.9 % |
+| `column-locks-v6-20261128` | 20261128 | 105 | 2 | 98.1 % | 98.1 % | 103 of 103 | 0 | 62.9 % |
+| `column-locks-v6-4242` | 4242 | 93 | 0 | 100.0 % | 100.0 % | 93 of 93 | 0 | 52.7 % |
+| `column-locks-v6-777` | 777 | 85 | 0 | 100.0 % | 100.0 % | 85 of 85 | 0 | 64.7 % |
+| `column-locks-v6-230155` | 230155 | 90 | 1 | 98.9 % | 96.7 % | 87 of 89 | 0 | 52.2 % |
+| `column-locks-v6-995201` | 995201 | 101 | 2 | 98.0 % | 98.0 % | 99 of 99 | 0 | 61.4 % |
+| `column-locks-v6-82511` | 82511 | 96 | 1 | 99.0 % | 99.0 % | 95 of 95 | 0 | 52.1 % |
+| `column-locks-v6-104166` | 104166 | 83 | 2 | 97.6 % | 95.2 % | 79 of 81 | 0 | 55.4 % |
+| `column-locks-v6-897269` | 897269 | 87 | 2 | 97.7 % | 97.7 % | 85 of 85 | 0 | 55.2 % |
 
-Over the 24 runs: 2,200 dirty cells, 32 of them blanked notes. The team fixed 2,165 of the 2,168 cells that can be fixed (99.9 %)
-and broke 2 clean cells. The best net repair any team could reach on these files averages 98.6 %; the team's mean is 98.35 %. The
-stock team fixed 1,292 and broke 216 on the same files. On 21 of the 24 files the team reached the best possible net repair,
-including all ten held-out seeds drawn after the file was final (909 of 909 recoverable cells, none broken) and four of the five
-stress seeds.
+Over the 33 runs: 3,028 dirty cells, 43 of them blanked notes. The team fixed 2,978 of the 2,985 cells that can be fixed (99.8 %)
+and broke 2 clean cells. The best net repair any team could reach on these files averages 98.6 %; the team's mean is 98.30 %. The
+stock team fixed 1,805 and broke 263 on the same files. On 28 of the 33 files the team reached the best possible net repair,
+including all four seeds other entrants published and thirteen of the fifteen held-out seeds drawn after the file was final.
 
 The `note` column of the final team never misses a note that can be known: every note it missed in these runs was a blanked one.
 
 ## Where the team still loses cells
 
-From the cleaned files of the 24 runs, five cells in all, of three kinds:
+From the cleaned files of the 33 runs, nine cells in all, of four kinds:
 
+- `vendor` (`qwen2.5:3b`, one row per request) with the first two letters swapped: `aCble Depot` came back as `Metro Gas` instead of
+  `Cable Depot`, and the category followed the wrong vendor (`utilities` for `office`). On two seeds (230155 and 104166), two cells
+  each.
 - `amount` (`qwen2.5:1.5b`, one row per request), on a row where the generator swapped the amount and the category: the amount was
   taken from the category column but kept its currency sign (`$ 89.17` on 248155, `$1523.07` on 18698). Twice.
 - `category` (`qwen2.5:3b`, one row per request): a clean `dining` changed to `entertainment` for a diner (Noodle House on 530926,
