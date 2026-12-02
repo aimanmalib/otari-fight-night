@@ -1,6 +1,6 @@
 # Submission
 
-Entry for the **Mozilla Otari Hackathon - Developers Wilding Jam Sesh #1** (Fight Night). Team: `team.yml` (sha256 `afb649d56e1e`)
+Entry for the **Mozilla Otari Hackathon - Developers Wilding Jam Sesh #1** (Fight Night). Team: `team.yml` (sha256 `45997c765a7b`)
 with its prompts in [prompts/column-locks/](prompts/column-locks/). Every number below comes from
 [evidence/EXPERIMENTS.md](evidence/EXPERIMENTS.md), where every recorded run is listed.
 
@@ -10,18 +10,18 @@ Seed 12345 is the seed the kit's AGENTS.md uses for the run before submitting. T
 so every team's delta is large there. Read the mean and the lowest next to it.
 
 +81.5 is the highest delta of the 9 recorded 50-row runs of the final `team.yml` on 7 seeds, all with Ollama on the laptop GPU.
-Over all 9 the mean delta is **+57.2** and the lowest is **+37.6** (seed 261301, where the stock team itself reached 62.4 %). Three
-of the 9 runs are on seed 12345 (+80.2, +79.0, +81.5), which lifts that mean: on the five held-out seeds alone the mean delta is
-+46.1. The team kept no duplicate or junk row, dropped no real row and had no failed request in any of the 9. The card was picked
-by the rule written down before the first run of this file: its run with the highest delta ([evidence/EXPERIMENTS.md](evidence/EXPERIMENTS.md),
-Deviations, 2026-12-02).
+Over all 9 the mean delta is **+57.0** and the lowest is **+28.6** (seed 639674, where the stock team itself reached 69.2 %). Three
+of the 9 runs are on seed 12345 (+80.2, +77.8, +81.5), which lifts that mean: on the five held-out seeds alone the mean delta is
++46.5. The team dropped no real row, kept no junk row and had no failed request in any of the 9; it kept one duplicate row in one
+run, the fresh-clone rehearsal (below). The card was picked by the rule written down before the first run of this file: its run
+with the highest delta ([evidence/EXPERIMENTS.md](evidence/EXPERIMENTS.md), Deviations, 2026-12-02).
 
-Card files: [fight-card.json](fight-card.json) and [fight-card.md](fight-card.md) at the repo root, as the organizers asked on Discord. The same run is kept as [evidence/cards/final.json](evidence/cards/final.json) with its [request log](evidence/cards/final.log.jsonl) and [terminal output](evidence/cards/column-locks-v4-12345-r3.terminal.txt). Check it with `make check-card CARD=fight-card.json`.
+Card files: [fight-card.json](fight-card.json) and [fight-card.md](fight-card.md) at the repo root, as the organizers asked on Discord. The same run is kept as [evidence/cards/final.json](evidence/cards/final.json) with its [request log](evidence/cards/final.log.jsonl) and [terminal output](evidence/cards/column-locks-v5-12345-r3.terminal.txt). Check it with `make check-card CARD=fight-card.json`.
 
 ````markdown
 # Fight card: Otari Fight Night
 
-**column-locks** beat the stock team by **+81.5 points**: net repair 100.0% vs 18.5% on 50 rows (58 messy, 81 problems), preset `medium`. Generated 2026-12-02T04:44:10+00:00.
+**column-locks** beat the stock team by **+81.5 points**: net repair 100.0% vs 18.5% on 50 rows (58 messy, 81 problems), preset `medium`. Generated 2026-12-02T09:31:32+00:00.
 
 Net repair = (dirty cells fixed - clean cells broken) / dirty cells. An untouched file scores 0. Removing duplicates and junk earns nothing (the referee can do that); keeping them costs.
 
@@ -40,22 +40,22 @@ Net repair = (dirty cells fixed - clean cells broken) / dirty cells. An untouche
 | Team file | `teams/stock.yml` | `team.yml` |
 | Models | `qwen2.5:3b` | `qwen2.5:3b`, `qwen2.5:1.5b` |
 | Net repair | 18.5% | **100.0%** (+81.5) |
-| Problems fixed | 42 / 81 | 81 / 81 |
-| Clean cells broken | 27 | 0 |
+| Problems fixed | 41 / 81 | 81 / 81 |
+| Clean cells broken | 26 | 0 |
 | Cells exactly right (reference) | 75.1% | 100.0% |
 | Duplicates kept | 0 | 0 |
 | Real rows dropped | 0 | 0 |
 | Junk rows kept | 3 | 0 |
-| Rows a model lost or garbled (kept as-is) | 9 | 2 |
+| Rows a model lost or garbled (kept as-is) | 9 | 5 |
 | Failed requests (timeouts, gateway errors) | 0 | 0 |
-| Real rows a model tried to delete (refused) | 43 | 93 |
-| Request seconds (including failures) | 72.3 | 142.6 |
-| Requests | 12 | 191 |
+| Real rows a model tried to delete (refused) | 43 | 90 |
+| Request seconds (including failures) | 74.8 | 171.7 |
+| Requests | 12 | 262 |
 | Model weights loaded | 1.93 GB | 2.92 GB |
 | Net repair per GB | 9.6 | 34.2 |
 | Requests served locally | 100% | 100% |
 
-Repair rate per column, stock: date 65.0%, vendor 17.6%, amount 84.6%, category 50.0%, note 33.3%
+Repair rate per column, stock: date 65.0%, vendor 17.6%, amount 84.6%, category 46.4%, note 33.3%
 
 Repair rate per column, yours: date 100.0%, vendor 100.0%, amount 100.0%, category 100.0%, note 100.0%
 
@@ -63,44 +63,44 @@ Repair rate per column, yours: date 100.0%, vendor 100.0%, amount 100.0%, catego
 
 | | stock | yours |
 |---|---|---|
-| Requests | 12 | 191 |
+| Requests | 12 | 262 |
 | Errors | 0 | 0 |
-| Prompt tokens | 17572 | 82599 |
-| Completion tokens | 6554 | 12542 |
-| Avg gateway latency (ms) | 5990 | 712 |
+| Prompt tokens | 17572 | 104358 |
+| Completion tokens | 6552 | 14412 |
+| Avg gateway latency (ms) | 6190 | 604 |
 | Cost | $0.00 | $0.00 |
 
 ## Your team, stage by stage
 
 | Stage | Model | Requests | Rows | Seconds | Rows lost or garbled | Failed requests |
 |---|---|---|---|---|---|---|
-| junk | qwen2.5:3b | 3 | 3 | 4.5 | 0 | 0 |
+| junk | qwen2.5:3b | 3 | 3 | 4.7 | 0 | 0 |
 | junk-again | qwen2.5:3b | 0 | 0 | 0.0 | 0 | 0 |
-| sweep | qwen2.5:1.5b | 4 | 55 | 6.3 | 0 | 0 |
-| sweep-again | qwen2.5:1.5b | 5 | 50 | 5.7 | 2 | 0 |
-| amount | qwen2.5:1.5b | 10 | 50 | 8.6 | 0 | 0 |
-| vendor-keep | qwen2.5:1.5b | 3 | 34 | 4.7 | 0 | 0 |
-| vendor-fix | qwen2.5:3b | 16 | 16 | 13.5 | 0 | 0 |
-| category | qwen2.5:3b | 50 | 50 | 35.4 | 0 | 0 |
-| date | qwen2.5:3b | 50 | 50 | 32.1 | 0 | 0 |
-| note | qwen2.5:3b | 50 | 50 | 31.8 | 0 | 0 |
+| sweep | qwen2.5:1.5b | 4 | 55 | 6.4 | 0 | 0 |
+| sweep-again | qwen2.5:1.5b | 5 | 50 | 5.4 | 5 | 0 |
+| amount | qwen2.5:1.5b | 50 | 50 | 16.3 | 0 | 0 |
+| vendor-keep | qwen2.5:1.5b | 34 | 34 | 17.8 | 0 | 0 |
+| vendor-fix | qwen2.5:3b | 16 | 16 | 13.8 | 0 | 0 |
+| category | qwen2.5:3b | 50 | 50 | 39.7 | 0 | 0 |
+| date | qwen2.5:3b | 50 | 50 | 33.8 | 0 | 0 |
+| note | qwen2.5:3b | 50 | 50 | 33.8 | 0 | 0 |
 
 ### Where the work went
 
 | Stage | Prompt tokens | Completion tokens | Token share | Request time share | Providers (requests) |
 |---|---|---|---|---|---|
-| junk | 530 | 401 | 1.0% | 3.2% | ollama: 3 |
+| junk | 530 | 401 | 0.8% | 2.7% | ollama: 3 |
 | junk-again | 0 | 0 | 0.0% | 0.0% | n/a |
-| sweep | 3968 | 833 | 5.0% | 4.4% | ollama: 4 |
-| sweep-again | 3886 | 730 | 4.9% | 4.0% | ollama: 5 |
-| amount | 6981 | 1057 | 8.4% | 6.0% | ollama: 10 |
-| vendor-keep | 2422 | 643 | 3.2% | 3.3% | ollama: 3 |
-| vendor-fix | 6312 | 1101 | 7.8% | 9.5% | ollama: 16 |
-| category | 20515 | 2820 | 24.5% | 24.8% | ollama: 50 |
-| date | 22809 | 2477 | 26.6% | 22.5% | ollama: 50 |
-| note | 15176 | 2480 | 18.6% | 22.3% | ollama: 50 |
+| sweep | 3968 | 833 | 4.0% | 3.7% | ollama: 4 |
+| sweep-again | 3886 | 685 | 3.8% | 3.1% | ollama: 5 |
+| amount | 23501 | 1434 | 21.0% | 9.5% | ollama: 50 |
+| vendor-keep | 7661 | 1981 | 8.1% | 10.4% | ollama: 34 |
+| vendor-fix | 6312 | 1101 | 6.2% | 8.0% | ollama: 16 |
+| category | 20515 | 2930 | 19.7% | 23.1% | ollama: 50 |
+| date | 22809 | 2471 | 21.3% | 19.7% | ollama: 50 |
+| note | 15176 | 2576 | 14.9% | 19.7% | ollama: 50 |
 
-Most request time: **category** (24.8%). Most tokens: **date** (26.6%).
+Most request time: **category** (23.1%). Most tokens: **date** (21.3%).
 
 These shares measure cost, not quality: to see whether a stage earns its place, remove or swap it and rerun on the same seed. Request time sums model calls, failed ones included; it is not wall-clock time. Providers come from Otari's response headers; a failed request has none and shows as unknown.
 
@@ -114,48 +114,79 @@ These shares measure cost, not quality: to see whether a stage earns its place, 
 
 ## Reproduce
 
-`TEAM=team.yml SEED=12345 PRESET=medium ROWS=50 make fight`. Messy file sha256 `4dfac1d1a095`. Team file sha256 `afb649d56e1e`, stock `13571dac3037`.
+`TEAM=team.yml SEED=12345 PRESET=medium ROWS=50 make fight`. Messy file sha256 `4dfac1d1a095`. Team file sha256 `45997c765a7b`, stock `13571dac3037`.
 ````
 
-The large delta comes from the stock team as much as from mine: on this file the stock team kept three junk rows and broke 27
-clean cells, and scored 18.5 %. Over the four 50-row runs of seed 12345 recorded here (three with this file, one with the earlier
-file) the stock team scored 18.5 % to 22.2 %; on seed 886617 it scored 51.7 % to 64.4 % over 21 runs. Read every delta against
-that spread. My team repaired all 81 dirty cells of this file in each of the three runs of the final file.
+The large delta comes from the stock team as much as from mine: on this file the stock team kept three junk rows and broke 26
+clean cells, and scored 18.5 %. Over the seven 50-row runs of seed 12345 recorded here (three with this file, three with the
+previous file, one with the first tuned file) the stock team scored 18.5 % to 22.2 %; on seed 886617 it scored 51.7 % to 64.4 % over
+21 runs. Read every delta against that spread. My team repaired all 81 dirty cells of this file in each of the three runs of the
+final file.
 
 ### Every seed the final team ran
 
-The final `team.yml` differs from the file behind the 27 runs in the second table by one number: the `date` stage now sends one row per request instead of ten. On five seeds that neither file had seen, run once each with both files, mean net repair went from 94.50 % to 97.16 %. The rule for that comparison was written down before the first run of the new file ([evidence/EXPERIMENTS.md](evidence/EXPERIMENTS.md), Deviations).
+The final `team.yml` differs from the previous file by two numbers: the `amount` and `vendor-keep` stages now send one row per
+request instead of five and fifteen. On five seeds that neither file had seen, run once each with both files, mean net repair went
+from 95.74 % to 97.38 %, and the cells lost (recoverable dirty cells left wrong plus clean cells broken) from 11 to 4. The previous
+file differs from the first tuned file by one number (`date` at one row per request instead of ten), accepted the same way the
+same day: 94.50 % to 97.16 % on five other unseen seeds. The rules for both comparisons were written down before the first run of
+the new file ([evidence/EXPERIMENTS.md](evidence/EXPERIMENTS.md), Deviations, 2026-12-02).
 
-All 50 rows, preset `medium`, the same laptop, Ollama on the GPU. Broken = clean cells broken. No run in either table had a kept
-duplicate, a kept junk row, a dropped real row or a failed request, so those columns are left out here; they are in the Runs table
-of [evidence/EXPERIMENTS.md](evidence/EXPERIMENTS.md), with the card and request log of each run in
-[evidence/cards/](evidence/cards/).
+All 50 rows, preset `medium`, the same laptop, Ollama on the GPU. Broken = clean cells broken. No run in these tables dropped a
+real row, kept a junk row or had a failed request, and only one kept a duplicate row (the final file's rehearsal, noted below), so
+those columns are left out here; they are in the Runs table of [evidence/EXPERIMENTS.md](evidence/EXPERIMENTS.md), with the card
+and request log of each run in [evidence/cards/](evidence/cards/).
 
-The final `team.yml` (`afb649d56e1e`), 9 runs on 7 seeds:
+The final `team.yml` (`45997c765a7b`), 9 runs on 7 seeds:
+
+| Seed | Set | Net repair team / stock | Delta | Broken team / stock | Card |
+|---|---|---|---|---|---|
+| 12345 | the kit's seed | 100.0 % / 19.8 % | +80.2 | 0 / 26 | `column-locks-v5-12345` |
+| 12345 | the kit's seed, second run | 100.0 % / 22.2 % | +77.8 | 0 / 27 | `column-locks-v5-12345-r2` |
+| 12345 | the kit's seed, third run | 100.0 % / 18.5 % | **+81.5** | 0 / 26 | `final` (copy of `column-locks-v5-12345-r3`) |
+| 175734 | held-out | 96.4 % / 50.6 % | +45.8 | 0 / 4 | `column-locks-v5-175734` |
+| 639674 | held-out | 97.8 % / 69.2 % | +28.6 | 0 / 3 | `column-locks-v5-639674` |
+| 325751 | held-out | 96.5 % / 42.4 % | +54.1 | 1 / 17 | `column-locks-v5-325751` |
+| 12276 | held-out | 97.4 % / 38.5 % | +58.9 | 0 / 14 | `second` (copy of `column-locks-v5-12276`) |
+| 765637 | held-out | 98.8 % / 53.6 % | +45.2 | 0 / 16 | `column-locks-v5-765637` |
+| 919241 | new seed, fresh clone of the kit | 96.6 % / 55.7 % | +40.9 | 0 / 9 | `rehearsal` (copy of `rehearsal-919241`) |
+
+Mean net repair 98.17 % (lowest 96.4 %) against a stock mean of 41.17 % (18.5 % to 69.2 %). Across the 9 runs the team broke 1 clean
+cell and the stock team 142. The second card, [evidence/cards/second.json](evidence/cards/second.json), is the best held-out run
+of this file. In the rehearsal both duplicate sweeps left one id unread (17 and 11 unread rows in the two sweeps), so one duplicate
+copy stayed and that row's two dirty cells scored nothing. The sweeps are the same in every file; before this, only two
+ablation runs and the CPU-only run had kept a duplicate with both sweeps in place, never a GPU run of a submitted team file.
+
+Not every dirty cell can be repaired: the generator blanks a few notes, and a note does not follow from any other column.
+[evidence/ceiling.py](evidence/ceiling.py) rebuilds each of these files with the kit's generator, checks its sha against the card
+and counts them: 7 of the 752 dirty cells in these 9 runs. The team fixed 739 of the other 745 (99.2 %) and broke 1 clean cell;
+the best net repair any team could reach on these files averages 99.1 %. The per-run table, and the cells the team still loses,
+are in [evidence/CEILING.md](evidence/CEILING.md).
+
+The previous file (`afb649d56e1e`, kept as `teams/column-locks-v4.yml`, `amount` at five rows and `vendor-keep` at fifteen per
+request), 14 runs on 12 seeds:
 
 | Seed | Set | Net repair team / stock | Delta | Broken team / stock | Card |
 |---|---|---|---|---|---|
 | 12345 | the kit's seed | 100.0 % / 19.8 % | +80.2 | 0 / 26 | `column-locks-v4-12345` |
 | 12345 | the kit's seed, second run | 100.0 % / 21.0 % | +79.0 | 0 / 26 | `column-locks-v4-12345-r2` |
-| 12345 | the kit's seed, third run | 100.0 % / 18.5 % | **+81.5** | 0 / 27 | `final` (copy of `column-locks-v4-12345-r3`) |
-| 148717 | held-out | 96.8 % / 54.7 % | +42.1 | 0 / 11 | `column-locks-v4-148717` |
-| 946618 | held-out | 97.6 % / 48.2 % | +49.4 | 0 / 17 | `column-locks-v4-946618` |
-| 261301 | held-out | 100.0 % / 62.4 % | +37.6 | 0 / 4 | `column-locks-v4-261301` |
-| 156124 | held-out | 96.8 % / 41.5 % | +55.3 | 2 / 14 | `second` (copy of `column-locks-v4-156124`) |
-| 244962 | held-out | 94.6 % / 48.6 % | +46.0 | 1 / 14 | `column-locks-v4-244962` |
-| 202544 | new seed, fresh clone of the kit | 92.9 % / 49.4 % | +43.5 | 3 / 10 | `rehearsal` |
+| 12345 | the kit's seed, third run | 100.0 % / 18.5 % | +81.5 | 0 / 27 | `column-locks-v4-12345-r3` |
+| 148717 | held-out of 2026-11-30 | 96.8 % / 54.7 % | +42.1 | 0 / 11 | `column-locks-v4-148717` |
+| 946618 | held-out of 2026-11-30 | 97.6 % / 48.2 % | +49.4 | 0 / 17 | `column-locks-v4-946618` |
+| 261301 | held-out of 2026-11-30 | 100.0 % / 62.4 % | +37.6 | 0 / 4 | `column-locks-v4-261301` |
+| 156124 | held-out of 2026-11-30 | 96.8 % / 41.5 % | +55.3 | 2 / 14 | `column-locks-v4-156124` |
+| 244962 | held-out of 2026-11-30 | 94.6 % / 48.6 % | +46.0 | 1 / 14 | `column-locks-v4-244962` |
+| 202544 | new seed, fresh clone of the kit | 92.9 % / 49.4 % | +43.5 | 3 / 10 | `rehearsal-202544` |
+| 175734 | held-out, paired with the final file | 95.2 % / 51.8 % | +43.4 | 1 / 3 | `column-locks-v4-175734` |
+| 639674 | held-out, paired with the final file | 95.6 % / 68.1 % | +27.5 | 2 / 4 | `column-locks-v4-639674` |
+| 325751 | held-out, paired with the final file | 95.3 % / 51.8 % | +43.5 | 0 / 13 | `column-locks-v4-325751` |
+| 12276 | held-out, paired with the final file | 97.4 % / 37.2 % | +60.2 | 0 / 14 | `column-locks-v4-12276` |
+| 765637 | held-out, paired with the final file | 95.2 % / 47.6 % | +47.6 | 1 / 20 | `column-locks-v4-765637` |
 
-Mean net repair 97.63 % (lowest 92.9 %) against a stock mean of 40.46 % (18.5 % to 62.4 %). Across the 9 runs the team broke 6 clean
-cells and the stock team 149. The second card, [evidence/cards/second.json](evidence/cards/second.json), is the best held-out run
-of this file.
+Mean net repair 96.96 % (lowest 92.9 %) against a stock mean of 44.33 % (18.5 % to 68.1 %); mean delta +52.6, lowest +27.5, highest
++81.5. Across the 14 runs that file broke 10 clean cells and the stock team 203.
 
-Not every dirty cell can be repaired: the generator blanks a few notes, and a note does not follow from any other column.
-[evidence/ceiling.py](evidence/ceiling.py) rebuilds each of these files with the kit's generator, checks its sha against the card
-and counts them: 7 of the 761 dirty cells in these 9 runs. The team fixed 749 of the other 754 (99.3 %); the best net repair any
-team could reach on these files averages 99.0 %. The per-run table, and the stages where the team still loses cells, are in
-[evidence/CEILING.md](evidence/CEILING.md).
-
-The file before the change (`b9e30f6c4bf1`, kept as `teams/column-locks.yml`, `date` at ten rows per request), 27 runs on 22 seeds:
+The first tuned file (`b9e30f6c4bf1`, kept as `teams/column-locks.yml`, `date` at ten rows per request), 27 runs on 22 seeds:
 
 | Seed | Set | Net repair team / stock | Delta | Broken team / stock | Card |
 |---|---|---|---|---|---|
@@ -193,8 +224,8 @@ delta was the higher one (156124 and 244962), because the stock team scored lowe
 
 ## 2. Team
 
-I split the job by column because a 3B model that rewrites whole rows also breaks cells nobody asked it to touch. In the 36 runs
-of both files the stock team broke 364 clean cells and my team broke 15. Each column has its own single-voter `vote` stage, and the referee takes only
+I split the job by column because a 3B model that rewrites whole rows also breaks cells nobody asked it to touch. In the 50 runs
+of the three files the stock team broke 560 clean cells and my team broke 20. Each column has its own single-voter `vote` stage, and the referee takes only
 that column from the reply. Junk and duplicates are decided by code: a `route` on `id` finds the rows with no id, and two sweep
 stages mark every row `drop`, so the referee keeps one copy of each id. The stage that made the difference is `category`. Without it
 net repair fell from 97.03 % to 68.80 % on three seeds ([evidence/ABLATION.md](evidence/ABLATION.md)).
@@ -203,9 +234,10 @@ net repair fell from 97.03 % to 68.80 % on three seeds ([evidence/ABLATION.md](e
 
 Junk and duplicates go first, and code does the deciding. A `route` on `id` sends only rows with no id to the junk stage. Two `sweep`
 stages, with batches of 15 and 12, mark every row `drop`, and the referee keeps exactly one copy of each id. That is why one card row
-looks alarming: "Real rows a model tried to delete (refused)" is higher for this team than for the stock team (93 against 43 on the headline card), on
+looks alarming: "Real rows a model tried to delete (refused)" is higher for this team than for the stock team (90 against 43 on the headline card), on
 purpose. The referee refuses every delete after the first copy, so the duplicate copies go and every real row stays. The rows to read
-are "Duplicates kept" and "Real rows dropped": 0 and 0 in each of the 36 GPU runs of this team, both files. One extra run with Ollama on the
+are "Duplicates kept" and "Real rows dropped": 0 real rows dropped in all 50 GPU runs of the three files, and 0 duplicates kept in
+49 of them; the final file's fresh-clone rehearsal kept one, when both sweeps left the same id unread. One extra run with Ollama on the
 CPU only kept one duplicate, because the first sweep could not read 24 of its 60 rows (`cpu-only-886617` in
 [evidence/EXPERIMENTS.md](evidence/EXPERIMENTS.md)).
 

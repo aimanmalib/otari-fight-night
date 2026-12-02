@@ -31,8 +31,8 @@ from fightnight.corrupt import COLUMNS, corrupt, make_golden, write_csv  # noqa:
 SCORED = ["date", "vendor", "amount", "category", "note"]
 CARDS = ROOT / "evidence" / "cards"
 FINAL_RUNS = [
-    "column-locks-v4-12345", "column-locks-v4-12345-r2", "column-locks-v4-12345-r3", "column-locks-v4-148717",
-    "column-locks-v4-946618", "column-locks-v4-261301", "column-locks-v4-156124", "column-locks-v4-244962", "rehearsal",
+    "column-locks-v5-12345", "column-locks-v5-12345-r2", "column-locks-v5-12345-r3", "column-locks-v5-175734",
+    "column-locks-v5-639674", "column-locks-v5-325751", "column-locks-v5-12276", "column-locks-v5-765637", "rehearsal-919241",
 ]
 
 

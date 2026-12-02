@@ -18,33 +18,41 @@ uv run python evidence/ceiling.py
 
 | Card | Seed | Dirty cells | Cannot be recovered | Best possible net repair | Team net repair | Team: recoverable cells fixed | Team: clean cells broken | Stock net repair |
 |---|---|---|---|---|---|---|---|---|
-| `column-locks-v4-12345` | 12345 | 81 | 0 | 100.0 % | 100.0 % | 81 of 81 | 0 | 19.8 % |
-| `column-locks-v4-12345-r2` | 12345 | 81 | 0 | 100.0 % | 100.0 % | 81 of 81 | 0 | 21.0 % |
-| `column-locks-v4-12345-r3` | 12345 | 81 | 0 | 100.0 % | 100.0 % | 81 of 81 | 0 | 18.5 % |
-| `column-locks-v4-148717` | 148717 | 95 | 1 | 98.9 % | 96.8 % | 92 of 94 | 0 | 54.7 % |
-| `column-locks-v4-946618` | 946618 | 85 | 1 | 98.8 % | 97.6 % | 83 of 84 | 0 | 48.2 % |
-| `column-locks-v4-261301` | 261301 | 85 | 0 | 100.0 % | 100.0 % | 85 of 85 | 0 | 62.4 % |
-| `column-locks-v4-156124` | 156124 | 94 | 0 | 100.0 % | 96.8 % | 93 of 94 | 2 | 41.5 % |
-| `column-locks-v4-244962` | 244962 | 74 | 3 | 95.9 % | 94.6 % | 71 of 71 | 1 | 48.6 % |
-| `rehearsal` | 202544 | 85 | 2 | 97.6 % | 92.9 % | 82 of 83 | 3 | 49.4 % |
+| `column-locks-v5-12345` | 12345 | 81 | 0 | 100.0 % | 100.0 % | 81 of 81 | 0 | 19.8 % |
+| `column-locks-v5-12345-r2` | 12345 | 81 | 0 | 100.0 % | 100.0 % | 81 of 81 | 0 | 22.2 % |
+| `column-locks-v5-12345-r3` | 12345 | 81 | 0 | 100.0 % | 100.0 % | 81 of 81 | 0 | 18.5 % |
+| `column-locks-v5-175734` | 175734 | 83 | 2 | 97.6 % | 96.4 % | 80 of 81 | 0 | 50.6 % |
+| `column-locks-v5-639674` | 639674 | 91 | 2 | 97.8 % | 97.8 % | 89 of 89 | 0 | 69.2 % |
+| `column-locks-v5-325751` | 325751 | 85 | 2 | 97.6 % | 96.5 % | 83 of 83 | 1 | 42.4 % |
+| `column-locks-v5-12276` | 12276 | 78 | 0 | 100.0 % | 97.4 % | 76 of 78 | 0 | 38.5 % |
+| `column-locks-v5-765637` | 765637 | 84 | 1 | 98.8 % | 98.8 % | 83 of 83 | 0 | 53.6 % |
+| `rehearsal-919241` | 919241 | 88 | 0 | 100.0 % | 96.6 % | 85 of 88 | 0 | 55.7 % |
 
-Over the 9 runs: 761 dirty cells, 7 of them blanked notes. The team fixed 749 of the 754 cells that can be fixed (99.3 %) and
-broke 6 clean cells. The best net repair any team could reach on these nine files averages 99.0 %; the team's mean is 97.63 %.
-The stock team fixed 460 and broke 149 on the same files.
+Over the 9 runs: 752 dirty cells, 7 of them blanked notes. The team fixed 739 of the 745 cells that can be fixed (99.2 %) and
+broke 1 clean cell. The best net repair any team could reach on these nine files averages 99.1 %; the team's mean is 98.17 %. The
+stock team fixed 456 and broke 142 on the same files. On seeds 639674 and 765637 the team reached the best possible net repair.
 
-The `note` column of the final team reads 70.0 % to 100 % on the cards. Every note it missed in these runs was a blanked one:
-on the notes that can be known it is 100 %.
+The `note` column of the final team reads 50.0 % to 100 % on the cards. Every note it missed in these runs was a blanked one or was
+in the one duplicated row of the rehearsal: on the notes that can be known it is 100 %.
 
 ## Where the team still loses cells
 
-From the cleaned files of the eight laptop runs (the rehearsal ran in a temporary clone that was not kept, so its 3 broken cells
-and 1 missed date are not broken down here):
+From the cleaned files of the nine runs (the rehearsal's from its fresh clone on the laptop):
 
-- `amount` (`qwen2.5:1.5b`, five rows per request): 3 amounts left wrong and 1 clean amount changed. Two of the wrong answers
-  are example values from the amount prompt copied as answers, the problem the column lab already measured (LAB.md, finding 5);
-  one is a swapped row where the currency sign was kept; the clean one was rounded by one cent.
-- `vendor-keep` (`qwen2.5:1.5b`, fifteen rows per request): one clean vendor replaced by a neighbouring row's vendor. The
-  category stage then looked up the wrong vendor, so the same row cost a second clean cell.
-- `date` (`qwen2.5:3b`, one row per request): one date written day-month-year instead of year-month-day.
+- `date` (`qwen2.5:3b`, one row per request): three day-first dates (`28/10/2026`, `19/9/2026`, `28/12/2026`) written
+  day-month-year with dashes instead of year-month-day, one each on 175734, 12276 and the rehearsal.
+- `amount` (`qwen2.5:1.5b`, one row per request): one clean amount moved by a cent (325751).
+- `category` (`qwen2.5:3b`, one row per request): one blanked category filled with the wrong value (12276).
+- Duplicates: in the rehearsal both sweeps left one id unread, so a duplicate copy stayed and that row's two dirty cells scored
+  nothing.
 
-Everything else in those eight runs was right: no duplicate or junk row kept, no real row dropped, no failed request.
+The three runs on seed 12345 lost nothing.
+
+## The previous file
+
+The previous file (`afb649d56e1e`, `amount` at five rows per request and `vendor-keep` at fifteen) fixed 749 of the 754
+recoverable cells in its own nine runs and broke 6 clean cells. Most of what it lost was in those two stages: the amount prompt's
+example values copied as answers, a currency sign kept on a swapped row, an amount rounded by a cent, and one clean vendor replaced
+by a neighbouring row's (which also cost that row's category). Both stages now send one row per request; on five seeds neither file
+had seen, cells lost went from 11 to 4 ([EXPERIMENTS.md](EXPERIMENTS.md), Deviations, 2026-12-02; [LAB.md](LAB.md), seventh
+round).

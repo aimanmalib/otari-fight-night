@@ -179,6 +179,21 @@ delta over every seed the final team ran, and the full table of seeds is printed
   before it wrote a card, and is not counted. The batch was restarted after the push, with a team-sha check before every fight.
   `team.yml` now has `amount` and `vendor-keep` at one row per request (card sha `45997c765a7b`); the previous file stays as
   `teams/column-locks-v4.yml` with all its cards.
+- 2026-12-02: cards of the new file after acceptance. Three runs on seed 12345 (`column-locks-v5-12345`, `-r2`, `-r3`): team net
+  repair 100.0 % in all three, stock 19.8, 22.2 and 18.5 %, deltas +80.2, +77.8 and +81.5; no broken clean cell, duplicate, junk
+  row, dropped real row or failed request; largest request 1,300 tokens. Rehearsal: a fresh clone of the kit's `main` (`5b04833`)
+  on the same laptop with only `team.yml` and `prompts/` copied in and the kit's own `.env`; the team sha computed there was
+  `45997c765a7b`; one fight on seed 919241 (drawn on 2026-12-02, never run before): 96.6 % against 55.7 %, delta +40.9, no broken
+  clean cell, but the team kept one duplicate row: both sweeps left that id unread (the first sweep could not read 17 rows, the
+  second 11), so its two dirty cells scored nothing. The sweeps are the same as in every earlier file; among runs with both
+  sweeps it is the fourth kept duplicate in this log (after `ablate-no-date-886617`, `ablate-no-note-886617` and
+  `cpu-only-886617`) and the first in a GPU run of a submitted team file. One day-first date was also left unconverted.
+  `fight.py check-card` on that card printed PASS in the same clone. Cards under the rule above:
+  [cards/final.json](cards/final.json) and the root `fight-card.json` are copies of `column-locks-v5-12345-r3` (+81.5, the highest
+  delta of the new file's runs; the stock team's 18.5 % in that run is again the lowest stock score of the GPU runs, so the delta
+  is helped by it). [cards/second.json](cards/second.json) is a copy of `column-locks-v5-12276` (+58.9, the highest delta of the
+  new file on a new held-out seed). [cards/rehearsal.json](cards/rehearsal.json) is the 919241 run. The previous headline, second
+  and rehearsal cards are still here as `column-locks-v4-12345-r3`, `column-locks-v4-156124` and `rehearsal-202544`.
 
 ## Runs
 
@@ -295,6 +310,10 @@ delta over every seed the final team ran, and the full table of seeds is printed
 | 2026-12-02 09:09 | column-locks-v5-325751 | `team.yml` (`45997c765a7b`) | 325751 | 50 | 96.5 % / 42.4 % | +54.1 | 1 / 17 | 0 / 0 | 0 | 0 | 166.9 / 84.2 | 2.92 |
 | 2026-12-02 09:14 | column-locks-v5-12276 | `team.yml` (`45997c765a7b`) | 12276 | 50 | 97.4 % / 38.5 % | +58.9 | 0 / 14 | 0 / 0 | 0 | 0 | 167.9 / 79.9 | 2.92 |
 | 2026-12-02 09:18 | column-locks-v5-765637 | `team.yml` (`45997c765a7b`) | 765637 | 50 | 98.8 % / 53.6 % | +45.2 | 0 / 16 | 0 / 0 | 0 | 0 | 171.7 / 83.1 | 2.92 |
+| 2026-12-02 09:23 | column-locks-v5-12345 | `team.yml` (`45997c765a7b`) | 12345 | 50 | 100.0 % / 19.8 % | +80.2 | 0 / 26 | 0 / 0 | 0 | 0 | 171.0 / 75.2 | 2.92 |
+| 2026-12-02 09:27 | column-locks-v5-12345-r2 | `team.yml` (`45997c765a7b`) | 12345 | 50 | 100.0 % / 22.2 % | +77.8 | 0 / 27 | 0 / 0 | 0 | 0 | 172.7 / 74.0 | 2.92 |
+| 2026-12-02 09:31 | column-locks-v5-12345-r3 | `team.yml` (`45997c765a7b`) | 12345 | 50 | 100.0 % / 18.5 % | +81.5 | 0 / 26 | 0 / 0 | 0 | 0 | 171.7 / 74.8 | 2.92 |
+| 2026-12-02 09:36 | rehearsal-919241 | `team.yml` (`45997c765a7b`) | 919241 | 50 | 96.6 % / 55.7 % | +40.9 | 0 / 9 | 1 / 0 | 0 | 0 | 176.5 / 81.0 | 2.92 |
 
 Notes on the runs:
 
