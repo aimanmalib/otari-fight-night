@@ -457,6 +457,29 @@ delta over every seed the final team ran, and the full table of seeds is printed
   kept, no real id lost, largest request 3,132 tokens). Neither passes, so there is no candidate: `team.yml` stays at `34bffa95d455`
   with both models, and no `column-locks-v13` file or fight exists. Under the addition above, the five runs of the final file on draws
   49 to 53, already started when the lab finished, are five more held-out runs of the final file; the rehearsal draw 54 stays unrun.
+- 2026-12-02: one model, second try, written before any lab result of this step was read. The one-model step failed on two jobs, not
+  on the columns: the sweeps on `qwen2.5:3b` at 15 and 12 rows per request left 97 rows unread, and `vendor-keep` on `qwen2.5:3b`
+  fixed 368 vendors against 369. This step does those two jobs another way on `qwen2.5:3b`: (a) one sweep, one row per request
+  (`sweep-every-row.md`; the referee keeps one copy of each id whatever the batch size, so a row is unread only if its own reply
+  is), in place of the two sweeps; (b) no vendor route and no `vendor-keep`: `vendor-fix` (`vendor.md`, one row per request) on every
+  row. `amount` moves to `qwen2.5:3b` one row per request on the seventh round's evidence (run 73: 283 of 284; run 74 on
+  `qwen2.5:1.5b`: 282). Lab on the 22 seeds already looked at: (a) with `lab/sweep_lab.py` must leave no more rows unread than the
+  final file's two sweeps (25), keep no duplicate and lose no real id; (b) with `lab/lab.py` (no route) must fix at least 369 dirty
+  vendors and break none (run 89). If both pass, the candidate is the final file with `sweep` on `qwen2.5:3b` at one row per
+  request, `sweep-again`, `vendor-split` and `vendor-keep` removed, `vendor-fix` on every row and `amount` on `qwen2.5:3b`, so the team
+  loads `qwen2.5:3b` only (`teams/column-locks-v14.yml`, labels `column-locks-v14-<seed>`); otherwise there is no candidate. New
+  held-out seeds: draws 55 to 59 of `random.Random(20261202)` (492523, 495858, 990383, 212117, 448571), skipping any seed already run,
+  rehearsal seed draw 60 (345472). Paired comparison, one run per file per seed, the current file first. Accepted only if all hold:
+  (i) mean net repair over the five seeds not lower than the current file's, and cells lost not more; (ii) lighter or faster: fewer GB
+  of model weights, or the same weights and mean team seconds at least 10 % lower; (iii) no duplicate or junk row kept, no real row
+  dropped and no failed request on any of the five seeds; (iv) every request within 3,300 tokens; and, as in the one-model step, if
+  accepted, its run with Ollama on the CPU only (seed 886617) must have no failed request, or `team.yml` goes back to `34bffa95d455`.
+  Cut-off: 2026-12-02 22:30 UTC. If accepted: three runs on 12345 and a fresh-clone rehearsal, headline card by the same rule.
+  Otherwise `team.yml` stays as it is. A screen recording made before the decision drops the candidate.
+- 2026-12-02: robustness runs on the seeds other entrants used, written before any of them ran. Several public write-ups of this jam
+  report their team on seeds 12345, 20261120, 20261128, 4242 and 777, so that numbers can be read side by side. The final file, as it
+  stands after the step above, runs once on each of 20261120, 20261128, 4242 and 777 (12345 is already in the runs). They decide
+  nothing and are reported whatever they show.
 
 ## Runs
 

@@ -437,6 +437,13 @@ Results on the 22 seeds:
 against 25): an unread row is where a duplicate copy can slip through, which is what kept duplicates in the earlier files. Their
 largest request also came within 170 tokens of the 3,300 limit. The step has no candidate, and the team keeps both models.
 
+## Fifteenth round (2026-12-02): one model, second try
+
+The one-model step failed on two jobs rather than on the columns: the sweeps on `qwen2.5:3b` left 97 rows unread at 15 and 12 rows
+per request, and `vendor-keep` on `qwen2.5:3b` was one vendor short. This round measures those jobs done another way on the same
+model: one sweep at one row per request, and `vendor-fix` on every row with no route and no keep stage. The rules were written before
+the runs ([EXPERIMENTS.md](EXPERIMENTS.md), Deviations, 2026-12-02).
+
 ## Every run
 
 | Run | Column | Label | Configuration | Prompt (sha) | Seeds | Fixed | Broken | Lost | Net | Seconds | Max tokens |
