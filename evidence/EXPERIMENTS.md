@@ -264,6 +264,23 @@ delta over every seed the final team ran, and the full table of seeds is printed
   runs). [cards/second.json](cards/second.json) is a copy of `column-locks-v6-530926` (+55.2, the best new held-out run of this
   file). [cards/rehearsal.json](cards/rehearsal.json) is the 247739 run. The previous headline, second and rehearsal cards stay as
   `column-locks-v5-12345-r3`, `column-locks-v5-12276` and `rehearsal-919241`.
+- 2026-12-02: the category route, written before any lab result of this step was read. The category is decided only by the vendor
+  (the kit's own map: 31 vendors, 8 categories), and by the time the `category` stage runs the vendor column is already fixed. The
+  candidate replaces the one-row-per-request `category` stage (50 requests to `qwen2.5:3b` per fight) with a `route` on the vendor
+  that sends each known vendor to one of eight stages on `qwen2.5:1.5b` whose prompt states that category
+  (`prompts/column-locks/category-<category>.md`, up to 20 rows per request; copying a neighbouring row's answer is harmless there,
+  because every row in the stage has the same answer); any other vendor goes to the current `category` stage. Lab step on the 22
+  seeds already looked at ([LAB.md](LAB.md), ninth round; `lab/route_lab.py` runs the route and its stages through the referee's
+  own `run_team`, with the vendor set right first, as the team leaves it): the route must fix at least as many dirty categories as
+  the current stage on the same rows (the `qwen2.5:3b` baseline of the Pound for pound lab) and break no more, or there is no
+  candidate. The candidate is built on the file that stands after the Pound for pound step (`teams/column-locks-v8.yml`, labels
+  `column-locks-v8-<seed>`). New held-out seeds are the next five draws of the same `random.Random(20261202)` generator after the
+  ones the Pound for pound step uses, skipping any seed already run, and the rehearsal seed the draw after them. Paired
+  comparison, one run per file per seed, the current file first. Accepted only if all hold: (i) mean net repair over the five
+  seeds not lower than the current file's, and cells lost not more; (ii) mean team seconds at least 10 % lower; (iii) no duplicate
+  or junk row kept, no real row dropped and no failed request on any of the five seeds; (iv) every request within 3,300 tokens.
+  Cut-off: 2026-12-02 22:00 UTC. If accepted: three runs on 12345 and a fresh-clone rehearsal, headline card by the same rule.
+  Otherwise `team.yml` stays as it is. A screen recording made before the decision drops the candidate.
 
 ## Runs
 
