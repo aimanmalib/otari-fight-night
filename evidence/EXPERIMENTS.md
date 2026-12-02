@@ -310,6 +310,15 @@ delta over every seed the final team ran, and the full table of seeds is printed
   three runs on 12345 and a fresh-clone rehearsal, headline card by the same rule. Otherwise `team.yml` stays as it is. A screen
   recording made before the decision drops the candidate.
 
+- 2026-12-02: addition to the step above, written before any of its lab results was read. The Pound for pound lab's
+  `vendor-fix` on `qwen2.5:1.5b` fixed 352 of 370 dirty vendors (its `qwen2.5:3b` baseline had not finished). A second diagnosis run
+  (not a decision run; the same six seeds, the vendor route and the final file's prompts) shows its misses: a vendor in capital
+  letters copied as it was (`SUMMIT DENTAL`, five times) and a swapped pair of letters made worse (`eMtro Gas` to `eMetro Gas`).
+  So `prompts/lab/vendor-steps.md`, written for that model, is measured in this step's lab too, with the vendor route and
+  `vendor-keep` as in the team, one row per request. If it fixes at least as many dirty vendors as `vendor-fix` on `qwen2.5:3b` (the
+  Pound for pound baseline) and breaks no more, that counts as `vendor-fix` passing in the rule above, and `vendor-fix` moves with
+  this prompt.
+
 ## Runs
 
 | UTC | Label | Team file (sha256) | Seed | Rows | Net repair team / stock | Delta | Broken team / stock | Dup / junk kept | Dropped | Failed | Seconds team / stock | GB |
