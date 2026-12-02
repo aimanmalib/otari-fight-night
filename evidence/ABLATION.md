@@ -5,6 +5,9 @@ one stage (or one stage and the route that feeds it) and leaves every other line
 `teams/ablate-*.yml`; their cards are in [cards/](cards/) as `ablate-<name>-<seed>.*`, and every run is also a row in
 [EXPERIMENTS.md](EXPERIMENTS.md).
 
+The ablations were run with the `date` stage at batch 10. Since 2026-12-02 `team.yml` runs that stage at batch 1 (EXPERIMENTS.md,
+Deviations); the ablations were not repeated with it.
+
 ## Method (written before the first ablation run)
 
 - Seeds: three tuning seeds, 886617, 961767 and 10972, one run each, 50 rows, same laptop as every other run. The full team's numbers

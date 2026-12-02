@@ -1,6 +1,6 @@
 # Fight card: Otari Fight Night
 
-**column-locks** beat the stock team by **+46.6 points**: net repair 97.7% vs 51.1% on 50 rows (58 messy, 88 problems), preset `medium`. Generated 2026-11-28T13:56:56+00:00.
+**column-locks** beat the stock team by **+43.5 points**: net repair 92.9% vs 49.4% on 50 rows (58 messy, 85 problems), preset `medium`. Generated 2026-12-02T04:49:07+00:00.
 
 Net repair = (dirty cells fixed - clean cells broken) / dirty cells. An untouched file scores 0. Removing duplicates and junk earns nothing (the referee can do that); keeping them costs.
 
@@ -18,68 +18,68 @@ Net repair = (dirty cells fixed - clean cells broken) / dirty cells. An untouche
 |---|---|---|
 | Team file | `teams/stock.yml` | `team.yml` |
 | Models | `qwen2.5:3b` | `qwen2.5:3b`, `qwen2.5:1.5b` |
-| Net repair | 51.1% | **97.7%** (+46.6) |
-| Problems fixed | 48 / 88 | 86 / 88 |
-| Clean cells broken | 3 | 0 |
-| Cells exactly right (reference) | 82.8% | 99.2% |
+| Net repair | 49.4% | **92.9%** (+43.5) |
+| Problems fixed | 52 / 85 | 82 / 85 |
+| Clean cells broken | 10 | 3 |
+| Cells exactly right (reference) | 83.1% | 97.6% |
 | Duplicates kept | 0 | 0 |
 | Real rows dropped | 0 | 0 |
-| Junk rows kept | 0 | 0 |
-| Rows a model lost or garbled (kept as-is) | 1 | 2 |
+| Junk rows kept | 1 | 0 |
+| Rows a model lost or garbled (kept as-is) | 4 | 17 |
 | Failed requests (timeouts, gateway errors) | 0 | 0 |
-| Real rows a model tried to delete (refused) | 39 | 93 |
-| Request seconds (including failures) | 79.6 | 136.9 |
-| Requests | 12 | 143 |
+| Real rows a model tried to delete (refused) | 43 | 81 |
+| Request seconds (including failures) | 75.0 | 149.7 |
+| Requests | 12 | 192 |
 | Model weights loaded | 1.93 GB | 2.92 GB |
-| Net repair per GB | 26.5 | 33.5 |
+| Net repair per GB | 25.6 | 31.8 |
 | Requests served locally | 100% | 100% |
 
-Repair rate per column, stock: date 73.7%, vendor 17.6%, amount 100.0%, category 40.0%, note 50.0%
+Repair rate per column, stock: date 96.3%, vendor 0.0%, amount 92.9%, category 50.0%, note 33.3%
 
-Repair rate per column, yours: date 94.7%, vendor 100.0%, amount 100.0%, category 100.0%, note 83.3%
+Repair rate per column, yours: date 96.3%, vendor 100.0%, amount 100.0%, category 100.0%, note 77.8%
 
 ## Otari usage (from the gateway's own log, per team key)
 
 | | stock | yours |
 |---|---|---|
-| Requests | 12 | 143 |
+| Requests | 12 | 192 |
 | Errors | 0 | 0 |
-| Prompt tokens | 17681 | 64100 |
-| Completion tokens | 7149 | 12264 |
-| Avg gateway latency (ms) | 6600 | 918 |
+| Prompt tokens | 17368 | 82575 |
+| Completion tokens | 6521 | 12697 |
+| Avg gateway latency (ms) | 6211 | 738 |
 | Cost | $0.00 | $0.00 |
 
 ## Your team, stage by stage
 
 | Stage | Model | Requests | Rows | Seconds | Rows lost or garbled | Failed requests |
 |---|---|---|---|---|---|---|
-| junk | qwen2.5:3b | 1 | 1 | 0.6 | 0 | 0 |
+| junk | qwen2.5:3b | 5 | 5 | 8.8 | 0 | 0 |
 | junk-again | qwen2.5:3b | 0 | 0 | 0.0 | 0 | 0 |
-| sweep | qwen2.5:1.5b | 4 | 57 | 6.8 | 1 | 0 |
-| sweep-again | qwen2.5:1.5b | 5 | 50 | 6.2 | 0 | 0 |
-| amount | qwen2.5:1.5b | 10 | 50 | 8.9 | 0 | 0 |
-| vendor-keep | qwen2.5:1.5b | 3 | 35 | 5.5 | 0 | 0 |
+| sweep | qwen2.5:1.5b | 4 | 53 | 5.9 | 7 | 0 |
+| sweep-again | qwen2.5:1.5b | 5 | 50 | 5.6 | 10 | 0 |
+| amount | qwen2.5:1.5b | 10 | 50 | 10.2 | 0 | 0 |
+| vendor-keep | qwen2.5:1.5b | 3 | 35 | 6.3 | 0 | 0 |
 | vendor-fix | qwen2.5:3b | 15 | 15 | 12.7 | 0 | 0 |
-| category | qwen2.5:3b | 50 | 50 | 37.5 | 0 | 0 |
-| date | qwen2.5:3b | 5 | 50 | 22.7 | 1 | 0 |
-| note | qwen2.5:3b | 50 | 50 | 36.0 | 0 | 0 |
+| category | qwen2.5:3b | 50 | 50 | 37.2 | 0 | 0 |
+| date | qwen2.5:3b | 50 | 50 | 31.9 | 0 | 0 |
+| note | qwen2.5:3b | 50 | 50 | 31.2 | 0 | 0 |
 
 ### Where the work went
 
 | Stage | Prompt tokens | Completion tokens | Token share | Request time share | Providers (requests) |
 |---|---|---|---|---|---|
-| junk | 182 | 43 | 0.3% | 0.5% | ollama: 1 |
+| junk | 892 | 767 | 1.7% | 5.9% | ollama: 5 |
 | junk-again | 0 | 0 | 0.0% | 0.0% | n/a |
-| sweep | 4085 | 848 | 6.5% | 5.0% | ollama: 4 |
-| sweep-again | 3903 | 760 | 6.1% | 4.5% | ollama: 5 |
-| amount | 6998 | 1057 | 10.5% | 6.5% | ollama: 10 |
-| vendor-keep | 2502 | 711 | 4.2% | 4.0% | ollama: 3 |
-| vendor-fix | 5909 | 1032 | 9.1% | 9.3% | ollama: 15 |
-| category | 20533 | 2964 | 30.8% | 27.4% | ollama: 50 |
-| date | 4808 | 2001 | 8.9% | 16.6% | ollama: 5 |
-| note | 15180 | 2848 | 23.6% | 26.3% | ollama: 50 |
+| sweep | 3847 | 698 | 4.8% | 3.9% | ollama: 4 |
+| sweep-again | 3896 | 610 | 4.7% | 3.8% | ollama: 5 |
+| amount | 6991 | 1065 | 8.5% | 6.8% | ollama: 10 |
+| vendor-keep | 2488 | 762 | 3.4% | 4.2% | ollama: 3 |
+| vendor-fix | 5914 | 1032 | 7.3% | 8.5% | ollama: 15 |
+| category | 20525 | 2929 | 24.6% | 24.8% | ollama: 50 |
+| date | 22820 | 2462 | 26.5% | 21.3% | ollama: 50 |
+| note | 15202 | 2372 | 18.4% | 20.8% | ollama: 50 |
 
-Most request time: **category** (27.4%). Most tokens: **category** (30.8%).
+Most request time: **category** (24.8%). Most tokens: **date** (26.5%).
 
 These shares measure cost, not quality: to see whether a stage earns its place, remove or swap it and rerun on the same seed. Request time sums model calls, failed ones included; it is not wall-clock time. Providers come from Otari's response headers; a failed request has none and shows as unknown.
 
@@ -93,4 +93,4 @@ These shares measure cost, not quality: to see whether a stage earns its place, 
 
 ## Reproduce
 
-`TEAM=team.yml SEED=483325 PRESET=medium ROWS=50 make fight`. Messy file sha256 `89698a0c8e82`. Team file sha256 `b9e30f6c4bf1`, stock `13571dac3037`.
+`TEAM=team.yml SEED=202544 PRESET=medium ROWS=50 make fight`. Messy file sha256 `b1dbe2fb54b7`. Team file sha256 `afb649d56e1e`, stock `13571dac3037`.
