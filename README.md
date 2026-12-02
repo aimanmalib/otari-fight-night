@@ -160,10 +160,12 @@ repair moves from run to run. Details and troubleshooting are in [docs/KIT-READM
 - The duplicate guard depends on the sweep replies being readable. The previous file kept duplicate rows in two of its 14 runs when
   both sweeps left the same ids unread; the final file's sweeps ask for one object for every row, left 10 rows unread against 39 on
   the same five seeds and kept no duplicate in its 33 runs, but a run with many unreadable replies could still keep one.
-- A slow machine is not just slower. One run of the final team with Ollama on the CPU only (seed 886617) took 2,148 s instead of
-  about 140 s and had no failed request, but the first sweep could not read 24 of 60 rows and the team kept one duplicate. The stock
-  team lost 8 of its 13 requests to the kit's 120 s timeout in that run. Recorded as `cpu-only-886617` in
-  [evidence/EXPERIMENTS.md](evidence/EXPERIMENTS.md), outside the runs above; it was made with the first tuned file.
+- A slow machine is slower, and that is where one row per request pays. One run of the final file with Ollama on the CPU only (seed
+  886617) took 2,507 s of requests instead of about 170 s, but every request came back within the kit's 120 s timeout: 98.9 %, every
+  cell that could be fixed, nothing broken, no duplicate or junk row kept. The stock team lost 9 of its 14 requests to that timeout
+  and scored 4.6 %. The first tuned file's CPU-only run kept one duplicate, when its first sweep could not read 24 of 60 rows; the
+  final file's sweeps left 5 and 2 unread. Both runs are in [evidence/EXPERIMENTS.md](evidence/EXPERIMENTS.md), outside the GPU runs
+  above (`cpu-only-column-locks-v6-886617`, `cpu-only-886617`).
 - The date change has a mixed record, and both halves are kept. On 2026-11-30 it was rejected in the column lab on the tuning seeds
   (107 of 111 dates fixed against 109). On 2026-12-02 it was compared again on held-out seeds and accepted. With it the date column
   was repaired 95.2 % to 100 % in the final file's 33 runs; at ten rows per request 75.0 % to 100 % over 27. The lowest column rate

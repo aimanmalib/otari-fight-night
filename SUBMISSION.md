@@ -237,9 +237,7 @@ purpose. The referee refuses every delete after the first copy, so the duplicate
 are "Duplicates kept" and "Real rows dropped": 0 real rows dropped in all 88 GPU runs of the four files. Duplicate rows were kept
 in two runs of the previous file (one in its rehearsal, two on seed 139109), when both sweeps left the same ids unread; that is why
 the final file's sweeps ask for one object for every row, which cut the unread rows from 39 to 10 in the paired runs, and the
-final file kept none in its 33 runs. One extra run with Ollama on the
-CPU only kept one duplicate, because the first sweep could not read 24 of its 60 rows (`cpu-only-886617` in
-[evidence/EXPERIMENTS.md](evidence/EXPERIMENTS.md)).
+final file kept none in its 33 runs. With Ollama on the CPU only the final file kept no duplicate either: every request came back within the kit's 120 s timeout and the sweeps left 5 and 2 rows unread, where the first tuned file's CPU run kept one duplicate after its first sweep could not read 24 of 60 rows (`cpu-only-column-locks-v6-886617` and `cpu-only-886617` in [evidence/EXPERIMENTS.md](evidence/EXPERIMENTS.md)).
 
 Then single-voter `vote` stages each own one column. The referee takes only that column from the reply, so a model cannot damage the
 other four. Vendor has two: a `route` sends names that are already one of the kit's vendors to a stage that may only trim spaces,

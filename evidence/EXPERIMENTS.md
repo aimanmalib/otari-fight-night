@@ -510,6 +510,11 @@ delta over every seed the final team ran, and the full table of seeds is printed
   96.64 %, 7 cells lost with 1 broken, 212.2 s (27 % slower), on 1.93 GB against 2.92. Rule (i) fails, so it is rejected and
   `team.yml` stays at `34bffa95d455`; the rehearsal draw 66 stays unrun. Both halves are in the Runs table. The final file's five runs
   here are five more held-out runs of it. With this the night's Pound for pound work ends: no lighter or faster file lost no more cells.
+- 2026-12-02: the CPU-only robustness run of the final file (`cpu-only-column-locks-v6-886617`, seed 886617, Ollama on the CPU only,
+  checked with `ollama ps` before the fight). The team: 98.9 % net repair, every cell that could be fixed (86 of 86), none broken, no
+  duplicate or junk row kept, no failed request in 262 requests, 2,507 seconds of requests; the sweeps left 5 and 2 rows unread. The
+  stock team lost 9 of its 14 requests to the kit's 120-second timeout and scored 4.6 %, keeping 6 duplicates and 2 junk rows. The
+  first tuned file's CPU-only run kept one duplicate when its first sweep could not read 24 of 60 rows; the every-row sweeps did not.
 
 ## Runs
 
@@ -673,6 +678,7 @@ delta over every seed the final team ran, and the full table of seeds is printed
 | 2026-12-02 17:35 | column-locks-v15-82511 | `team.yml` (`d4c5d4764f77`) | 82511 | 50 | 99.0 % / 39.6 % | +59.4 | 0 / 12 | 0 / 0 | 0 | 0 | 225.6 / 80.7 | 1.93 |
 | 2026-12-02 17:40 | column-locks-v15-104166 | `team.yml` (`d4c5d4764f77`) | 104166 | 50 | 95.2 % / 63.9 % | +31.3 | 0 / 1 | 0 / 0 | 0 | 0 | 209.8 / 71.7 | 1.93 |
 | 2026-12-02 17:44 | column-locks-v15-897269 | `team.yml` (`d4c5d4764f77`) | 897269 | 50 | 95.4 % / 57.5 % | +37.9 | 1 / 3 | 0 / 0 | 0 | 0 | 207.6 / 80.0 | 1.93 |
+| 2026-12-02 18:52 | cpu-only-column-locks-v6-886617 | `team.yml` (`34bffa95d455`) | 886617 | 50 | 98.9 % / 4.6 % | +94.3 | 0 / 11 | 0 / 0 | 0 | 0 | 2506.9 / 1468.9 | 2.92 |
 
 Notes on the runs:
 
