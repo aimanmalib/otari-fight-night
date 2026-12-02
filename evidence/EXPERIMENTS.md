@@ -415,6 +415,15 @@ delta over every seed the final team ran, and the full table of seeds is printed
   route fixed 441 of 540 with 10 rows unread (538 needed), the note route 116 of 160 with 3 broken and 6 unread (139 needed). Neither
   passes, so the step has no candidate: `team.yml` stays at `34bffa95d455`, no `column-locks-v11` file or fight exists, and the draws
   37 to 42 set aside for it stay unrun. The one-row-per-request step above builds on `34bffa95d455`.
+- 2026-12-02: the one-row-per-request step against its rule ([LAB.md](LAB.md), thirteenth round, runs 100 and 101): the category
+  route fixed 490 of 540 (538 needed), the note route 132 of 160 with none broken (139 needed). Neither passes, so the step has no
+  candidate and `team.yml` is final at `34bffa95d455`: none of the six Pound for pound steps found a smaller or faster configuration
+  that loses no more cells. Robustness runs of the final file, written before any of them finished; they decide nothing and are
+  reported in the Runs table and in SUBMISSION.md whatever they show. The comparison half queued for the step above (draws 43 to 47:
+  705397, 673575, 597492, 888083, 141893, `column-locks-v6-<seed>`) runs as five more held-out runs of the final file. Then the five
+  stress seeds of the table above (16771, 1491, 4419, 8063, 18698) and one fight with Ollama on the CPU only
+  (`cpu-only-column-locks-v6-886617`), the nearest this laptop gets to a machine without a GPU. The headline, second and rehearsal
+  cards follow the rules above over every run of the final file.
 
 ## Runs
 

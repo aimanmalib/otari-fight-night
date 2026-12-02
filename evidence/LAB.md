@@ -408,6 +408,16 @@ On `qwen2.5:3b` the routes did worse than on `qwen2.5:1.5b` (twelfth round), so 
 request. This round keeps the `-was` prompts and `qwen2.5:1.5b` and sends one row per request, as the current stages do. The rules
 were written before the runs ([EXPERIMENTS.md](EXPERIMENTS.md), Deviations, 2026-12-02).
 
+Results on the 22 seeds (runs 100 and 101): the category route fixed 490 of 540 (538 needed) and the note route 132 of 160 with
+none broken (139 needed), each in 1,100 requests. One row per request did not stop the copying: the category route did worse than
+the same prompts at 20 rows per request (528, run 96). Neither goes on.
+
+What the six Pound for pound steps show, all on the same 22 seeds: on `qwen2.5:1.5b` the final file's prompts lose cells in every
+column (ninth round); prompts written for that model close part of the gap (dates 318 to 442 of 453, vendors 352 to 361 of 370) but
+not all of it (tenth round); and fixed-answer routes, which cut 50 requests per column to about eight, lose cells to the model
+keeping a plausible old value, on either model and at either batch size (ninth, eleventh to thirteenth rounds). The two-model file
+stays: every smaller or faster configuration measured lost cells it keeps.
+
 ## Every run
 
 | Run | Column | Label | Configuration | Prompt (sha) | Seeds | Fixed | Broken | Lost | Net | Seconds | Max tokens |
@@ -511,3 +521,5 @@ were written before the runs ([EXPERIMENTS.md](EXPERIMENTS.md), Deviations, 2026
 | 97 | note | t11-note-route-was | route `teams/lab-note-route-was.yml` (c40e9eaedf5c), stages on `qwen2.5:1.5b` b20 | `lab/note-<note>-was.md` | 22 | 134/160 | 1/940 | 0 | 133 | 236.1 | 1770 |
 | 98 | category | t12-category-route-3b | route `teams/lab-category-route-3b.yml` (49a9c1c08b07), stages on `qwen2.5:3b` b20 | `column-locks/category-<category>.md` | 22 | 441/540 | 0/560 | 10 | 441 | 269.9 | 1144 |
 | 99 | note | t12-note-route-3b | route `teams/lab-note-route-3b.yml` (584b31446304), stages on `qwen2.5:3b` b20 | `column-locks/note-<note>.md` | 22 | 116/160 | 3/940 | 6 | 113 | 245.5 | 1610 |
+| 100 | category | t13-category-route-was-b1 | route `teams/lab-category-route-was-b1.yml` (d5e67cad7c35), stages on `qwen2.5:1.5b` b1 | `lab/category-<category>-was.md` | 22 | 490/540 | 0/560 | 0 | 490 | 469.7 | 487 |
+| 101 | note | t13-note-route-was-b1 | route `teams/lab-note-route-was-b1.yml` (5641c8c9ba04), stages on `qwen2.5:1.5b` b1 | `lab/note-<note>-was.md` | 22 | 132/160 | 0/940 | 0 | 132 | 515.1 | 441 |
