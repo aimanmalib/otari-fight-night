@@ -213,6 +213,21 @@ that column from the reply. Junk and duplicates are decided by code: a `route` o
 stages mark every row `drop`, so the referee keeps one copy of each id. The stage that made the difference is `category`. Without it
 net repair fell from 97.03 % to 68.80 % on three seeds ([evidence/ABLATION.md](evidence/ABLATION.md)).
 
+### What each stage changed
+
+Third column: the 33 cards of the final file. Fourth column: the ablation on three seeds, run with the first tuned file ([evidence/ABLATION.md](evidence/ABLATION.md)).
+
+| Stage | Owns | In the 33 cards | With the stage removed |
+|---|---|---|---|
+| `junk-split` → `junk` | rows with no id | 0 junk rows kept; the stock team kept 21, in 9 of the same 33 fights | not ablated: the route is code |
+| `sweep`, `sweep-again` | duplicate copies | 0 duplicate rows kept; the stock team kept 6, in 4 fights | without `sweep-again`: -1.13 points and 1 duplicate kept; without `sweep`: no change |
+| `amount` | amount | 99.7 % of dirty amounts repaired (stock 90.3 %) | -18.97 points |
+| `vendor-split` → `vendor-keep` / `vendor-fix` | vendor | 99.7 % (stock 28.3 %) | without `vendor-fix`: -18.20 points; without the split: same repair, 25.6 s slower |
+| `category` | category | 99.7 % (stock 44.2 %) | -28.23 points |
+| `date` | date | 99.9 % (stock 80.9 %) | -26.83 points |
+| `note` | note | 85.6 % (stock 48.7 %); the generator blanks some notes, which no team can repair ([evidence/CEILING.md](evidence/CEILING.md)) | -7.10 points |
+| `junk-split-again` → `junk-again` | a second junk pass | 0 requests in all 33 fights: it never ran | no change |
+
 ### Details
 
 Junk and duplicates go first, and code does the deciding. A `route` on `id` sends only rows with no id to the junk stage. Two `sweep`
