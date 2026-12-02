@@ -311,6 +311,36 @@ guard without an example value is taken. The every-row sweep left far fewer rows
 was not slower. Neither lab can show a kept duplicate directly (none of the 44 sweep runs kept one); the unread rows are the risk
 measure, as in the third round. Both go to the paired fights as `teams/column-locks-v6.yml`.
 
+## Ninth round (2026-12-02): Pound for pound, and the category route
+
+The judging page counts net repair per GB of model weights and the seconds taken. The final file runs four column stages and the
+two junk stages on `qwen2.5:3b`. This round measured each of those column stages on `qwen2.5:1.5b`, and `date` also on
+`qwen2.5-coder:1.5b`, with the final file's prompts and one row per request, with `qwen2.5:3b` on the same rows in the same round as
+the baseline (`date` on `qwen2.5:3b` is run 80). All on the 22 seeds already looked at; `category` with the vendor set right
+first, `vendor-fix` behind the vendor route with `vendor-keep` on `qwen2.5:1.5b`, as in the team. The rule was written before any
+of these runs ([EXPERIMENTS.md](EXPERIMENTS.md), Deviations, 2026-12-02): a stage moves only if it fixes at least as many cells as
+on `qwen2.5:3b` and breaks no more.
+
+| Stage (dirty / clean cells) | `qwen2.5:3b`, the baseline | `qwen2.5:1.5b` | `qwen2.5-coder:1.5b` |
+|---|---|---|---|
+| `date` (453 / 647) | 453 fixed, 0 broken (run 80) | 318 fixed, 0 broken (run 82) | 453 fixed, 0 broken (run 86) |
+| `category` (540 / 560) | 538 fixed, 0 broken (run 87) | 505 fixed, 2 broken (run 83) | |
+| `note` (160 / 940; 139 can be recovered) | 139 fixed, 1 broken (run 88) | 117 fixed, 4 broken (run 84) | |
+| `vendor-fix` (370 / 730) | 369 fixed, 0 broken (run 89) | 352 fixed, 0 broken (run 85) | |
+
+No stage moves to `qwen2.5:1.5b`. `qwen2.5-coder:1.5b` fixes every date, but the rule moves `date` to it only when that takes
+`qwen2.5:3b` out of the team, and with the other three stages staying it would not. So the Pound for pound step has no candidate,
+and no fight was run for it. The seconds of runs 85 and 86 include time the GPU shared with the diagnosis runs of the tenth round;
+no rule uses them.
+
+The category route (run 90, [lab/route_lab.py](lab/route_lab.py) with `teams/lab-category-route.yml`) sends every known vendor to
+a stage on `qwen2.5:1.5b` whose prompt states its category, up to 20 rows per request. It fixed 486 of the 540 dirty categories and
+broke none, against 538 for the current stage on `qwen2.5:3b` (run 87), in 175 requests and 151.6 seconds against 1,100 requests
+and 741.0 seconds. Under its rule there is no candidate either. A logged diagnosis run on two of the seeds (not a decision run)
+shows why: in most replies the model wrote the stated category for every row, but for some rows it copied the value already in the
+column when that value was a plausible word (`supermarket`, `food shopping`, `leisure`, `Office`), a blank, or an amount the swap
+had moved there, although the prompt says to replace whatever the column holds.
+
 ## Tenth round (2026-12-02): prompts made for the small model
 
 The Pound for pound step asks whether the `qwen2.5:3b` stages can run on `qwen2.5:1.5b`. Before its own lab finished, one
@@ -411,3 +441,12 @@ Deviations, 2026-12-02).
 | 79 | date | t6-date-base | `qwen2.5:3b` b1 | `column-locks/date.md` (0f1030360a62) | 22 | 446/453 | 0/647 | 0 | 446 | 649.4 | 517 |
 | 80 | date | t6-date-guard | `qwen2.5:3b` b1 | `lab/date-guard.md` (b43d5fa8f1a9) | 22 | 453/453 | 0/647 | 0 | 453 | 650.7 | 548 |
 | 81 | date | t6-date-guard-example | `qwen2.5:3b` b1 | `lab/date-guard-example.md` (8bcd76553b5e) | 22 | 451/453 | 0/647 | 0 | 451 | 645.5 | 581 |
+| 82 | date | t8-date-1.5b | `qwen2.5:1.5b` b1 | `column-locks/date-guard.md` (b43d5fa8f1a9) | 22 | 318/453 | 0/647 | 0 | 318 | 396.7 | 770 |
+| 83 | category | t8-category-1.5b | `qwen2.5:1.5b` b1 | `column-locks/category.md` (2afeb8be0344) | 22 | 505/540 | 2/560 | 0 | 503 | 471.4 | 732 |
+| 84 | note | t8-note-1.5b | `qwen2.5:1.5b` b1 | `column-locks/note.md` (e1073a774b36) | 22 | 117/160 | 4/940 | 0 | 113 | 360.1 | 423 |
+| 85 | vendor | t8-vendor-fix-1.5b | `qwen2.5:1.5b` b1 route + keep `qwen2.5:1.5b` `vendor-keep.md` b1 | `column-locks/vendor.md` (4277e78576c1) | 22 | 352/370 | 0/730 | 0 | 352 | 720.0 | 716 |
+| 86 | date | t8-date-coder | `qwen2.5-coder:1.5b` b1 | `column-locks/date-guard.md` (b43d5fa8f1a9) | 22 | 453/453 | 0/647 | 0 | 453 | 604.1 | 552 |
+| 87 | category | t8-category-3b-base | `qwen2.5:3b` b1 | `column-locks/category.md` (2afeb8be0344) | 22 | 538/540 | 0/560 | 0 | 538 | 741.0 | 489 |
+| 88 | note | t8-note-3b-base | `qwen2.5:3b` b1 | `column-locks/note.md` (e1073a774b36) | 22 | 139/160 | 1/940 | 0 | 138 | 663.0 | 390 |
+| 89 | vendor | t8-vendor-fix-3b-base | `qwen2.5:3b` b1 route + keep `qwen2.5:1.5b` `vendor-keep.md` b1 | `column-locks/vendor.md` (4277e78576c1) | 22 | 369/370 | 0/730 | 1 | 369 | 543.7 | 547 |
+| 90 | category | t9-category-route | route `teams/lab-category-route.yml` (60077fbb5840), stages on `qwen2.5:1.5b` b20 | `column-locks/category-<category>.md` | 22 | 486/540 | 0/560 | 2 | 486 | 151.6 | 1146 |

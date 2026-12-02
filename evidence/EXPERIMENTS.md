@@ -318,6 +318,16 @@ delta over every seed the final team ran, and the full table of seeds is printed
   `vendor-keep` as in the team, one row per request. If it fixes at least as many dirty vendors as `vendor-fix` on `qwen2.5:3b` (the
   Pound for pound baseline) and breaks no more, that counts as `vendor-fix` passing in the rule above, and `vendor-fix` moves with
   this prompt.
+- 2026-12-02: the Pound for pound lab against its rule ([LAB.md](LAB.md), ninth round, runs 82 to 89). On `qwen2.5:1.5b` with the
+  final file's prompts no stage fixes as many cells as on `qwen2.5:3b`: `date` 318 of 453 (453 on `qwen2.5:3b`, run 80), `category`
+  505 of 540 with 2 clean cells broken (538, none broken), `note` 117 of 160 with 4 broken (139, which is every note that can be
+  recovered on these seeds, with 1 broken) and `vendor-fix` 352 of 370 (369). `date-guard.md` on `qwen2.5-coder:1.5b` fixed all 453
+  and broke none, but the rule moves `date` to that model only when that takes `qwen2.5:3b` out of the team, and it would not. No
+  stage moves, so the step has no candidate: `team.yml` stays at `34bffa95d455`, no `column-locks-v7` file or fight exists, and the
+  draws 13 to 18 set aside for it stay unrun.
+- 2026-12-02: the category route lab against its rule (run 90): 486 of 540 dirty categories fixed and none broken, against 538 for
+  the current stage on `qwen2.5:3b` (run 87). No candidate: `team.yml` stays at `34bffa95d455`, no `column-locks-v8` file or fight
+  exists, and the draws 19 to 24 set aside for it stay unrun. The small-model step above therefore builds on `34bffa95d455`.
 
 ## Runs
 
