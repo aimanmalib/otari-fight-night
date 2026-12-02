@@ -165,6 +165,20 @@ delta over every seed the final team ran, and the full table of seeds is printed
   stays at the bytes of the current file (sha `afb649d56e1e`), the candidate's cards stay here marked rejected with the reason,
   and the headline card does not change. If a screen recording of the current file is made before the decision, the candidate is
   dropped the same way, so the video and the submitted team stay the same file.
+- 2026-12-02: the `amount` and `vendor-keep` batch 1 candidate is accepted. Paired fights on the five new held-out seeds, one run
+  per file per seed (175734, 639674, 325751, 12276, 765637): the current file's net repair was 95.2, 95.6, 95.3, 97.4 and 95.2 %
+  (mean 95.74 %), the new file's 96.4, 97.8, 96.5, 97.4 and 98.8 % (mean 97.38 %), not lower on any seed. Cells lost (recoverable
+  dirty cells left wrong plus clean cells broken, counted with [ceiling.py](ceiling.py)): 2, 2, 2, 2 and 3 (11) for the current
+  file, 1, 0, 1, 2 and 0 (4) for the new one; on 639674 and 765637 the new file reached the highest net repair any team can reach
+  on those files. The new file kept no duplicate or junk row, dropped no real row and had no failed request on any of the five
+  seeds, and its largest request was 1,300 tokens. Its team stage took 166.9 to 178.5 s against 147.1 to 152.9 s, 14.3 % more on
+  average (the limit was 30 %). What it still lost there: two day-first dates written day-month-year, one clean amount moved by a
+  cent, and one blanked category filled with the wrong value. One more run was started at 08:53 UTC under the label
+  `column-locks-v5-175734` before the new file had reached the laptop: the push was refused because the previous fight had
+  rewritten the root fight cards, so that run was the current file under the new label. It was stopped after under three minutes,
+  before it wrote a card, and is not counted. The batch was restarted after the push, with a team-sha check before every fight.
+  `team.yml` now has `amount` and `vendor-keep` at one row per request (card sha `45997c765a7b`); the previous file stays as
+  `teams/column-locks-v4.yml` with all its cards.
 
 ## Runs
 

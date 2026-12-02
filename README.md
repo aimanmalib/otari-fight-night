@@ -68,8 +68,8 @@ on a seed never used before, won by +43.5.
 |---|---|---|---|
 | `junk-split` → `junk` (and a second pass) | `route` on `id`, then `map`, 1 row per request | `qwen2.5:3b` | only rows with no id reach it; it marks them `drop` |
 | `sweep`, `sweep-again` | `map`, batches of 15 and 12 | `qwen2.5:1.5b` | marks every row `drop`; the referee keeps one copy of each id, so only duplicate copies go |
-| `amount` | single-voter `vote`, batch 5 | `qwen2.5:1.5b` | the amount column only |
-| `vendor-split` → `vendor-keep` / `vendor-fix` | `route` on vendor, then `vote` | `1.5b` (trim spaces) / `3b` (1 row per request) | the vendor column only |
+| `amount` | single-voter `vote`, 1 row per request | `qwen2.5:1.5b` | the amount column only |
+| `vendor-split` → `vendor-keep` / `vendor-fix` | `route` on vendor, then `vote`, 1 row per request | `1.5b` (trim spaces) / `3b` | the vendor column only |
 | `category`, `date`, `note` | single-voter `vote` | `qwen2.5:3b` | one column each |
 
 A `vote` stage hands the referee one column, and the referee takes only that column from the reply, so the date model cannot break an

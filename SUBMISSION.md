@@ -211,8 +211,10 @@ CPU only kept one duplicate, because the first sweep could not read 24 of its 60
 
 Then single-voter `vote` stages each own one column. The referee takes only that column from the reply, so a model cannot damage the
 other four. Vendor has two: a `route` sends names that are already one of the kit's vendors to a stage that may only trim spaces,
-and the rest to a 3B fixer that sees one row per request. Amounts go to `qwen2.5:1.5b`; dates, categories and notes to `qwen2.5:3b`.
-The date stage sees one row per request. With ten rows per request it repaired 95.7 to 100 % of dates on the seeds I tuned on but only 75 to 100 % on the five held-out seeds.
+and the rest to a 3B fixer. Amounts go to `qwen2.5:1.5b`; dates, categories and notes to `qwen2.5:3b`. Every column stage sees
+one row per request: with several rows in one request a model copies a value from a neighbouring row (the amount prompt's example
+values turned up as answers at five rows, and the keep stage gave one row its neighbour's vendor at fifteen;
+[evidence/LAB.md](evidence/LAB.md), seventh round). For the date stage the reason was different: with ten rows per request it repaired 95.7 to 100 % of dates on the seeds I tuned on but only 75 to 100 % on the five held-out seeds.
 Batch sizes keep every request under 3,300 tokens (the largest in any run of this team was 2,543), because Ollama's default context is
 4,096 tokens and a longer request is cut without an error: the limit was read with `ollama ps` (Deviations, 2026-11-25, in
 [evidence/EXPERIMENTS.md](evidence/EXPERIMENTS.md#pre-registration)), and the one fight that went over it is kept apart in

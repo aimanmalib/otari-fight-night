@@ -8,11 +8,11 @@ import statistics
 import sys
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
-SHA = sys.argv[1] if len(sys.argv) > 1 else "afb649d56e1e"
-SETS = {  # from the Deviations of 2026-11-30 and 2026-12-02 in EXPERIMENTS.md (seeds of the final file's runs)
+SHA = sys.argv[1] if len(sys.argv) > 1 else "45997c765a7b"
+SETS = {  # from the Deviations of 2026-12-02 in EXPERIMENTS.md (seeds of the final file's runs: amount and vendor-keep at batch 1)
     "kit's seed": {"12345"},
-    "held-out": {"148717", "946618", "261301", "156124", "244962"},
-    "fresh kit clone": {"202544"},
+    "held-out": {"175734", "639674", "325751", "12276", "765637"},
+    "fresh kit clone": {"919241"},
 }
 # GPU runs only: the CPU-only run is a measurement of a slow machine, listed apart in README Limits.
 SKIP_PREFIX = "cpu-only"
