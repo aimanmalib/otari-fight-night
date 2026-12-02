@@ -353,6 +353,13 @@ delta over every seed the final team ran, and the full table of seeds is printed
   and no failed request on any of the five seeds; (iv) every request within 3,300 tokens. Cut-off: 2026-12-02 22:30 UTC. If
   accepted: three runs on 12345 and a fresh-clone rehearsal, headline card by the same rule. Otherwise `team.yml` stays as it is. A
   screen recording made before the decision drops the candidate.
+- 2026-12-02: addition to the step above, written before any of its lab results was read. Its rule takes `qwen2.5:3b` out only if
+  every stage left on it has passed a lab on a smaller model, and `vendor-fix` has not: 352 of 370 with the final file's prompt
+  (run 85) and 361 with `vendor-steps.md` (tenth round), against 369 on `qwen2.5:3b` (run 89). `qwen2.5-coder:1.5b` already fixes every
+  date (run 86). So `vendor-fix` is measured on `qwen2.5-coder:1.5b` in this step's lab too, with `vendor.md` and with
+  `prompts/lab/vendor-steps.md`, behind the vendor route with `vendor-keep` on `qwen2.5:1.5b` as in the team, one row per request.
+  If the better of the two (more fixed, then fewer broken, then faster) fixes at least 369 dirty vendors and breaks none, `vendor-fix`
+  counts as passed and, when the rule above takes `qwen2.5:3b` out, moves to `qwen2.5-coder:1.5b` with that prompt.
 
 ## Runs
 
