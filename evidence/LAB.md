@@ -444,6 +444,17 @@ per request, and `vendor-keep` on `qwen2.5:3b` was one vendor short. This round 
 model: one sweep at one row per request, and `vendor-fix` on every row with no route and no keep stage. The rules were written before
 the runs ([EXPERIMENTS.md](EXPERIMENTS.md), Deviations, 2026-12-02).
 
+Results on the 22 seeds:
+
+| Job on `qwen2.5:3b` | Result | The final file |
+|---|---|---|
+| one sweep, one row per request ([lab/sweep-results.jsonl](lab/sweep-results.jsonl)) | 0 of 1,259 rows unread, no duplicate kept, no real id lost, 923.2 s, largest request 397 tokens | two sweeps on `qwen2.5:1.5b`: 25 unread, none kept or lost, 276.7 s |
+| `vendor-fix` on every row, no route, no keep stage (run 103) | 368 of 370 dirty vendors fixed, 1 clean vendor broken, 1 row unread | 369 of 370, none broken (run 89) |
+
+One row per request ended the unread sweep rows on `qwen2.5:3b`, so the sweep is no longer what keeps the second model. The vendor
+column is: `qwen2.5:3b` alone repaired 368 of 370 vendors in both arrangements, against 369 with `vendor-keep` on `qwen2.5:1.5b`.
+The step has no candidate under its rule.
+
 ## Every run
 
 | Run | Column | Label | Configuration | Prompt (sha) | Seeds | Fixed | Broken | Lost | Net | Seconds | Max tokens |
@@ -550,3 +561,4 @@ the runs ([EXPERIMENTS.md](EXPERIMENTS.md), Deviations, 2026-12-02).
 | 100 | category | t13-category-route-was-b1 | route `teams/lab-category-route-was-b1.yml` (d5e67cad7c35), stages on `qwen2.5:1.5b` b1 | `lab/category-<category>-was.md` | 22 | 490/540 | 0/560 | 0 | 490 | 469.7 | 487 |
 | 101 | note | t13-note-route-was-b1 | route `teams/lab-note-route-was-b1.yml` (5641c8c9ba04), stages on `qwen2.5:1.5b` b1 | `lab/note-<note>-was.md` | 22 | 132/160 | 0/940 | 0 | 132 | 515.1 | 441 |
 | 102 | vendor | t15-vendor-keep-3b | `qwen2.5:3b` b1 route + keep `qwen2.5:3b` `vendor-keep.md` b1 | `column-locks/vendor.md` (4277e78576c1) | 22 | 368/370 | 0/730 | 0 | 368 | 740.5 | 478 |
+| 103 | vendor | t16-vendor-fix-all-3b | `qwen2.5:3b` b1, every row (no route) | `column-locks/vendor.md` (4277e78576c1) | 22 | 368/370 | 1/730 | 1 | 367 | 842.3 | 478 |
