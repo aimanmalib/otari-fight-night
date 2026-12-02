@@ -505,6 +505,11 @@ delta over every seed the final team ran, and the full table of seeds is printed
   failed request, or `team.yml` goes back to `34bffa95d455`. Cut-off: 2026-12-02 22:30 UTC. If accepted: three runs on 12345 and a
   fresh-clone rehearsal, headline card by the same rule. Otherwise `team.yml` stays as it is. A screen recording made before the
   decision drops the candidate.
+- 2026-12-02: the one-model team as a whole against its rule (draws 61 to 65, paired, the final file first). The final file:
+  97.32 % mean net repair, 4 cells lost, none broken, 167.3 s; the one-model candidate (`column-locks-v15`, branch `calon-v15`):
+  96.64 %, 7 cells lost with 1 broken, 212.2 s (27 % slower), on 1.93 GB against 2.92. Rule (i) fails, so it is rejected and
+  `team.yml` stays at `34bffa95d455`; the rehearsal draw 66 stays unrun. Both halves are in the Runs table. The final file's five runs
+  here are five more held-out runs of it. With this the night's Pound for pound work ends: no lighter or faster file lost no more cells.
 
 ## Runs
 
@@ -658,6 +663,16 @@ delta over every seed the final team ran, and the full table of seeds is printed
 | 2026-12-02 16:51 | column-locks-v6-20261128 | `team.yml` (`34bffa95d455`) | 20261128 | 50 | 98.1 % / 62.9 % | +35.2 | 0 / 5 | 0 / 0 | 0 | 0 | 179.1 / 82.5 | 2.92 |
 | 2026-12-02 16:55 | column-locks-v6-4242 | `team.yml` (`34bffa95d455`) | 4242 | 50 | 100.0 % / 52.7 % | +47.3 | 0 / 1 | 0 / 0 | 0 | 0 | 166.0 / 77.0 | 2.92 |
 | 2026-12-02 16:59 | column-locks-v6-777 | `team.yml` (`34bffa95d455`) | 777 | 50 | 100.0 % / 64.7 % | +35.3 | 0 / 5 | 0 / 0 | 0 | 0 | 166.1 / 86.2 | 2.92 |
+| 2026-12-02 17:03 | column-locks-v6-230155 | `team.yml` (`34bffa95d455`) | 230155 | 50 | 96.7 % / 52.2 % | +44.5 | 0 / 4 | 0 / 0 | 0 | 0 | 167.4 / 85.9 | 2.92 |
+| 2026-12-02 17:07 | column-locks-v6-995201 | `team.yml` (`34bffa95d455`) | 995201 | 50 | 98.0 % / 61.4 % | +36.6 | 0 / 2 | 0 / 0 | 0 | 0 | 160.9 / 80.6 | 2.92 |
+| 2026-12-02 17:12 | column-locks-v6-82511 | `team.yml` (`34bffa95d455`) | 82511 | 50 | 99.0 % / 52.1 % | +46.9 | 0 / 1 | 0 / 0 | 0 | 0 | 180.5 / 79.3 | 2.92 |
+| 2026-12-02 17:16 | column-locks-v6-104166 | `team.yml` (`34bffa95d455`) | 104166 | 50 | 95.2 % / 55.4 % | +39.8 | 0 / 6 | 0 / 0 | 0 | 0 | 161.1 / 72.2 | 2.92 |
+| 2026-12-02 17:20 | column-locks-v6-897269 | `team.yml` (`34bffa95d455`) | 897269 | 50 | 97.7 % / 55.2 % | +42.5 | 0 / 8 | 0 / 0 | 0 | 0 | 166.5 / 83.1 | 2.92 |
+| 2026-12-02 17:25 | column-locks-v15-230155 | `team.yml` (`d4c5d4764f77`) | 230155 | 50 | 95.6 % / 46.7 % | +48.9 | 0 / 12 | 0 / 0 | 0 | 0 | 208.2 / 90.8 | 1.93 |
+| 2026-12-02 17:30 | column-locks-v15-995201 | `team.yml` (`d4c5d4764f77`) | 995201 | 50 | 98.0 % / 61.4 % | +36.6 | 0 / 4 | 0 / 0 | 0 | 0 | 209.7 / 81.4 | 1.93 |
+| 2026-12-02 17:35 | column-locks-v15-82511 | `team.yml` (`d4c5d4764f77`) | 82511 | 50 | 99.0 % / 39.6 % | +59.4 | 0 / 12 | 0 / 0 | 0 | 0 | 225.6 / 80.7 | 1.93 |
+| 2026-12-02 17:40 | column-locks-v15-104166 | `team.yml` (`d4c5d4764f77`) | 104166 | 50 | 95.2 % / 63.9 % | +31.3 | 0 / 1 | 0 / 0 | 0 | 0 | 209.8 / 71.7 | 1.93 |
+| 2026-12-02 17:44 | column-locks-v15-897269 | `team.yml` (`d4c5d4764f77`) | 897269 | 50 | 95.4 % / 57.5 % | +37.9 | 1 / 3 | 0 / 0 | 0 | 0 | 207.6 / 80.0 | 1.93 |
 
 Notes on the runs:
 
