@@ -290,18 +290,18 @@ cells and took 27 % longer. So the submitted team keeps `qwen2.5:1.5b` for the s
 
 **Where did setup or the fight slow you down or break?** Steps to reproduce if you can.
 
-[OWNER WRITES THIS SECTION]
+Running on CPU only, the stock team lost 9 of its 14 requests to the kit's 120 s timeout. So a fight can fail because of the hardware, not because of the team itself. There was also one time after an Ollama restart when the run never even started. Ollama still wasn't answering 4 s later, and the preflight doesn't wait for it to come back. You can repro it by restarting Ollama and running make fight straight away.
 
 **What did you look for in Otari (dashboard, logs, config) and not find?**
 
-[OWNER WRITES THIS SECTION]
+When a request fails or times out, the response headers don't show a provider, so it appears as "unknown" in my usage breakdown. That meant I couldn't tell which model or provider it was meant for. I also wanted to see per-request latency next to each key in the dashboard, but it wasn't there, so I ended up rebuilding it myself from the gateway's request log.
 
 **Would you put Otari in front of your own local models after this? Why or why not?**
 
-[OWNER WRITES THIS SECTION]
+Yes, I would. Giving each team its own key meant I could split every request between my team and the stock team, and compare cost and calls without writing any extra code. Setting require_pricing: false also got local Ollama models working behind it with just one line. That said, I'd want better visibility into failed requests before trusting it in production.
 
 ## 4. Video
 
 Screen recording, up to 3 minutes, with my own voice: `make fight` running, the fight card, and what I changed in `team.yml` and why.
 
-[OWNER: video link]
+https://youtu.be/qi4qWq8PJaU
