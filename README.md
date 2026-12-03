@@ -177,7 +177,7 @@ repair moves from run to run. Details and troubleshooting are in [docs/KIT-READM
 ## Use of AI
 
 A coding agent (Claude Code) read the kit, wrote the prompts and ran the tuning fights on my laptop over SSH. The holdout seeds and the
-rule for picking the team were written down before the holdout runs. The video is my own screen recording with my own voice. The three
+rule for picking the team were written down before the holdout runs. The video is a live `make fight` run on my laptop, with my own voice. The three
 feedback answers are mine. Details: [AI_USAGE.md](AI_USAGE.md).
 
 ## License

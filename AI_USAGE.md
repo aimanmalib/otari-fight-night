@@ -1,8 +1,7 @@
 # Use of AI in this entry
 
 Short version: a coding agent (Claude Code) read the kit, wrote the prompts and ran the tuning fights on my laptop over SSH. The
-holdout seeds and the rule for picking the team were written down before the holdout runs. The video is my own screen recording with my
-own voice. The three feedback answers are mine.
+holdout seeds and the rule for picking the team were written down before the holdout runs. The video is a live `make fight` run on my laptop, with my own voice. The three feedback answers are mine.
 
 The held-out seeds and the rule for choosing the submitted team are in the Pre-registration section of
 [evidence/EXPERIMENTS.md](evidence/EXPERIMENTS.md), committed before the team's first fight; the held-out runs came after the team
@@ -22,7 +21,7 @@ was chosen. Every later change to those rules is listed there under Deviations w
 ## What the agent does not do
 
 - It does not write or draft the three feedback answers (`SUBMISSION.md` section 3). The event says entrants answer those themselves.
-- It does not appear in the video. The event says the video cannot use AI: it is my own screen recording with my own voice, with no
+- The event says the video cannot use AI: it shows a live `make fight` run on my laptop and the voice is my own, with no
   cloned voice, generated captions or generated visuals.
 - It does not edit the referee (`fightnight/`), the stock team, the data generator or the gateway config.
 - It does not put dataset ids or rows from the hidden clean file into any prompt.
